@@ -1,10 +1,5 @@
 ---
 - name: Install F3
-  kewlfft.aur.aur:
+  community.general.pacman:
     name: f3
-    use: makepkg
-    skip_pgp_check: true
-  become: true
-  become_user: "{{ aur.user }}"
-  tags:
-    - aur
+    state: present
