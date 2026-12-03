@@ -42,9 +42,11 @@ Store your EFI and crypt devices in environment variables.
     $ export DEVEFI="$DISK"2
     $ export DEVCRYPT="$DISK"3
 
-Create and mount the encrypted root filesystem.
+Create and mount the encrypted root filesystem. GRUB (2.14 or later) unlocks
+Argon2id on one core with all its memory in one block, so use one thread and
+256 MiB.
 
-    $ cryptsetup luksFormat --type luks2 --pbkdf pbkdf2 $DEVCRYPT
+    $ cryptsetup luksFormat --type luks2 --pbkdf argon2id --pbkdf-parallel 1 --pbkdf-memory 262144 $DEVCRYPT
     $ cryptsetup luksOpen $DEVCRYPT lvm
     $ pvcreate /dev/mapper/lvm
     $ vgcreate arch /dev/mapper/lvm
