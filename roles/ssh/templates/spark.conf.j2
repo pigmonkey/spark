@@ -1,0 +1,9 @@
+# {{ ansible_managed }}
+
+Port {{ ssh.port }}
+AllowUsers {{ user.name }}
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+LoginGraceTime 1m
+PrintMotd no

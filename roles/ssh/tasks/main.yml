@@ -4,10 +4,16 @@
     name: openssh
     state: present
 
-- name: Push OpenSSH daemon configuration file
+- name: Make sshd drop-in directory
+  ansible.builtin.file:
+    path: /etc/ssh/sshd_config.d
+    state: directory
+    mode: "0755"
+
+- name: Push OpenSSH daemon configuration
   ansible.builtin.template:
-    src: sshd_config.j2
-    dest: /etc/ssh/sshd_config
+    src: spark.conf.j2
+    dest: /etc/ssh/sshd_config.d/spark.conf
     mode: "0644"
   notify:
     - Restart sshd
