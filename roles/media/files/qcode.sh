@@ -7,7 +7,7 @@
 #
 ###############################################################################
 
-IMG_VIEWER="feh -x --title qcode -"
+IMG_VIEWER="imv -w qcode -b ffffff -u nearest_neighbour"
 
 read -t 0 stdin
 
