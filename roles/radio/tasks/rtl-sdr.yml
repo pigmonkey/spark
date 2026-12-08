@@ -1,16 +1,5 @@
 ---
-- name: Install rtl-sdr-git
-  kewlfft.aur.aur:
-    name: rtl-sdr-git
-  become: true
-  become_user: "{{ aur.user }}"
-  tags:
-    - aur
-
-- name: Install gr-ais-git
-  kewlfft.aur.aur:
-    name: gr-ais-git
-  become: true
-  become_user: "{{ aur.user }}"
-  tags:
-    - aur
+- name: Install rtl-sdr
+  community.general.pacman:
+    name: rtl-sdr
+    state: present
