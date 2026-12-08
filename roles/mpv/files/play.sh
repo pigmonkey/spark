@@ -1,9 +1,9 @@
 #!/bin/sh
 #
 # Take advantage of mpv's youtube-dl integration to easily watch videos outside
-# of the browser. Use sxhkd or xbindkeys to bind this script to a key. When
-# you're on a YouTube page, copy the URL to your clipboardand and hit your key
-# binding; the video will automatically begin streaming via mpv.
+# of the browser. Bind this script to a key. When you're on a YouTube page,
+# copy the URL to your clipboard and hit your key binding; the video will
+# automatically begin streaming via mpv.
 ###############################################################################
 
 read -t 0 stdin
