@@ -12,3 +12,19 @@
     enabled: true
   tags:
     - autorandr
+
+- name: Push autorandr session unit
+  ansible.builtin.copy:
+    src: autorandr-session.service
+    dest: /etc/systemd/user/autorandr-session.service
+    mode: "0644"
+  tags:
+    - autorandr
+
+- name: Enable autorandr session unit
+  ansible.builtin.systemd:
+    name: autorandr-session.service
+    enabled: true
+    scope: global
+  tags:
+    - autorandr

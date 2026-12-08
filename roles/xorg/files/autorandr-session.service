@@ -1,0 +1,9 @@
+[Unit]
+Description=Load the best monitor profile for the X session
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/autorandr --change --default default
+
+[Install]
+WantedBy=xsession.target
