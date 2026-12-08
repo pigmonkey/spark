@@ -48,15 +48,6 @@
   tags:
     - libinput
 
-- name: Remap mouse buttons
-  ansible.builtin.template:
-    src: 30-button_mapping.conf
-    dest: /etc/X11/xorg.conf.d/30-button_mapping.conf
-    mode: "0644"
-  when: libinput.button_mapping is defined
-  tags:
-    - libinput
-
 - name: Include session tasks
   ansible.builtin.include_tasks: session.yml
 - name: Include snixembed tasks
