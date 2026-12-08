@@ -1,0 +1,31 @@
+---
+- name: Install greetd and tuigreet
+  community.general.pacman:
+    name:
+      - greetd
+      - greetd-tuigreet
+    state: present
+
+- name: Push greetd config
+  ansible.builtin.template:
+    src: config.toml.j2
+    dest: /etc/greetd/config.toml
+    mode: "0644"
+
+- name: Unlock GNOME Keyring at login
+  ansible.builtin.lineinfile:
+    path: /etc/pam.d/greetd
+    regexp: '^-{{ item.type }}\s.*pam_gnome_keyring'
+    line: "-{{ item.type }}{{ item.args }}"
+    insertafter: '^{{ item.type }}\s+include\s+system-local-login'
+  loop:
+    - { type: auth, args: "       optional     pam_gnome_keyring.so" }
+    - { type: session, args: "    optional     pam_gnome_keyring.so auto_start" }
+  loop_control:
+    label: "{{ item.type }}"
+
+- name: Enable greetd as the display manager
+  ansible.builtin.systemd:
+    name: greetd.service
+    enabled: true
+    force: true

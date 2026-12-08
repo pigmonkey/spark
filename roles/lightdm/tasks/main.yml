@@ -7,9 +7,10 @@
     state: present
 
 - name: Enable LightDM
-  ansible.builtin.service:
+  ansible.builtin.systemd:
     name: lightdm.service
     enabled: true
+    force: true
 
 - name: Create background dir
   ansible.builtin.file:

@@ -19,6 +19,7 @@
     - { role: xorg, tags: ["xorg"] }
     - { role: terminal, tags: ["terminal"], when: "terminal is defined" }
     - { role: lightdm, tags: ["lightdm"], when: "display_manager == 'lightdm'" }
+    - { role: greetd, tags: ["greetd"], when: "display_manager == 'greetd'" }
     - { role: i3, tags: ["i3"], when: "desktop_environment == 'i3'" }
     - { role: pass, tags: ["pass"] }
     - { role: iptables, tags: ["iptables"] }
