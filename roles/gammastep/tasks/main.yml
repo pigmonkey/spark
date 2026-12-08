@@ -34,6 +34,21 @@
     dest: /etc/systemd/user/gammastep-location.service
     mode: "0644"
 
+- name: Push fullscreen watcher
+  ansible.builtin.copy:
+    src: gammastep-fullscreen.py
+    dest: /usr/local/bin/gammastep-fullscreen
+    mode: "0755"
+
+- name: Run fullscreen watcher in graphical sessions
+  ansible.builtin.import_role:
+    name: session
+    tasks_from: unit
+  vars:
+    session_unit_name: gammastep-fullscreen
+    session_unit_description: Stop gammastep during fullscreen mpv
+    session_unit_exec: /usr/local/bin/gammastep-fullscreen
+
 - name: Enable location watcher
   ansible.builtin.file:
     src: /etc/systemd/user/gammastep-location.path
