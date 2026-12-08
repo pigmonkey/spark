@@ -147,8 +147,8 @@ geolocate:
     timezone: true
 
 gammastep:
-    temp_day: 5800
-    temp_night: 4900
+    temp_day: 6500
+    temp_night: 4500
 
 unbound:
     tls: True
