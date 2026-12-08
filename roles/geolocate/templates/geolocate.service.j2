@@ -1,6 +1,6 @@
 # {{ ansible_managed }}
 [Unit]
-Description=Set timezone and save coordinates from current location
+Description=Look up the current location
 Wants=network-online.target
 After=network-online.target
 StartLimitIntervalSec=10min
@@ -8,7 +8,7 @@ StartLimitBurst=3
 
 [Service]
 Type=oneshot
-ExecStart=/usr/local/bin/geolocate {{ '--wifi ' if geolocate.wifi | default(false) else '' }}{{ geolocate.ip_url }} {{ geolocate_location }}
+ExecStart=/usr/local/bin/geolocate {{ '--wifi ' if geolocate.wifi | default(false) else '' }}{{ '--timezone ' if geolocate.timezone | default(true) else '' }}{{ geolocate.ip_url }} {{ geolocate_location }}
 CacheDirectory={{ geolocate_location | dirname | basename }}
 Restart=on-failure
 RestartSec=1min

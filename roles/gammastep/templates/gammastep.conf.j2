@@ -1,0 +1,7 @@
+# {{ ansible_managed }}
+# Set temperatures, and use the location saved by geolocate if any;
+# otherwise gammastep's own location-provider setting applies.
+[Service]
+EnvironmentFile=-{{ geolocate_location }}
+ExecStart=
+ExecStart=/bin/sh -c 'exec /usr/bin/gammastep-indicator -t {{ gammastep.temp_day }}:{{ gammastep.temp_night }} $${LATITUDE:+-l $$LATITUDE:$$LONGITUDE}'

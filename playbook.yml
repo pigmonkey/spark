@@ -59,7 +59,7 @@
     - { role: visidata, tags: ["visidata"] }
     - { role: pdf, tags: ["pdf"] }
     - { role: dictd, tags: ["dictd"] }
-    - { role: gammastep, tags: ["gammastep"] }
+    - { role: gammastep, tags: ["gammastep"], when: "gammastep is defined" }
     - { role: transmission, tags: ["transmission"] }
     - { role: libvirt, tags: ["libvirt"] }
     - { role: virtualbox, tags: ["virtualbox"] }

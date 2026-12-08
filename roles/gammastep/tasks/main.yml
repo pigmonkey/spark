@@ -16,10 +16,10 @@
   vars:
     session_unit_name: gammastep-indicator
 
-- name: Add location drop-in to gammastep-indicator
+- name: Add settings drop-in to gammastep-indicator
   ansible.builtin.template:
-    src: location.conf.j2
-    dest: /etc/systemd/user/gammastep-indicator.service.d/location.conf
+    src: gammastep.conf.j2
+    dest: /etc/systemd/user/gammastep-indicator.service.d/gammastep.conf
     mode: "0644"
 
 - name: Push location watcher

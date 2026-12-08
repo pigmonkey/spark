@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Set the timezone and save coordinates from the current location.
+"""Save coordinates from the current location, and optionally set the timezone.
 
 The timezone always comes from an IP lookup. Coordinates come from the same
 lookup or, with --wifi, from beaconDB using nearby Wi-Fi networks.
@@ -99,6 +99,9 @@ def main():
     )
     parser.add_argument("location_file", type=Path)
     parser.add_argument(
+        "--timezone", action="store_true", help="set the timezone from the IP lookup"
+    )
+    parser.add_argument(
         "--wifi", action="store_true", help="use Wi-Fi networks for coordinates"
     )
     args = parser.parse_args()
@@ -113,7 +116,8 @@ def main():
                 f"Wi-Fi lookup failed, using IP coordinates: {error}", file=sys.stderr
             )
 
-    set_timezone(ip["time_zone"])
+    if args.timezone:
+        set_timezone(ip["time_zone"])
     save(args.location_file, latitude, longitude)
 
 

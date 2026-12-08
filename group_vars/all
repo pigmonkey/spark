@@ -143,6 +143,12 @@ geolocate:
     ip_url: https://ifconfig.co/json
     # Send nearby Wi-Fi networks to beaconDB for better coordinates.
     wifi: false
+    # Set the timezone. Coordinates are saved for gammastep either way.
+    timezone: true
+
+gammastep:
+    temp_day: 5800
+    temp_night: 4900
 
 unbound:
     tls: True
