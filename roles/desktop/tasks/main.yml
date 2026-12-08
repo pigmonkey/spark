@@ -25,3 +25,5 @@
   ansible.builtin.include_tasks: dunst.yml
 - name: Include clip tasks
   ansible.builtin.include_tasks: clip.yml
+- name: Include app2unit tasks
+  ansible.builtin.include_tasks: app2unit.yml

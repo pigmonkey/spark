@@ -1,0 +1,9 @@
+---
+- name: Install app2unit
+  kewlfft.aur.aur:
+    name: app2unit
+  become: true
+  become_user: "{{ aur.user }}"
+  tags:
+    - aur
+    - app2unit
