@@ -48,22 +48,6 @@
     dest: /etc/fuse.conf
     mode: "0644"
 
-- name: Install keychain
-  community.general.pacman:
-    name: keychain
-    state: present
-
-- name: Install x11-ask-pass
-  community.general.pacman:
-    name: x11-ssh-askpass
-    state: present
-
-- name: Export SSH_ASKPASS environment variable
-  ansible.builtin.lineinfile:
-    dest: /etc/profile
-    state: present
-    line: "export SSH_ASKPASS=\"/usr/lib/ssh/x11-ssh-askpass\""
-
 - name: Make directory for user SSH key
   ansible.builtin.file:
     path: /home/{{ user.name }}/.ssh
