@@ -1,5 +1,5 @@
 ---
 dependencies:
-  - { role: x }
+  - { role: desktop }
   - { role: fonts }
   - { role: firejail }

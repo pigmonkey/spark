@@ -1,0 +1,11 @@
+---
+- name: Load panel ICC color profile
+  ansible.builtin.lineinfile:
+    path: /etc/xprofile
+    regexp: "^xcalib "
+    line: "xcalib {{ desktop_icc_profile }}"
+    state: "{{ 'present' if desktop_icc_profile else 'absent' }}"
+    create: true
+    mode: "0644"
+  tags:
+    - icc

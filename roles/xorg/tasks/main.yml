@@ -44,20 +44,6 @@
     name: xcalib
     state: present
 
-- name: Install video driver(s)
-  community.general.pacman:
-    name: "{{ video_drivers }}"
-    state: present
-  when: video_drivers is defined
-
-- name: Add user to video group
-  ansible.builtin.user:
-    name: "{{ user.name }}"
-    groups: video
-    append: true
-  tags:
-    - user
-
 - name: Enable middle-click scrolling
   ansible.builtin.template:
     src: 30-scroll.conf
@@ -86,8 +72,6 @@
   ansible.builtin.include_tasks: unclutter.yml
 - name: Include autorandr tasks
   ansible.builtin.include_tasks: autorandr.yml
-- name: Include XDG tasks
-  ansible.builtin.include_tasks: xdg.yml
 - name: Include ICC tasks
   ansible.builtin.include_tasks: icc.yml
   tags:

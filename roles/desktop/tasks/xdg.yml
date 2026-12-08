@@ -20,3 +20,21 @@
     state: present
   tags:
     - xdg
+
+- name: Verify that default applications file exists
+  ansible.builtin.copy:
+    content: ""
+    dest: /etc/xdg/mimeapps.list
+    force: false
+    mode: "0644"
+  tags:
+    - xdg
+
+- name: Verify header in default applications file
+  ansible.builtin.lineinfile:
+    dest: /etc/xdg/mimeapps.list
+    state: present
+    line: "[Default Applications]"
+    insertbefore: BOF
+  tags:
+    - xdg

@@ -14,32 +14,22 @@
   ansible.builtin.script: panel-id.py
   args:
     executable: python3
-  register: x_panel
+  register: desktop_panel
   changed_when: false
   check_mode: false
   tags:
     - icc
 
-- name: Set panel ICC color profile path
-  ansible.builtin.set_fact:
-    x_icc_path: "/usr/local/share/color/icc/{{ x_panel.stdout | trim }}.icm"
-  tags:
-    - icc
-
 - name: Check for panel ICC color profile
   ansible.builtin.stat:
-    path: "{{ x_icc_path }}"
-  register: x_icc
+    path: "/usr/local/share/color/icc/{{ desktop_panel.stdout | trim }}.icm"
+  register: desktop_icc
   tags:
     - icc
 
-- name: Load panel ICC color profile
-  ansible.builtin.lineinfile:
-    path: /etc/xprofile
-    regexp: "^xcalib "
-    line: "xcalib {{ x_icc_path }}"
-    state: "{{ 'present' if x_panel.stdout | trim and x_icc.stat.exists else 'absent' }}"
-    create: true
-    mode: "0644"
+# Empty when the panel has no profile.
+- name: Set panel ICC color profile
+  ansible.builtin.set_fact:
+    desktop_icc_profile: "{{ desktop_icc.stat.path if desktop_panel.stdout | trim and desktop_icc.stat.exists else '' }}"
   tags:
     - icc
