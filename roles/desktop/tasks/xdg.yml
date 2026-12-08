@@ -6,11 +6,11 @@
   tags:
     - xdg
 
-- name: Create user directories
-  ansible.builtin.command: /usr/bin/xdg-user-dirs-update
-  become: true
-  become_user: "{{ user.name }}"
-  changed_when: false
+- name: Disable xdg-user-dirs-update
+  ansible.builtin.lineinfile:
+    path: /etc/xdg/user-dirs.conf
+    regexp: "^enabled="
+    line: "enabled=False"
   tags:
     - xdg
 
