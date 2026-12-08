@@ -1,7 +1,9 @@
 ---
 - name: Install TuneD
   community.general.pacman:
-    name: tuned-ppd
+    name:
+      - tuned-ppd
+      - iw
     state: present
   tags:
     - tuned
