@@ -71,7 +71,7 @@ Optionally edit the mirror list.
 
 Install the base system.
 
-    $ pacstrap -i /mnt base base-devel linux linux-firmware lvm2 dhcpcd net-tools wireless_tools dialog wpa_supplicant efibootmgr vi git grub ansible
+    $ pacstrap -i /mnt base base-devel linux linux-firmware lvm2 networkmanager efibootmgr vi git grub ansible
 
 Generate and verify fstab.
 
@@ -91,7 +91,7 @@ Change root into the base install and perform base configuration tasks.
     $ ln -fs /usr/share/zoneinfo/America/Los_Angeles /etc/localtime
     $ hwclock --systohc --utc
     $ echo mymachine > /etc/hostname
-    $ systemctl enable dhcpcd.service
+    $ systemctl enable NetworkManager.service
     $ passwd
 
 Set your mkinitcpio encrypt/lvm2 hooks.
@@ -122,7 +122,7 @@ Cleanup and reboot!
     $ umount -R /mnt
     $ reboot
 
-Run ansible!
+Connect to a network with `nmtui`, then run ansible!
 
 
 [1]: https://www.archlinux.org/

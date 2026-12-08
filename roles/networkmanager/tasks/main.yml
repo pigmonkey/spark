@@ -45,11 +45,6 @@
     enabled: true
     state: started
 
-- name: Disable dhcpcd service
-  ansible.builtin.service:
-    name: dhcpcd.service
-    enabled: false
-
 - name: Run nm-applet in graphical sessions
   ansible.builtin.import_role:
     name: session
