@@ -94,23 +94,22 @@ Change root into the base install and perform base configuration tasks.
     $ systemctl enable NetworkManager.service
     $ passwd
 
-Set your mkinitcpio encrypt/lvm2 hooks.
+Set the systemd-based mkinitcpio hooks for encryption and LVM.
 
-    $ sed -i 's/^HOOKS=.*/HOOKS=(base udev autodetect microcode modconf kms keyboard keymap consolefont block encrypt lvm2 resume filesystems fsck)/' /etc/mkinitcpio.conf
+    $ sed -i 's/^HOOKS=.*/HOOKS=(base systemd autodetect microcode modconf kms keyboard sd-vconsole block sd-encrypt lvm2 filesystems fsck)/' /etc/mkinitcpio.conf
 
-Add a keyfile to decrypt the root volume and properly set the hooks.
+Add a keyfile to the initramfs, so the passphrase is only entered once, in GRUB. The initramfs uses `/etc/cryptsetup-keys.d/lvm.key` for the `lvm` volume automatically.
 
-    $ dd bs=512 count=8 if=/dev/urandom of=/crypto_keyfile.bin
-    $ cryptsetup luksAddKey $DEVCRYPT /crypto_keyfile.bin
-    $ chmod 000 /crypto_keyfile.bin
-    $ sed -i 's/^FILES=.*/FILES=(\/crypto_keyfile.bin)/' /etc/mkinitcpio.conf
-    $ mkinitcpio -p linux
+    $ dd bs=512 count=4 if=/dev/random iflag=fullblock | install -D -m 0600 /dev/stdin /etc/cryptsetup-keys.d/lvm.key
+    $ cryptsetup luksAddKey $DEVCRYPT /etc/cryptsetup-keys.d/lvm.key
+    $ sed -i 's/^FILES=.*/FILES=(\/etc\/cryptsetup-keys.d\/lvm.key)/' /etc/mkinitcpio.conf
+    $ mkinitcpio -P
 
 Configure GRUB.
 
     $ echo GRUB_ENABLE_CRYPTODISK=y >> /etc/default/grub
-    $ ROOTUUID=$(blkid $DEVCRYPT | awk '{print $2}' | cut -d '"' -f2)
-    $ sed -i "s/^GRUB_CMDLINE_LINUX=.*/GRUB_CMDLINE_LINUX=\"cryptdevice=UUID="$ROOTUUID":lvm:allow-discards root=\/dev\/mapper\/arch-root resume=\/dev\/mapper\/arch-swap\"/" /etc/default/grub
+    $ ROOTUUID=$(blkid -s UUID -o value $DEVCRYPT)
+    $ sed -i "s/^GRUB_CMDLINE_LINUX=.*/GRUB_CMDLINE_LINUX=\"rd.luks.name=$ROOTUUID=lvm rd.luks.options=discard root=\/dev\/mapper\/arch-root resume=\/dev\/mapper\/arch-swap\"/" /etc/default/grub
     $ grub-install --target=x86_64-efi --efi-directory=/efi --bootloader-id=GRUB --recheck --removable
     $ grub-install --target=i386-pc --recheck $DISK
     $ grub-mkconfig -o /boot/grub/grub.cfg
