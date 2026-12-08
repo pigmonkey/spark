@@ -26,8 +26,6 @@ aur:
     packages:
         - yay
         - downgrade
-        - zplug
-        - ctmg
 
 ssh:
     port: 22
