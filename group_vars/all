@@ -267,6 +267,9 @@ kernel_parameters: "quiet consoleblank=60 amdgpu.abmlevel=0 amdgpu.dcdebugmask=0
 
 power_management: "tuned"
 
+# Time suspended before hibernating, on kernels that support it.
+hibernate_delay: 2h
+
 regdomain: "US"
 
 # illuminanced:

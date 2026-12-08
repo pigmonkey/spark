@@ -1,17 +1,47 @@
-#!/bin/sh
+#!/bin/bash
+#
+# Lock the screen with i3lock, turning the screen off after 30 seconds.
+#
+# Before sleep, xss-lock passes a file descriptor in XSS_SLEEP_LOCK_FD and
+# delays sleep until it is closed, which happens once i3lock has locked the
+# screen. Based on /usr/share/doc/xss-lock/transfer-sleep-lock-i3lock.sh.
+#
+###############################################################################
 
-hash brightnessctl 2> /dev/null
-if [ $? -eq 0 ]; then
-    BRIGHTNESS=true
+pgrep -xu "$EUID" i3lock > /dev/null && exit
+
+# Save DPMS settings, if the server has DPMS; restored after unlock.
+read -r standby suspend off < <(xset q | awk '/Standby:/ {print $2, $4, $6}')
+if [[ -n $off ]]; then
+    if xset q | grep -q 'DPMS is Enabled'; then
+        dpms=+dpms
+    else
+        dpms=-dpms
+    fi
+    xset dpms 0 0 30
 fi
 
-if ! pidof i3lock > /dev/null; then
-    if [ "$BRIGHTNESS" = true ]; then
-        brightnessctl --quiet --save
-        brightnessctl --quiet set 10%
-    fi
-    /usr/bin/i3lock --color=1d2021 --ignore-empty-password --nofork
-    if [ "$BRIGHTNESS" = true ]; then
-        brightnessctl --quiet --restore
-    fi
+options=(--color=1d2021 --ignore-empty-password)
+
+if [[ -e /dev/fd/${XSS_SLEEP_LOCK_FD:--1} ]]; then
+    kill_i3lock() {
+        pkill -xu "$EUID" "$@" i3lock
+    }
+    trap kill_i3lock TERM INT
+    # i3lock must not inherit the sleep lock.
+    i3lock "${options[@]}" {XSS_SLEEP_LOCK_FD}<&-
+    # i3lock has forked, so the screen is locked: allow sleep.
+    exec {XSS_SLEEP_LOCK_FD}<&-
+    while kill_i3lock -0; do
+        sleep 0.5
+    done
+else
+    trap 'kill %%' TERM INT
+    i3lock --nofork "${options[@]}" &
+    wait
+fi
+
+# Setting timeouts enables DPMS, so set the previous state last.
+if [[ -n $off ]]; then
+    xset dpms "$standby" "$suspend" "$off" "$dpms"
 fi

@@ -24,11 +24,31 @@
   tags:
     - libinput
 
-- name: Copy logind configuration file
+- name: Push logind configuration
   ansible.builtin.copy:
-    src: logind.conf
-    dest: /etc/systemd/logind.conf
+    src: logind.conf.d/
+    dest: /etc/systemd/logind.conf.d/
     mode: "0644"
+
+# Only used by kernels that support hibernation.
+- name: Create sleep configuration directory
+  ansible.builtin.file:
+    path: /etc/systemd/sleep.conf.d
+    state: directory
+    mode: "0755"
+
+- name: Set hibernate delay
+  ansible.builtin.template:
+    src: sleep.conf.j2
+    dest: /etc/systemd/sleep.conf.d/laptop.conf
+    mode: "0644"
+  when: hibernate_delay is defined
+
+- name: Remove hibernate delay
+  ansible.builtin.file:
+    path: /etc/systemd/sleep.conf.d/laptop.conf
+    state: absent
+  when: hibernate_delay is not defined
 
 - name: Install poweralertd
   kewlfft.aur.aur:

@@ -1,15 +1,9 @@
 ---
-- name: Install xautolock
-  kewlfft.aur.aur:
-    name: xautolock
-  become: true
-  become_user: "{{ aur.user }}"
-  tags:
-    - aur
-
-- name: Install i3lock
+- name: Install xss-lock and i3lock
   community.general.pacman:
-    name: i3lock
+    name:
+      - xss-lock
+      - i3lock
     state: present
 
 - name: Push lock script
@@ -18,27 +12,12 @@
     dest: /usr/local/bin/lock
     mode: "0755"
 
-- name: Push screen lock service file
-  ansible.builtin.copy:
-    src: screenlock.service
-    dest: /etc/systemd/system/screenlock@.service
-    mode: "0644"
-  notify:
-    - Reload systemd config
-
-- name: Enable screen lock service
-  ansible.builtin.service:
-    name: "screenlock@{{ user.name }}.service"
-    enabled: true
-
-- name: Run xautolock in X sessions
+- name: Run xss-lock in X sessions
   ansible.builtin.import_role:
     name: session
     tasks_from: unit
   vars:
-    session_unit_name: xautolock
-    session_unit_description: Lock the screen when idle
-    session_unit_exec: >-
-      /usr/bin/xautolock -time 9 -locker /usr/local/bin/lock -detectsleep -secure
-      -corners 0-00 -cornerdelay 3 -cornerredelay 20
+    session_unit_name: xss-lock
+    session_unit_description: Lock the screen when idle or before sleep
+    session_unit_exec: /usr/bin/xss-lock --transfer-sleep-lock --session=${XDG_SESSION_ID} -- /usr/local/bin/lock
     session_unit_target: xsession.target
