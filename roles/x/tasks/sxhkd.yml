@@ -5,3 +5,15 @@
     state: present
   tags:
     - sxhkd
+
+- name: Run sxhkd in X sessions
+  ansible.builtin.import_role:
+    name: session
+    tasks_from: unit
+  vars:
+    session_unit_name: sxhkd
+    session_unit_description: Simple X hotkey daemon
+    session_unit_exec: /usr/bin/sxhkd
+    session_unit_target: xsession.target
+  tags:
+    - sxhkd

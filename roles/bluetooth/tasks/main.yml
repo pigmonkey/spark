@@ -43,3 +43,10 @@
     enabled: true
     state: started
   when: bluetooth.disable
+
+- name: Run blueman-applet in graphical sessions
+  ansible.builtin.import_role:
+    name: session
+    tasks_from: packaged
+  vars:
+    session_unit_name: blueman-applet

@@ -1,0 +1,16 @@
+---
+- name: Push xsession.target
+  ansible.builtin.copy:
+    src: xsession.target
+    dest: /etc/systemd/user/xsession.target
+    mode: "0644"
+
+- name: Start the systemd session from /etc/xprofile
+  ansible.builtin.blockinfile:
+    path: /etc/xprofile
+    marker: "# {mark} ANSIBLE MANAGED: systemd session"
+    block: |
+      dbus-update-activation-environment --systemd --all
+      systemctl --user start xsession.target
+    create: true
+    mode: "0644"

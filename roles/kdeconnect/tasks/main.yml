@@ -18,3 +18,12 @@
     unit: kdeconnect.service
     run_on: "{{ kdeconnect.run_on }}"
     user_unit: true
+
+- name: Run kdeconnect-indicator in graphical sessions
+  ansible.builtin.import_role:
+    name: session
+    tasks_from: unit
+  vars:
+    session_unit_name: kdeconnect-indicator
+    session_unit_description: KDE Connect tray indicator
+    session_unit_exec: /usr/bin/kdeconnect-indicator

@@ -1,0 +1,10 @@
+---
+- name: Install dunst
+  community.general.pacman:
+    name: dunst
+    state: present
+
+- name: Run dunst in graphical sessions
+  ansible.builtin.import_tasks: packaged.yml
+  vars:
+    session_unit_name: dunst

@@ -1,0 +1,22 @@
+---
+# Run a packaged user unit for the lifetime of a graphical session.
+- name: Create user unit directories for {{ session_unit_name }}
+  ansible.builtin.file:
+    path: "/etc/systemd/user/{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - "{{ session_unit_target }}.wants"
+    - "{{ session_unit_name }}.service.d"
+
+- name: Add session drop-in to user unit {{ session_unit_name }}
+  ansible.builtin.template:
+    src: session.conf.j2
+    dest: "/etc/systemd/user/{{ session_unit_name }}.service.d/session.conf"
+    mode: "0644"
+
+- name: Enable user unit {{ session_unit_name }}
+  ansible.builtin.file:
+    src: "/usr/lib/systemd/user/{{ session_unit_name }}.service"
+    dest: "/etc/systemd/user/{{ session_unit_target }}.wants/{{ session_unit_name }}.service"
+    state: link

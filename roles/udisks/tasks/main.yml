@@ -26,3 +26,12 @@
   community.general.pacman:
     name: udiskie
     state: present
+
+- name: Run udiskie in graphical sessions
+  ansible.builtin.import_role:
+    name: session
+    tasks_from: unit
+  vars:
+    session_unit_name: udiskie
+    session_unit_description: Removable disk automounter
+    session_unit_exec: /usr/bin/udiskie

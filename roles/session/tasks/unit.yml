@@ -1,0 +1,13 @@
+---
+# Run a program as a user unit for the lifetime of a graphical session.
+- name: Push user unit {{ session_unit_name }}
+  ansible.builtin.template:
+    src: session.service.j2
+    dest: "/etc/systemd/user/{{ session_unit_name }}.service"
+    mode: "0644"
+
+- name: Enable user unit {{ session_unit_name }}
+  ansible.builtin.systemd:
+    name: "{{ session_unit_name }}.service"
+    enabled: true
+    scope: global

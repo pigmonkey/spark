@@ -5,3 +5,15 @@
     state: present
   tags:
     - unclutter
+
+- name: Run unclutter in X sessions
+  ansible.builtin.import_role:
+    name: session
+    tasks_from: unit
+  vars:
+    session_unit_name: unclutter
+    session_unit_description: Hide idle mouse cursor
+    session_unit_exec: /usr/bin/unclutter
+    session_unit_target: xsession.target
+  tags:
+    - unclutter

@@ -1,0 +1,12 @@
+# {{ ansible_managed }}
+[Unit]
+Description={{ session_unit_description }}
+PartOf={{ session_unit_target }}
+After={{ session_unit_target }}
+
+[Service]
+ExecStart={{ session_unit_exec }}
+Restart=on-failure
+
+[Install]
+WantedBy={{ session_unit_target }}

@@ -76,6 +76,8 @@
   tags:
     - libinput
 
+- name: Include session tasks
+  ansible.builtin.include_tasks: session.yml
 - name: Include sxhkd tasks
   ansible.builtin.include_tasks: sxhkd.yml
 - name: Include unclutter tasks

@@ -1,14 +1,14 @@
 # {{ ansible_managed }}
 [Unit]
 Description=KDE Connect
-After=graphical.target
+PartOf=graphical-session.target
+After=graphical-session.target
 
 [Service]
-Environment=DISPLAY=:0
 ExecStart=/usr/bin/kdeconnectd
 ExecStop=/usr/bin/kquitapp5 --service org.kde.kdeconnect kdeconnectd
 Restart=on-failure
 BusName=org.kde.kdeconnect
 
 [Install]
-WantedBy=default.target
+WantedBy=graphical-session.target
