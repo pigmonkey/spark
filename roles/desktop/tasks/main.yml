@@ -23,3 +23,5 @@
   ansible.builtin.include_tasks: rofi.yml
 - name: Include dunst tasks
   ansible.builtin.include_tasks: dunst.yml
+- name: Include clip tasks
+  ansible.builtin.include_tasks: clip.yml

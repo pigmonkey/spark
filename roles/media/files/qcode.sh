@@ -16,7 +16,7 @@ if [ -n "$stdin" ]; then
 elif [ -n "$1" ]; then
     source="$1"
 else
-    source=$(xclip -o -selection clipboard)
+    source=$(clip -o)
 fi
 
 echo "$source" | qrencode --size=10 -o - | $IMG_VIEWER -

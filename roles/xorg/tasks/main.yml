@@ -34,6 +34,11 @@
     name: xorg-xwininfo
     state: present
 
+- name: Install xclip
+  community.general.pacman:
+    name: xclip
+    state: present
+
 - name: Install xautomation
   community.general.pacman:
     name: xautomation

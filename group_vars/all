@@ -119,7 +119,7 @@ browser_choices:
     - tor-browser-en
     - play
     - qcode
-    - "| xclip -selection c"
+    - "| clip"
 
 gitannex:
     stop_on_untrusted: True
