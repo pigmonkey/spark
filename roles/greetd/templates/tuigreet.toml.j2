@@ -1,0 +1,31 @@
+# {{ ansible_managed }}
+[session]
+command = "startx"
+environments = [
+    "XDG_SESSION_TYPE=x11",
+    "XDG_CURRENT_DESKTOP={{ desktop_environment }}",
+]
+
+[display]
+show_time = true
+show_title = false
+battery = true
+
+[remember]
+username = true
+
+[secret]
+mode = "characters"
+
+# Console palette names; see /etc/vtrgb.
+[theme]
+border = "lightblue"
+title = "lightyellow"
+greet = "lightyellow"
+text = "gray"
+time = "gray"
+prompt = "lightgreen"
+input = "white"
+action = "lightcyan"
+button = "lightyellow"
+container = "black"

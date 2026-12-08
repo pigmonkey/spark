@@ -1,0 +1,12 @@
+[Unit]
+Description=Set the console color palette
+DefaultDependencies=no
+After=systemd-vconsole-setup.service
+Before=greetd.service getty.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/setvtrgb /etc/vtrgb
+
+[Install]
+WantedBy=sysinit.target

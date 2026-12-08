@@ -12,6 +12,18 @@
     dest: /etc/greetd/config.toml
     mode: "0644"
 
+- name: Create tuigreet config directory
+  ansible.builtin.file:
+    path: /etc/tuigreet
+    state: directory
+    mode: "0755"
+
+- name: Push tuigreet config
+  ansible.builtin.template:
+    src: tuigreet.toml.j2
+    dest: /etc/tuigreet/config.toml
+    mode: "0644"
+
 - name: Unlock GNOME Keyring at login
   ansible.builtin.lineinfile:
     path: /etc/pam.d/greetd
@@ -23,6 +35,24 @@
     - { type: session, args: "    optional     pam_gnome_keyring.so auto_start" }
   loop_control:
     label: "{{ item.type }}"
+
+- name: Push console color palette
+  ansible.builtin.copy:
+    src: vtrgb
+    dest: /etc/vtrgb
+    mode: "0644"
+
+- name: Push setvtrgb service
+  ansible.builtin.copy:
+    src: setvtrgb.service
+    dest: /etc/systemd/system/setvtrgb.service
+    mode: "0644"
+
+- name: Enable setvtrgb service
+  ansible.builtin.systemd:
+    name: setvtrgb.service
+    enabled: true
+    daemon_reload: true
 
 - name: Enable greetd as the display manager
   ansible.builtin.systemd:
