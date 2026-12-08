@@ -1,0 +1,9 @@
+[Unit]
+Description=Look up the current location hourly
+
+[Timer]
+OnActiveSec=30s
+OnUnitActiveSec=1h
+
+[Install]
+WantedBy=timers.target

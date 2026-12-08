@@ -59,7 +59,7 @@
     - { role: visidata, tags: ["visidata"] }
     - { role: pdf, tags: ["pdf"] }
     - { role: dictd, tags: ["dictd"] }
-    - { role: redshift, tags: ["redshift"] }
+    - { role: gammastep, tags: ["gammastep"] }
     - { role: transmission, tags: ["transmission"] }
     - { role: libvirt, tags: ["libvirt"] }
     - { role: virtualbox, tags: ["virtualbox"] }
@@ -73,7 +73,7 @@
     - { role: calibre, tags: ["calibre"] }
     - { role: aws, tags: ["aws"] }
     - { role: parcimonie, tags: ["parcimonie"], when: "tor is defined" }
-    - { role: localtime, tags: ["localtime"], when: "localtime is defined" }
+    - { role: geolocate, tags: ["geolocate"], when: "geolocate is defined" }
     - { role: wormhole, tags: ["wormhole"] }
     - { role: bluetooth, tags: ["bluetooth"], when: "bluetooth is defined" }
     - { role: wttr, tags: ["wttr"] }

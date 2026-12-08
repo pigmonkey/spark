@@ -137,8 +137,12 @@ etesync: False
 tor:
     run_on: trusted
 
-localtime:
+geolocate:
     run_on: trusted
+    # IP lookup returning latitude, longitude and time_zone.
+    ip_url: https://ifconfig.co/json
+    # Send nearby Wi-Fi networks to beaconDB for better coordinates.
+    wifi: false
 
 unbound:
     tls: True

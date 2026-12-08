@@ -1,0 +1,31 @@
+---
+- name: Push geolocate script
+  ansible.builtin.copy:
+    src: geolocate.py
+    dest: /usr/local/bin/geolocate
+    mode: "0755"
+
+- name: Push geolocate service
+  ansible.builtin.template:
+    src: geolocate.service.j2
+    dest: /etc/systemd/system/geolocate.service
+    mode: "0644"
+  register: geolocate_service
+
+- name: Push geolocate timer
+  ansible.builtin.copy:
+    src: geolocate.timer
+    dest: /etc/systemd/system/geolocate.timer
+    mode: "0644"
+  register: geolocate_timer
+
+- name: Reload systemd config
+  ansible.builtin.systemd:
+    daemon_reload: true
+  when: geolocate_service.changed or geolocate_timer.changed
+
+- name: Include nmtrust unit tasks
+  ansible.builtin.include_tasks: roles/nmtrust/tasks/unit.yml
+  vars:
+    unit: geolocate.timer
+    run_on: "{{ geolocate.run_on }}"

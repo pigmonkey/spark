@@ -1,0 +1,12 @@
+# {{ ansible_managed }}
+[Unit]
+Description=Watch the saved location
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Path]
+PathChanged={{ geolocate_location }}
+Unit=gammastep-location.service
+
+[Install]
+WantedBy=graphical-session.target

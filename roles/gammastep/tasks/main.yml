@@ -1,0 +1,41 @@
+---
+- name: Install gammastep and its indicator dependencies
+  community.general.pacman:
+    name:
+      - gammastep
+      - gtk3
+      - libappindicator-gtk3
+      - python-gobject
+      - python-xdg
+    state: present
+
+- name: Run gammastep-indicator in graphical sessions
+  ansible.builtin.import_role:
+    name: session
+    tasks_from: packaged
+  vars:
+    session_unit_name: gammastep-indicator
+
+- name: Add location drop-in to gammastep-indicator
+  ansible.builtin.template:
+    src: location.conf.j2
+    dest: /etc/systemd/user/gammastep-indicator.service.d/location.conf
+    mode: "0644"
+
+- name: Push location watcher
+  ansible.builtin.template:
+    src: gammastep-location.path.j2
+    dest: /etc/systemd/user/gammastep-location.path
+    mode: "0644"
+
+- name: Push location restart service
+  ansible.builtin.copy:
+    src: gammastep-location.service
+    dest: /etc/systemd/user/gammastep-location.service
+    mode: "0644"
+
+- name: Enable location watcher
+  ansible.builtin.file:
+    src: /etc/systemd/user/gammastep-location.path
+    dest: /etc/systemd/user/graphical-session.target.wants/gammastep-location.path
+    state: link
