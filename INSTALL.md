@@ -94,15 +94,17 @@ Change root into the base install and perform base configuration tasks.
     $ systemctl enable NetworkManager.service
     $ passwd
 
-Set the systemd-based mkinitcpio hooks for encryption and LVM.
-
-    $ sed -i 's/^HOOKS=.*/HOOKS=(base systemd autodetect microcode modconf kms keyboard sd-vconsole block sd-encrypt lvm2 filesystems fsck)/' /etc/mkinitcpio.conf
-
-Add a keyfile to the initramfs, so the passphrase is only entered once, in GRUB. The initramfs uses `/etc/cryptsetup-keys.d/lvm.key` for the `lvm` volume automatically.
+Add a keyfile for the initramfs, so the passphrase is only entered once, in GRUB. The initramfs uses `/etc/cryptsetup-keys.d/lvm.key` for the `lvm` volume automatically.
 
     $ dd bs=512 count=4 if=/dev/random iflag=fullblock | install -D -m 0600 /dev/stdin /etc/cryptsetup-keys.d/lvm.key
     $ cryptsetup luksAddKey $DEVCRYPT /etc/cryptsetup-keys.d/lvm.key
-    $ sed -i 's/^FILES=.*/FILES=(\/etc\/cryptsetup-keys.d\/lvm.key)/' /etc/mkinitcpio.conf
+
+Configure the systemd-based initramfs for encryption and LVM in a drop-in.
+
+    $ cat > /etc/mkinitcpio.conf.d/encryption.conf << 'EOF'
+    FILES=(/etc/cryptsetup-keys.d/lvm.key)
+    HOOKS=(base systemd autodetect microcode modconf kms keyboard sd-vconsole block sd-encrypt lvm2 filesystems fsck)
+    EOF
     $ mkinitcpio -P
 
 Configure GRUB.
