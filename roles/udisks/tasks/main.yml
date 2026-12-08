@@ -24,7 +24,9 @@
 
 - name: Install udiskie
   community.general.pacman:
-    name: udiskie
+    name:
+      - udiskie
+      - libappindicator-gtk3
     state: present
 
 - name: Run udiskie in graphical sessions

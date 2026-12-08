@@ -58,4 +58,4 @@
   vars:
     session_unit_name: nm-applet
     session_unit_description: NetworkManager applet
-    session_unit_exec: /usr/bin/nm-applet
+    session_unit_exec: /usr/bin/nm-applet --indicator
