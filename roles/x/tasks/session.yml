@@ -10,6 +10,9 @@
     path: /etc/xprofile
     marker: "# {mark} ANSIBLE MANAGED: systemd session"
     block: |
+      systemctl --user daemon-reload
+      systemctl --user stop graphical-session.target
+      systemctl --user reset-failed
       dbus-update-activation-environment --systemd --all
       systemctl --user start xsession.target
     create: true
