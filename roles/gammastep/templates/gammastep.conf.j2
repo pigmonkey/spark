@@ -1,7 +1,9 @@
 # {{ ansible_managed }}
 # Set temperatures, and use the location saved by geolocate if any;
 # otherwise gammastep's own location-provider setting applies.
+# -r: no fade on start and stop, so stopping (logout, fullscreen mpv) is
+# immediate instead of a 5 second fade. Dusk and dawn stay gradual.
 [Service]
 EnvironmentFile=-{{ geolocate_location }}
 ExecStart=
-ExecStart=/bin/sh -c 'exec /usr/bin/gammastep-indicator -t {{ gammastep.temp_day }}:{{ gammastep.temp_night }} $${LATITUDE:+-l $$LATITUDE:$$LONGITUDE}'
+ExecStart=/bin/sh -c 'exec /usr/bin/gammastep-indicator -r -t {{ gammastep.temp_day }}:{{ gammastep.temp_night }} $${LATITUDE:+-l $$LATITUDE:$$LONGITUDE}'
