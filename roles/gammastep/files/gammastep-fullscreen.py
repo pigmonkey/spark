@@ -75,6 +75,10 @@ def main():
                 action, held = step(new, active(), held)
                 if action:
                     subprocess.run(["systemctl", "--user", action, UNIT], check=False)
+                    # Refresh the bar's gammastep block (signal 1).
+                    subprocess.run(
+                        ["pkill", "-RTMIN+1", "-x", "i3status-rs"], check=False
+                    )
                 state = new
         # The window manager restarted or exited; resubscribe.
         events.wait()
