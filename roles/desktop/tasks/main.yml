@@ -13,19 +13,19 @@
   tags:
     - user
 
-- name: Include XDG tasks
-  ansible.builtin.include_tasks: xdg.yml
-- name: Include ICC tasks
-  ansible.builtin.include_tasks: icc.yml
+- name: Import XDG tasks
+  ansible.builtin.import_tasks: xdg.yml
+- name: Import ICC tasks
+  ansible.builtin.import_tasks: icc.yml
   tags:
     - icc
-- name: Include rofi tasks
-  ansible.builtin.include_tasks: rofi.yml
-- name: Include dunst tasks
-  ansible.builtin.include_tasks: dunst.yml
-- name: Include clip tasks
-  ansible.builtin.include_tasks: clip.yml
-- name: Include app2unit tasks
-  ansible.builtin.include_tasks: app2unit.yml
-- name: Include status bar tasks
-  ansible.builtin.include_tasks: statusbar.yml
+- name: Import rofi tasks
+  ansible.builtin.import_tasks: rofi.yml
+- name: Import dunst tasks
+  ansible.builtin.import_tasks: dunst.yml
+- name: Import clip tasks
+  ansible.builtin.import_tasks: clip.yml
+- name: Import app2unit tasks
+  ansible.builtin.import_tasks: app2unit.yml
+- name: Import status bar tasks
+  ansible.builtin.import_tasks: statusbar.yml

@@ -1,14 +1,14 @@
 ---
-- name: Include TLP tasks
-  ansible.builtin.include_tasks: tlp.yml
+- name: Import TLP tasks
+  ansible.builtin.import_tasks: tlp.yml
   when: power_management is defined and power_management == "tlp"
 
-- name: Include tuned tasks
-  ansible.builtin.include_tasks: tuned.yml
+- name: Import tuned tasks
+  ansible.builtin.import_tasks: tuned.yml
   when: power_management is defined and power_management == "tuned"
 
-- name: Include Framework tasks
-  ansible.builtin.include_tasks: framework.yml
+- name: Import Framework tasks
+  ansible.builtin.import_tasks: framework.yml
   when: power_management is defined and power_management == "tuned" and ansible_system_vendor == "Framework"
 
 - name: Install x86_energy_perf_policy

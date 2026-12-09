@@ -28,8 +28,8 @@
     - Reload systemd config
     - Restart mailsync
 
-- name: Include nmtrust unit tasks
-  ansible.builtin.include_tasks: roles/nmtrust/tasks/unit.yml
+- name: Import nmtrust unit tasks
+  ansible.builtin.import_tasks: roles/nmtrust/tasks/unit.yml
   vars:
     unit: mailsync.timer
     run_on: "{{ mail.sync_on }}"

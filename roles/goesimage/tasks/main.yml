@@ -82,8 +82,8 @@
     scope: global
   when: wayland_session
 
-- name: Include nmtrust unit tasks
-  ansible.builtin.include_tasks: roles/nmtrust/tasks/unit.yml
+- name: Import nmtrust unit tasks
+  ansible.builtin.import_tasks: roles/nmtrust/tasks/unit.yml
   vars:
     unit: goesimage.timer
     run_on: "{{ goesimage.run_on }}"

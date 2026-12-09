@@ -5,10 +5,10 @@
     dest: /usr/local/bin/lock
     mode: "0755"
 
-- name: Include X tasks
-  ansible.builtin.include_tasks: x.yml
+- name: Import X tasks
+  ansible.builtin.import_tasks: x.yml
   when: x_session
 
-- name: Include Wayland tasks
-  ansible.builtin.include_tasks: wayland.yml
+- name: Import Wayland tasks
+  ansible.builtin.import_tasks: wayland.yml
   when: wayland_session

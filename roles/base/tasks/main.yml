@@ -19,15 +19,15 @@
     name: "{{ hostname }}"
   when: hostname is defined
 
-- name: Include user tasks
-  ansible.builtin.include_tasks: user.yml
-- name: Include sudo tasks
-  ansible.builtin.include_tasks: sudo.yml
-- name: Include AUR user tasks
-  ansible.builtin.include_tasks: aur_user.yml
-- name: Include shell tasks
-  ansible.builtin.include_tasks: shell.yml
-- name: Include packages tasks
-  ansible.builtin.include_tasks: packages.yml
-- name: Include journal tasks
-  ansible.builtin.include_tasks: journal.yml
+- name: Import user tasks
+  ansible.builtin.import_tasks: user.yml
+- name: Import sudo tasks
+  ansible.builtin.import_tasks: sudo.yml
+- name: Import AUR user tasks
+  ansible.builtin.import_tasks: aur_user.yml
+- name: Import shell tasks
+  ansible.builtin.import_tasks: shell.yml
+- name: Import packages tasks
+  ansible.builtin.import_tasks: packages.yml
+- name: Import journal tasks
+  ansible.builtin.import_tasks: journal.yml

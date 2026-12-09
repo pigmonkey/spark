@@ -12,8 +12,8 @@
   notify:
     - Reload systemd config
 
-- name: Include nmtrust unit tasks
-  ansible.builtin.include_tasks: roles/nmtrust/tasks/unit.yml
+- name: Import nmtrust unit tasks
+  ansible.builtin.import_tasks: roles/nmtrust/tasks/unit.yml
   vars:
     unit: kdeconnect.service
     run_on: "{{ kdeconnect.run_on }}"

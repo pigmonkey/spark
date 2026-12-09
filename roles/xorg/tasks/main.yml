@@ -48,15 +48,15 @@
   tags:
     - libinput
 
-- name: Include session tasks
-  ansible.builtin.include_tasks: session.yml
-- name: Include snixembed tasks
-  ansible.builtin.include_tasks: snixembed.yml
-- name: Include unclutter tasks
-  ansible.builtin.include_tasks: unclutter.yml
-- name: Include autorandr tasks
-  ansible.builtin.include_tasks: autorandr.yml
-- name: Include ICC tasks
-  ansible.builtin.include_tasks: icc.yml
+- name: Import session tasks
+  ansible.builtin.import_tasks: session.yml
+- name: Import snixembed tasks
+  ansible.builtin.import_tasks: snixembed.yml
+- name: Import unclutter tasks
+  ansible.builtin.import_tasks: unclutter.yml
+- name: Import autorandr tasks
+  ansible.builtin.import_tasks: autorandr.yml
+- name: Import ICC tasks
+  ansible.builtin.import_tasks: icc.yml
   tags:
     - icc

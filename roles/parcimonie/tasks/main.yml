@@ -15,8 +15,8 @@
     dest: /etc/parcimonie.sh.d/{{ user.name }}.conf
     mode: "0644"
 
-- name: Include nmtrust unit tasks
-  ansible.builtin.include_tasks: roles/nmtrust/tasks/unit.yml
+- name: Import nmtrust unit tasks
+  ansible.builtin.import_tasks: roles/nmtrust/tasks/unit.yml
   vars:
     unit: "parcimonie.sh@{{ user.name }}.service"
     run_on: "{{ tor.run_on }}"

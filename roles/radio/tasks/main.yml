@@ -9,8 +9,8 @@
     name: hamlib
     state: present
 
-- name: Include RTL-SDR tasks
-  ansible.builtin.include_tasks: rtl-sdr.yml
-- name: Include radio ops tasks
-  ansible.builtin.include_tasks: radio_ops.yml
-# - ansible.builtin.include_tasks: radio_mgmt.yml
+- name: Import RTL-SDR tasks
+  ansible.builtin.import_tasks: rtl-sdr.yml
+- name: Import radio ops tasks
+  ansible.builtin.import_tasks: radio_ops.yml
+# - ansible.builtin.import_tasks: radio_mgmt.yml

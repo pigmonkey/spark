@@ -6,8 +6,8 @@
       - torsocks
     state: present
 
-- name: Include nmtrust unit tasks
-  ansible.builtin.include_tasks: roles/nmtrust/tasks/unit.yml
+- name: Import nmtrust unit tasks
+  ansible.builtin.import_tasks: roles/nmtrust/tasks/unit.yml
   vars:
     unit: tor.service
     run_on: "{{ tor.run_on }}"

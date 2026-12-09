@@ -1,26 +1,26 @@
 ---
-- name: Include beets tasks
-  ansible.builtin.include_tasks: beets.yml
-- name: Include ImageMagick tasks
-  ansible.builtin.include_tasks: imagemagick.yml
-- name: Include Inkscape tasks
-  ansible.builtin.include_tasks: inkscape.yml
-- name: Include GIMP tasks
-  ansible.builtin.include_tasks: gimp.yml
-- name: Include gThumb tasks
-  ansible.builtin.include_tasks: gthumb.yml
-- name: Include feh tasks
-  ansible.builtin.include_tasks: feh.yml
-- name: Include imv tasks
-  ansible.builtin.include_tasks: imv.yml
-- name: Include teiler tasks
-  ansible.builtin.include_tasks: teiler.yml
-- name: Include flac2all tasks
-  ansible.builtin.include_tasks: flac2all.yml
-- name: Include Darktable tasks
-  ansible.builtin.include_tasks: darktable.yml
-- name: Include qcode tasks
-  ansible.builtin.include_tasks: qcode.yml
+- name: Import beets tasks
+  ansible.builtin.import_tasks: beets.yml
+- name: Import ImageMagick tasks
+  ansible.builtin.import_tasks: imagemagick.yml
+- name: Import Inkscape tasks
+  ansible.builtin.import_tasks: inkscape.yml
+- name: Import GIMP tasks
+  ansible.builtin.import_tasks: gimp.yml
+- name: Import gThumb tasks
+  ansible.builtin.import_tasks: gthumb.yml
+- name: Import feh tasks
+  ansible.builtin.import_tasks: feh.yml
+- name: Import imv tasks
+  ansible.builtin.import_tasks: imv.yml
+- name: Import teiler tasks
+  ansible.builtin.import_tasks: teiler.yml
+- name: Import flac2all tasks
+  ansible.builtin.import_tasks: flac2all.yml
+- name: Import Darktable tasks
+  ansible.builtin.import_tasks: darktable.yml
+- name: Import qcode tasks
+  ansible.builtin.import_tasks: qcode.yml
 
 - name: Install misc media codecs and helpers
   community.general.pacman:
