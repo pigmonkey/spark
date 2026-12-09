@@ -136,6 +136,16 @@
     - qutebrowser
     - firejail
 
+- name: Allow qutebrowser to share the screen under Wayland
+  ansible.builtin.lineinfile:
+    dest: /etc/firejail/qutebrowser.local
+    line: "dbus-user.talk org.freedesktop.portal.Desktop"
+    create: true
+    mode: "0644"
+  tags:
+    - qutebrowser
+    - firejail
+
 - name: Push rofi browser chooser
   ansible.builtin.template:
     src: browser.sh.j2
