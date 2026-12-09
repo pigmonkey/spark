@@ -11,7 +11,7 @@ import subprocess
 import time
 
 MSG = "swaymsg" if os.environ.get("SWAYSOCK") else "i3-msg"
-UNIT = "gammastep-indicator.service"
+UNIT = "gammastep.service"
 
 
 def query(kind):
@@ -39,8 +39,29 @@ def watching():
     return fullscreen_mpv(query("get_tree"), workspaces)
 
 
+def active():
+    return (
+        subprocess.run(["systemctl", "--user", "--quiet", "is-active", UNIT]).returncode
+        == 0
+    )
+
+
+def step(fullscreen, running, held):
+    """Return (systemctl action or None, held).
+
+    held: gammastep is off because this watcher stopped it. Only then does
+    leaving fullscreen start it again; one the user turned off stays off.
+    """
+    if fullscreen and running and not held:
+        return "stop", True
+    if not fullscreen and held:
+        return "start", False
+    return None, held
+
+
 def main():
     state = None
+    held = False
     while True:
         events = subprocess.Popen(
             [MSG, "-t", "subscribe", "-m", '["window", "workspace"]'],
@@ -51,8 +72,9 @@ def main():
         for _ in itertools.chain([None], events.stdout):
             new = watching()
             if new != state:
-                action = "stop" if new else "start"
-                subprocess.run(["systemctl", "--user", action, UNIT], check=False)
+                action, held = step(new, active(), held)
+                if action:
+                    subprocess.run(["systemctl", "--user", action, UNIT], check=False)
                 state = new
         # The window manager restarted or exited; resubscribe.
         events.wait()

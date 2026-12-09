@@ -1,0 +1,11 @@
+#!/bin/sh
+# {{ ansible_managed }}
+# Run gammastep with spark's temperatures and the location geolocate saved,
+# if any; otherwise gammastep's own location-provider setting applies.
+# Arguments pass through: gammastep.service runs it bare, the status bar with
+# -p to print the current period and temperature.
+# -r: no fade on start and stop, so stopping (logout, fullscreen mpv) is
+# immediate instead of a 5 second fade. Dusk and dawn stay gradual.
+location={{ geolocate_location }}
+[ -r "$location" ] && . "$location"
+exec /usr/bin/gammastep -r -t {{ gammastep.temp_day }}:{{ gammastep.temp_night }} ${LATITUDE:+-l "$LATITUDE:$LONGITUDE"} "$@"

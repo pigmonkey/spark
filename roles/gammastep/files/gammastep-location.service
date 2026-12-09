@@ -3,4 +3,4 @@ Description=Restart gammastep with the new location
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/systemctl --user try-restart gammastep-indicator.service
+ExecStart=/usr/bin/systemctl --user try-restart gammastep.service

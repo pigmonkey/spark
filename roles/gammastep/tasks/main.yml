@@ -1,25 +1,26 @@
 ---
-- name: Install gammastep and its indicator dependencies
+- name: Install gammastep
   community.general.pacman:
-    name:
-      - gammastep
-      - gtk3
-      - libappindicator-gtk3
-      - python-gobject
-      - python-xdg
+    name: gammastep
     state: present
 
-- name: Run gammastep-indicator in graphical sessions
+- name: Push gammastep run script
+  ansible.builtin.template:
+    src: gammastep-run.j2
+    dest: /usr/local/bin/gammastep-run
+    mode: "0755"
+
+- name: Run gammastep in graphical sessions
   ansible.builtin.import_role:
     name: session
     tasks_from: packaged
   vars:
-    session_unit_name: gammastep-indicator
+    session_unit_name: gammastep
 
-- name: Add settings drop-in to gammastep-indicator
+- name: Add settings drop-in to gammastep
   ansible.builtin.template:
     src: gammastep.conf.j2
-    dest: /etc/systemd/user/gammastep-indicator.service.d/gammastep.conf
+    dest: /etc/systemd/user/gammastep.service.d/gammastep.conf
     mode: "0644"
 
 - name: Push location watcher
