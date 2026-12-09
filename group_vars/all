@@ -234,6 +234,7 @@ base_fonts:
     - ttf-ibm-plex
     - ttf-inconsolata
     - ttf-liberation
+    - ttf-nerd-fonts-symbols-mono
     - ttf-opensans
     - ttf-ubuntu-font-family
 
