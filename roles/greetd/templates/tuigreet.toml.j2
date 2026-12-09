@@ -1,9 +1,15 @@
 # {{ ansible_managed }}
+{% set default = greetd_sessions[desktop_environments[0]] %}
 [session]
-command = "startx"
+# Session menu (F3): spark's entries only. X entries run their own startx.
+sessions_dirs = ["/usr/local/share/spark/wayland-sessions"]
+xsessions_dirs = ["/usr/local/share/spark/xsessions"]
+xsession_wrapper = "/usr/bin/env"
+# Default until a session is remembered: the first desktop_environments entry.
+command = "{{ default.exec }}"
 environments = [
-    "XDG_SESSION_TYPE=x11",
-    "XDG_CURRENT_DESKTOP={{ desktop_environment }}",
+    "XDG_SESSION_TYPE={{ 'x11' if default.type == 'x' else 'wayland' }}",
+    "XDG_CURRENT_DESKTOP={{ default.desktop_names | replace(';', ':') }}",
 ]
 
 [display]
@@ -13,6 +19,7 @@ battery = true
 
 [remember]
 username = true
+session = true
 
 [secret]
 mode = "characters"

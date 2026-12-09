@@ -27,3 +27,5 @@
   ansible.builtin.include_tasks: clip.yml
 - name: Include app2unit tasks
   ansible.builtin.include_tasks: app2unit.yml
+- name: Include status bar tasks
+  ansible.builtin.include_tasks: statusbar.yml

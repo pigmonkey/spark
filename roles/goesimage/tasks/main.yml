@@ -60,6 +60,28 @@
     - goesimage-wallpaper.service
     - goesimage-wallpaper.path
 
+- name: Install swaybg
+  community.general.pacman:
+    name: swaybg
+    state: present
+  when: wayland_session
+
+- name: Push Wayland wallpaper service
+  ansible.builtin.copy:
+    src: swaybg.service
+    dest: /etc/systemd/user/swaybg.service
+    mode: "0644"
+  when: wayland_session
+  notify:
+    - Reload systemd config
+
+- name: Enable Wayland wallpaper service
+  ansible.builtin.systemd:
+    name: swaybg.service
+    enabled: true
+    scope: global
+  when: wayland_session
+
 - name: Include nmtrust unit tasks
   ansible.builtin.include_tasks: roles/nmtrust/tasks/unit.yml
   vars:

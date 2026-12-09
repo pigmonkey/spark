@@ -1,0 +1,4 @@
+# {{ ansible_managed }}
+# The internal panel's color profile. sway applies it only with the Vulkan
+# renderer, which /etc/xdg/uwsm/env-sway selects.
+output eDP-1 color_profile icc {{ desktop_icc_profile }}

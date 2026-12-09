@@ -1,0 +1,56 @@
+---
+- name: Install Wayland session tools
+  community.general.pacman:
+    name:
+      - uwsm
+      - xorg-xwayland
+      - wl-clipboard
+      - wtype
+      - xdg-desktop-portal
+      - xdg-desktop-portal-gtk
+      - kanshi
+      - grim
+      - slurp
+      - wlr-randr
+      - wdisplays
+    state: present
+
+- name: Push wlsession.target
+  ansible.builtin.copy:
+    src: wlsession.target
+    dest: /etc/systemd/user/wlsession.target
+    mode: "0644"
+
+- name: Create uwsm session drop-in directory
+  ansible.builtin.file:
+    path: /etc/systemd/user/wayland-session@.target.d
+    state: directory
+    mode: "0755"
+
+- name: Start wlsession.target with uwsm sessions
+  ansible.builtin.copy:
+    src: wlsession.conf
+    dest: /etc/systemd/user/wayland-session@.target.d/wlsession.conf
+    mode: "0644"
+
+- name: Create portal config directory
+  ansible.builtin.file:
+    path: /etc/xdg/xdg-desktop-portal
+    state: directory
+    mode: "0755"
+
+- name: Disable portals under i3
+  ansible.builtin.copy:
+    src: i3-portals.conf
+    dest: /etc/xdg/xdg-desktop-portal/i3-portals.conf
+    mode: "0644"
+
+- name: Run kanshi in Wayland sessions
+  ansible.builtin.import_role:
+    name: session
+    tasks_from: unit
+  vars:
+    session_unit_name: kanshi
+    session_unit_description: Apply monitor profiles
+    session_unit_exec: /usr/bin/kanshi
+    session_unit_target: wlsession.target

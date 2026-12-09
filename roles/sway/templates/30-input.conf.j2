@@ -1,0 +1,13 @@
+# {{ ansible_managed }}
+# Input settings matching the X session's xorg.conf.d files.
+input type:touchpad click_method clickfinger
+{% if libinput.middle_click_scroll is defined %}
+{# X numbers buttons from 8 up as evdev BTN_SIDE onward. #}
+{% set buttons = {8: 'BTN_SIDE', 9: 'BTN_EXTRA', 10: 'BTN_FORWARD', 11: 'BTN_BACK', 12: 'BTN_TASK'} %}
+
+# Scroll by holding X button {{ libinput.middle_click_scroll }} and moving the pointer.
+input type:pointer {
+    scroll_method on_button_down
+    scroll_button {{ buttons[libinput.middle_click_scroll | int] }}
+}
+{% endif %}

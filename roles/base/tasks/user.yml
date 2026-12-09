@@ -55,6 +55,22 @@
   tags:
     - user
 
+- name: Enable lingering for user
+  ansible.builtin.command: loginctl enable-linger {{ user.name }}
+  args:
+    creates: /var/lib/systemd/linger/{{ user.name }}
+  when: user.linger | default(false)
+  tags:
+    - user
+
+- name: Disable lingering for user
+  ansible.builtin.command: loginctl disable-linger {{ user.name }}
+  args:
+    removes: /var/lib/systemd/linger/{{ user.name }}
+  when: not (user.linger | default(false))
+  tags:
+    - user
+
 - name: Start user systemd instance
   ansible.builtin.service:
     name: "user@{{ user.uid }}"

@@ -8,6 +8,9 @@ user:
     log:
         dir: log
         rotate: 8
+    # Keep the user's systemd instance running from boot and after logout, so
+    # user services (e.g. a tmux server) outlive sessions.
+    linger: true
 
 hostname: nous
 
@@ -213,7 +216,10 @@ libinput:
 
 display_manager: greetd
 
-desktop_environment: i3
+# Sessions offered at login; the first is the default.
+desktop_environments:
+    - i3
+    - sway
 
 base_fonts:
     - adobe-source-code-pro-fonts

@@ -13,6 +13,7 @@
       systemctl --user daemon-reload
       systemctl --user stop graphical-session.target
       systemctl --user reset-failed
+      systemctl --user unset-environment WAYLAND_DISPLAY SWAYSOCK
       dbus-update-activation-environment --systemd --all
       systemctl --user start xsession.target
     create: true

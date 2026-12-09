@@ -1,0 +1,17 @@
+---
+- name: Install xss-lock and i3lock
+  community.general.pacman:
+    name:
+      - xss-lock
+      - i3lock
+    state: present
+
+- name: Run xss-lock in X sessions
+  ansible.builtin.import_role:
+    name: session
+    tasks_from: unit
+  vars:
+    session_unit_name: xss-lock
+    session_unit_description: Lock the screen when idle or before sleep
+    session_unit_exec: /usr/bin/xss-lock --transfer-sleep-lock --session=${XDG_SESSION_ID} -- /usr/local/bin/lock
+    session_unit_target: xsession.target

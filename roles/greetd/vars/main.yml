@@ -1,0 +1,15 @@
+---
+# Login sessions spark offers, keyed by desktop_environments entry. X sessions
+# run startx, so .xinitrc and the xprofiles run; Wayland sessions start
+# through uwsm, which runs the systemd session.
+greetd_sessions:
+  i3:
+    name: i3
+    type: x
+    exec: startx
+    desktop_names: i3
+  sway:
+    name: sway
+    type: wayland
+    exec: uwsm start -- sway.desktop
+    desktop_names: sway;wlroots

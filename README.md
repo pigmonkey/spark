@@ -56,6 +56,17 @@ chezmoi's `sourceDir`.
 
 These tasks will be skipped if the `dotfiles` variable is not defined.
 
+## Desktops
+
+The `desktop_environments` list sets the sessions offered at login: [i3][12]
+on X and [sway][13] on Wayland, both by default. The first entry is the
+default session; tuigreet's session menu (F3) switches, and it remembers the
+last choice.
+
+Each session runs a systemd user session: `xsession.target` for X,
+`wlsession.target` for Wayland, both bound to `graphical-session.target`.
+Units for both sessions hang off `graphical-session.target`.
+
 ## Tagging
 
 All tasks are tagged with their role, allowing them to be skipped by tag in
@@ -134,3 +145,5 @@ the `network.trusted_uuid` list. NetworkManager UUIDs may be discovered using
 [9]: https://wiki.archlinux.org/index.php/AUR_helpers
 [10]: https://github.com/netblue30/firejail
 [11]: https://github.com/pigmonkey/nmtrust
+[12]: https://i3wm.org
+[13]: https://swaywm.org

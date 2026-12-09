@@ -1,0 +1,65 @@
+---
+- name: Install sway
+  community.general.pacman:
+    name:
+      - sway
+      - xdg-desktop-portal-wlr
+    state: present
+  tags:
+    - libinput
+    - icc
+
+- name: Push sway portal config
+  ansible.builtin.copy:
+    src: sway-portals.conf
+    dest: /etc/xdg/xdg-desktop-portal/sway-portals.conf
+    mode: "0644"
+
+- name: Push sway input settings
+  ansible.builtin.template:
+    src: 30-input.conf.j2
+    dest: /etc/sway/config.d/30-input.conf
+    mode: "0644"
+  tags:
+    - libinput
+
+- name: Install Vulkan drivers
+  community.general.pacman:
+    name:
+      - vulkan-radeon
+      - vulkan-intel
+    state: present
+  when: desktop_icc_profile | default('') | length > 0
+  tags:
+    - icc
+
+- name: Create uwsm config directory
+  ansible.builtin.file:
+    path: /etc/xdg/uwsm
+    state: directory
+    mode: "0755"
+  tags:
+    - icc
+
+- name: Push sway color profile and renderer
+  ansible.builtin.template:
+    src: "{{ item.src }}"
+    dest: "{{ item.dest }}"
+    mode: "0644"
+  loop:
+    - { src: 40-color.conf.j2, dest: /etc/sway/config.d/40-color.conf }
+    - { src: env-sway.j2, dest: /etc/xdg/uwsm/env-sway }
+  when: desktop_icc_profile | default('') | length > 0
+  tags:
+    - icc
+
+- name: Remove sway color profile and renderer
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  loop:
+    - /etc/sway/config.d/40-color.conf
+    - /etc/xdg/uwsm/env-sway
+  when: desktop_icc_profile is defined and desktop_icc_profile | length == 0
+  tags:
+    - icc

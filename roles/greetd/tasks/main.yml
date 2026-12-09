@@ -24,6 +24,32 @@
     dest: /etc/tuigreet/config.toml
     mode: "0644"
 
+- name: Create session entry directories
+  ansible.builtin.file:
+    path: "/usr/local/share/spark/{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - xsessions
+    - wayland-sessions
+
+- name: Push session entries
+  ansible.builtin.template:
+    src: session.desktop.j2
+    dest: "/usr/local/share/spark/{{ 'xsessions' if session.type == 'x' else 'wayland-sessions' }}/{{ item }}.desktop"
+    mode: "0644"
+  vars:
+    session: "{{ greetd_sessions[item] }}"
+  loop: "{{ desktop_environments }}"
+
+- name: Remove unlisted session entries
+  ansible.builtin.file:
+    path: "/usr/local/share/spark/{{ 'xsessions' if session.type == 'x' else 'wayland-sessions' }}/{{ item }}.desktop"
+    state: absent
+  vars:
+    session: "{{ greetd_sessions[item] }}"
+  loop: "{{ greetd_sessions.keys() | difference(desktop_environments) }}"
+
 - name: Unlock GNOME Keyring at login
   ansible.builtin.lineinfile:
     path: /etc/pam.d/greetd

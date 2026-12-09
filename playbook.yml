@@ -2,6 +2,13 @@
 - name: Configure Arch Linux desktop
   hosts: localhost
   become: true
+  vars:
+    # Each desktop runs on X or Wayland. A new one adds itself to one list and
+    # adds its own role line below.
+    x_desktops: [i3]
+    wayland_desktops: [sway]
+    x_session: "{{ desktop_environments | intersect(x_desktops) | length > 0 }}"
+    wayland_session: "{{ desktop_environments | intersect(wayland_desktops) | length > 0 }}"
   roles:
     - { role: base, tags: ["base"] }
     - { role: grub, tags: ["grub"], when: "bootloader == 'grub'" }
@@ -16,11 +23,13 @@
     - { role: interception, tags: ["interception"], when: "interception is defined" }
     - { role: fonts, tags: ["fonts"] }
     - { role: desktop, tags: ["desktop"] }
-    - { role: xorg, tags: ["xorg"] }
+    - { role: xorg, tags: ["xorg"], when: "x_session" }
+    - { role: wayland, tags: ["wayland"], when: "wayland_session" }
     - { role: terminal, tags: ["terminal"], when: "terminal is defined" }
     - { role: lightdm, tags: ["lightdm"], when: "display_manager == 'lightdm'" }
     - { role: greetd, tags: ["greetd"], when: "display_manager == 'greetd'" }
-    - { role: i3, tags: ["i3"], when: "desktop_environment == 'i3'" }
+    - { role: i3, tags: ["i3"], when: "'i3' in desktop_environments" }
+    - { role: sway, tags: ["sway"], when: "'sway' in desktop_environments" }
     - { role: pass, tags: ["pass"] }
     - { role: iptables, tags: ["iptables"] }
     - { role: nettools, tags: ["nettools"] }

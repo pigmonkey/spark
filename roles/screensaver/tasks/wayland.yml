@@ -1,0 +1,28 @@
+---
+- name: Install swaylock, swayidle and wlopm
+  community.general.pacman:
+    name:
+      - swaylock
+      - swayidle
+      - wlopm
+    state: present
+
+- name: Lock Wayland sessions on request and before sleep
+  ansible.builtin.import_role:
+    name: session
+    tasks_from: unit
+  vars:
+    session_unit_name: swayidle-lock
+    session_unit_description: Lock the screen on request and before sleep
+    session_unit_exec: /usr/bin/swayidle -w lock /usr/local/bin/lock before-sleep /usr/local/bin/lock
+    session_unit_target: wlsession.target
+
+- name: Lock Wayland sessions when idle
+  ansible.builtin.import_role:
+    name: session
+    tasks_from: unit
+  vars:
+    session_unit_name: swayidle-idle
+    session_unit_description: Lock the screen when idle
+    session_unit_exec: /usr/bin/swayidle -w timeout 600 'loginctl lock-session'
+    session_unit_target: wlsession.target
