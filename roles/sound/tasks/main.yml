@@ -17,11 +17,6 @@
       - pavucontrol
     state: present
 
-- name: Install pasystray
-  community.general.pacman:
-    name: pasystray
-    state: present
-
 - name: Install easyeffects
   community.general.pacman:
     name: easyeffects
@@ -36,13 +31,3 @@
   community.general.pacman:
     name: calf
     state: present
-
-- name: Run pasystray in X sessions
-  ansible.builtin.import_role:
-    name: session
-    tasks_from: unit
-  vars:
-    session_unit_name: pasystray
-    session_unit_description: PulseAudio system tray
-    session_unit_exec: /usr/bin/pasystray
-    session_unit_target: xsession.target
