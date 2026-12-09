@@ -50,7 +50,7 @@
     session_unit_exec: /usr/local/bin/gammastep-fullscreen
 
 - name: Enable location watcher
-  ansible.builtin.file:
-    src: /etc/systemd/user/gammastep-location.path
-    dest: /etc/systemd/user/graphical-session.target.wants/gammastep-location.path
-    state: link
+  ansible.builtin.systemd:
+    name: gammastep-location.path
+    enabled: true
+    scope: global
