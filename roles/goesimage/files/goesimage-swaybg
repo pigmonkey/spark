@@ -1,0 +1,29 @@
+#!/bin/bash
+# Draw goesimage's latest satellite image with swaybg, or solid black until
+# there is one. On SIGHUP, start a new swaybg and stop the old one once the
+# new one has drawn, so the wallpaper doesn't flash black.
+
+image=${XDG_CACHE_HOME:-$HOME/.cache}/goesimage/latest.jpg
+
+draw() {
+    if [[ -f $image ]]; then
+        swaybg -m fit -c 000000 -i "$image" &
+    else
+        swaybg -c 000000 &
+    fi
+    pid=$!
+}
+
+reload() {
+    local old=$pid
+    draw
+    sleep 2
+    kill "$old"
+}
+
+trap reload HUP
+draw
+# wait returns early when a signal arrives; exit once swaybg has.
+while kill -0 "$pid" 2> /dev/null; do
+    wait "$pid"
+done

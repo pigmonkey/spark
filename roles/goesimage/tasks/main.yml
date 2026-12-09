@@ -66,6 +66,13 @@
     state: present
   when: wayland_session
 
+- name: Push Wayland wallpaper script
+  ansible.builtin.copy:
+    src: goesimage-swaybg
+    dest: /usr/local/bin/goesimage-swaybg
+    mode: "0755"
+  when: wayland_session
+
 - name: Push Wayland wallpaper service
   ansible.builtin.copy:
     src: swaybg.service

@@ -4,9 +4,9 @@ PartOf=graphical-session.target
 After=graphical-session.target
 
 [Service]
-# Solid black until goesimage has downloaded an image. goesimage-wallpaper
-# restarts this unit after each download.
-ExecStart=/bin/sh -c 'i=%C/goesimage/latest.jpg; [ -f "$i" ] && exec swaybg -m fit -c 000000 -i "$i"; exec swaybg -c 000000'
+# goesimage-wallpaper reloads this unit after each download.
+ExecStart=/usr/local/bin/goesimage-swaybg
+ExecReload=/bin/kill -HUP $MAINPID
 
 [Install]
 WantedBy=wlsession.target

@@ -7,7 +7,7 @@ image=${XDG_CACHE_HOME:-$HOME/.cache}/goesimage/latest.jpg
 [ -f "$image" ] || exit 0
 
 if [ -n "$WAYLAND_DISPLAY" ]; then
-    exec systemctl --user try-restart swaybg.service
+    exec systemctl --user try-reload-or-restart swaybg.service
 else
     exec /usr/bin/feh --no-fehbg --bg-max "$image"
 fi
