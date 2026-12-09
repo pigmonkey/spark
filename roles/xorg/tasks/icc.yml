@@ -7,5 +7,7 @@
     state: "{{ 'present' if desktop_icc_profile else 'absent' }}"
     create: true
     mode: "0644"
+  # Undefined when the desktop role's ICC tasks were skipped (e.g. --tags xorg).
+  when: desktop_icc_profile is defined
   tags:
     - icc
