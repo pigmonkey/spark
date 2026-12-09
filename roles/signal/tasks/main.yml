@@ -11,3 +11,12 @@
     state: link
   tags:
     - firejail
+
+- name: Allow signal-desktop to share the screen under Wayland
+  ansible.builtin.lineinfile:
+    dest: /etc/firejail/signal-desktop.local
+    line: "dbus-user.talk org.freedesktop.portal.Desktop"
+    create: true
+    mode: "0644"
+  tags:
+    - firejail
