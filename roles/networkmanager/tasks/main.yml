@@ -5,6 +5,7 @@
       - networkmanager
       - networkmanager-openvpn
       - network-manager-applet
+      - networkmanager-dmenu
       - gnome-keyring
     state: present
 
