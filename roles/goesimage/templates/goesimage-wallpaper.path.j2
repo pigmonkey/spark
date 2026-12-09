@@ -1,0 +1,10 @@
+# {{ ansible_managed }}
+[Unit]
+Description=Redraw the wallpaper when goesimage downloads a new image
+PartOf=graphical-session.target
+
+[Path]
+PathChanged=%C/goesimage/latest.jpg
+
+[Install]
+WantedBy=graphical-session.target

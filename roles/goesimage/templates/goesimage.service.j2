@@ -4,4 +4,4 @@ Description=NOAA Geostationary Operational Environment Satellite Background Serv
 
 [Service]
 Type=oneshot
-ExecStart=/usr/bin/goesimage {{ goesimage.flags }}
+ExecStart=/usr/bin/goesimage -o {{ goesimage.flags }}

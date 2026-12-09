@@ -1,0 +1,13 @@
+#!/bin/sh
+# Draw goesimage's latest satellite image as the wallpaper for this session.
+# No image yet (fresh install, or the timer only runs on trusted networks):
+# leave the wallpaper alone.
+
+image=${XDG_CACHE_HOME:-$HOME/.cache}/goesimage/latest.jpg
+[ -f "$image" ] || exit 0
+
+if [ -n "$WAYLAND_DISPLAY" ]; then
+    exec systemctl --user try-restart swaybg.service
+else
+    exec feh --no-fehbg --bg-max "$image"
+fi

@@ -1,0 +1,11 @@
+[Unit]
+Description=Draw the goesimage satellite image as the wallpaper
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/goesimage-wallpaper
+
+[Install]
+WantedBy=graphical-session.target

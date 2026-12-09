@@ -1,4 +1,9 @@
 ---
+- name: Install feh
+  community.general.pacman:
+    name: feh
+    state: present
+
 - name: Install GOESImage
   kewlfft.aur.aur:
     name: goesimage
@@ -23,6 +28,37 @@
   notify:
     - Reload systemd config
     - Restart GOESImage
+
+- name: Push wallpaper script
+  ansible.builtin.copy:
+    src: goesimage-wallpaper
+    dest: /usr/local/bin/goesimage-wallpaper
+    mode: "0755"
+
+- name: Push wallpaper service
+  ansible.builtin.copy:
+    src: goesimage-wallpaper.service
+    dest: /etc/systemd/user/goesimage-wallpaper.service
+    mode: "0644"
+  notify:
+    - Reload systemd config
+
+- name: Push wallpaper watcher
+  ansible.builtin.template:
+    src: goesimage-wallpaper.path.j2
+    dest: /etc/systemd/user/goesimage-wallpaper.path
+    mode: "0644"
+  notify:
+    - Reload systemd config
+
+- name: Enable wallpaper units
+  ansible.builtin.systemd:
+    name: "{{ item }}"
+    enabled: true
+    scope: global
+  loop:
+    - goesimage-wallpaper.service
+    - goesimage-wallpaper.path
 
 - name: Include nmtrust unit tasks
   ansible.builtin.include_tasks: roles/nmtrust/tasks/unit.yml
