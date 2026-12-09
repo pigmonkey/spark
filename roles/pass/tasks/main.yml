@@ -11,7 +11,7 @@
 
 - name: Install rofi-pass
   kewlfft.aur.aur:
-    name: rofi-pass
+    name: rofi-pass-git
     state: present
   become: true
   become_user: "{{ aur.user }}"
