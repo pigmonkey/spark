@@ -15,6 +15,18 @@
     dest: /etc/xdg/xdg-desktop-portal/sway-portals.conf
     mode: "0644"
 
+- name: Create xdg-desktop-portal-wlr config directory
+  ansible.builtin.file:
+    path: /etc/xdg/xdg-desktop-portal-wlr
+    state: directory
+    mode: "0755"
+
+- name: Push xdg-desktop-portal-wlr config
+  ansible.builtin.copy:
+    src: xdpw-sway.conf
+    dest: /etc/xdg/xdg-desktop-portal-wlr/sway
+    mode: "0644"
+
 - name: Push sway input settings
   ansible.builtin.template:
     src: 30-input.conf.j2
