@@ -47,7 +47,19 @@
 - name: Allow Firefox to share the screen under Wayland
   ansible.builtin.lineinfile:
     dest: /etc/firejail/firefox.local
-    line: "dbus-user.talk org.freedesktop.portal.Desktop"
+    line: "include portal-screencast.inc"
+  tags:
+    - firefox
+    - firejail
+
+# The portal file picker runs outside the jail and returns host paths. The
+# portal include already blocks it; this keeps Firefox from trying.
+- name: Use the GTK file picker in Firefox
+  ansible.builtin.copy:
+    content: |
+      pref("widget.use-xdg-desktop-portal.file-picker", 0);
+    dest: /usr/lib/firefox/browser/defaults/preferences/file-picker.js
+    mode: "0644"
   tags:
     - firefox
     - firejail
@@ -95,7 +107,7 @@
     line: "{{ item }}"
   loop:
     - dbus-user filter
-    - dbus-user.talk org.freedesktop.portal.Desktop
+    - include portal-screencast.inc
     - dbus-user.talk org.freedesktop.secrets
   tags:
     - chromium
@@ -139,7 +151,7 @@
 - name: Allow qutebrowser to share the screen under Wayland
   ansible.builtin.lineinfile:
     dest: /etc/firejail/qutebrowser.local
-    line: "dbus-user.talk org.freedesktop.portal.Desktop"
+    line: "include portal-screencast.inc"
     create: true
     mode: "0644"
   tags:

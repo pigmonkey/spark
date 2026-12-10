@@ -24,6 +24,12 @@
     state: directory
     mode: "0755"
 
+- name: Push screen sharing portal include
+  ansible.builtin.copy:
+    src: portal-screencast.inc
+    dest: /etc/firejail/portal-screencast.inc
+    mode: "0644"
+
 - name: Verify firejail globals file exists
   ansible.builtin.copy:
     content: ""
