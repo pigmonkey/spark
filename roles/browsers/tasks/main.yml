@@ -52,6 +52,14 @@
     - firefox
     - firejail
 
+- name: Let Firefox follow the light or dark color scheme
+  ansible.builtin.lineinfile:
+    dest: /etc/firejail/firefox.local
+    line: "include portal-settings.inc"
+  tags:
+    - firefox
+    - firejail
+
 # The portal file picker runs outside the jail and returns host paths. The
 # portal include already blocks it; this keeps Firefox from trying.
 - name: Use the GTK file picker in Firefox

@@ -30,6 +30,12 @@
     dest: /etc/firejail/portal-screencast.inc
     mode: "0644"
 
+- name: Push portal settings include
+  ansible.builtin.copy:
+    src: portal-settings.inc
+    dest: /etc/firejail/portal-settings.inc
+    mode: "0644"
+
 - name: Verify firejail globals file exists
   ansible.builtin.copy:
     content: ""
