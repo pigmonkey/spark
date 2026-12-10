@@ -19,6 +19,8 @@
   ansible.builtin.import_tasks: icc.yml
   tags:
     - icc
+- name: Import cursor tasks
+  ansible.builtin.import_tasks: cursor.yml
 - name: Import rofi tasks
   ansible.builtin.import_tasks: rofi.yml
 - name: Import dunst tasks
