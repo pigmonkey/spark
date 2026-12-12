@@ -9,6 +9,20 @@
   tags:
     - aur
 
+- name: Create units currency service drop-in directory
+  ansible.builtin.file:
+    path: /etc/systemd/system/units_currency.service.d
+    state: directory
+    mode: "0755"
+
+- name: Sandbox units currency service
+  ansible.builtin.copy:
+    src: units_currency-harden.conf
+    dest: /etc/systemd/system/units_currency.service.d/harden.conf
+    mode: "0644"
+  notify:
+    - Reload systemd config
+
 - name: Import nmtrust unit tasks
   ansible.builtin.import_tasks: roles/nmtrust/tasks/unit.yml
   vars:
