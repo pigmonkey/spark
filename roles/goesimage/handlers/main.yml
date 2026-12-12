@@ -1,6 +1,11 @@
 ---
 - name: Restart GOESImage
-  ansible.builtin.service:
-    name: "goesimage@{{ user.name }}.timer"
+  ansible.builtin.systemd:
+    name: goesimage.timer
     state: restarted
+    scope: user
+  become: true
+  become_user: "{{ user.name }}"
+  environment:
+    XDG_RUNTIME_DIR: "/run/user/{{ user.uid }}"
   when: goesimage.run_on == "all"
