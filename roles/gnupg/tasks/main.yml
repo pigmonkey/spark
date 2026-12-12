@@ -28,6 +28,22 @@
     XDG_RUNTIME_DIR: "/run/user/{{ user.uid }}"
   when: gnupg.enable_agent
 
+- name: Create dirmngr user service drop-in directory
+  ansible.builtin.file:
+    path: /etc/systemd/user/dirmngr.service.d
+    state: directory
+    mode: "0755"
+  when: gnupg.enable_agent
+
+- name: Sandbox dirmngr user service
+  ansible.builtin.copy:
+    src: dirmngr-harden.conf
+    dest: /etc/systemd/user/dirmngr.service.d/harden.conf
+    mode: "0644"
+  notify:
+    - Reload user systemd config
+  when: gnupg.enable_agent
+
 - name: Enable gpg-agent-ssh.socket
   ansible.builtin.systemd:
     name: gpg-agent-ssh.socket
