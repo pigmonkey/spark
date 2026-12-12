@@ -29,24 +29,21 @@
     - aur
     - packages
 
-- name: Push pacman cache cleanup service
-  ansible.builtin.copy:
-    src: paccache.service
-    dest: /etc/systemd/system/paccache.service
-    mode: "0644"
-  notify:
-    - Reload systemd config
+- name: Create pacman cache cleanup service drop-in directory
+  ansible.builtin.file:
+    path: /etc/systemd/system/paccache.service.d
+    state: directory
+    mode: "0755"
   tags:
     - packages
 
-- name: Push pacman cache cleanup timer
+- name: Also remove all cached versions of uninstalled packages
   ansible.builtin.copy:
-    src: paccache.timer
-    dest: /etc/systemd/system/paccache.timer
+    src: paccache-uninstalled.conf
+    dest: /etc/systemd/system/paccache.service.d/uninstalled.conf
     mode: "0644"
   notify:
     - Reload systemd config
-    - Restart paccache
   tags:
     - packages
 

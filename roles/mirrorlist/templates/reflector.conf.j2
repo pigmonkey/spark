@@ -1,0 +1,8 @@
+# {{ ansible_managed }}
+--save /etc/pacman.d/mirrorlist
+--protocol https
+--latest 20
+--sort rate
+{% if mirrorlist.country %}
+--country {{ mirrorlist.country }}
+{% endif %}

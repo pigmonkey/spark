@@ -13,9 +13,6 @@ server:
   {% if unbound.tls %}tls-cert-bundle: /etc/ssl/certs/ca-certificates.crt
   {% endif %}
 
-  # Set root DNS servers.
-  root-hints: "/etc/unbound/root.hints"
-
   # RFC1918 networks are private and should not be returned.
   private-address: 10.0.0.0/8
   private-address: 172.16.0.0/12

@@ -8,6 +8,11 @@ SigLevel = Required DatabaseOptional
 CheckSpace
 VerbosePkgLists
 ParallelDownloads = 4
+{% if mirrorlist is defined %}
+
+# reflector manages the mirror list
+NoExtract = etc/pacman.d/mirrorlist
+{% endif %}
 
 [core]
 Include = /etc/pacman.d/mirrorlist

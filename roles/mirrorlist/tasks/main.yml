@@ -4,37 +4,14 @@
     name: reflector
     state: present
 
-- name: Push reflector update script
+- name: Push reflector configuration
   ansible.builtin.template:
-    src: reflector-update.sh.j2
-    dest: /usr/local/bin/reflector-update
-    mode: "0755"
-
-- name: Push pacman mirror list update hook
-  ansible.builtin.copy:
-    src: mirrorlist.hook
-    dest: /etc/pacman.d/hooks/mirrorlist.hook
+    src: reflector.conf.j2
+    dest: /etc/xdg/reflector/reflector.conf
     mode: "0644"
-
-- name: Push reflector update service file
-  ansible.builtin.copy:
-    src: reflector-update.service
-    dest: /etc/systemd/system/
-    mode: "0644"
-  notify:
-    - Reload systemd config
-
-- name: Push reflector update timer file
-  ansible.builtin.copy:
-    src: reflector-update.timer
-    dest: /etc/systemd/system/
-    mode: "0644"
-  notify:
-    - Reload systemd config
-    - Restart reflector update
 
 - name: Import nmtrust unit tasks
   ansible.builtin.import_tasks: roles/nmtrust/tasks/unit.yml
   vars:
-    unit: reflector-update.timer
+    unit: reflector.timer
     run_on: "{{ mirrorlist.run_on }}"

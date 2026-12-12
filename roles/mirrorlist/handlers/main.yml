@@ -1,6 +1,0 @@
----
-- name: Restart reflector update
-  ansible.builtin.service:
-    name: mirrorlist.timer
-    state: restarted
-  when: mirrorlist.run_on == "all"

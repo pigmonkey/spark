@@ -1,7 +1,7 @@
 ---
 - name: Copy pacman configuration file
-  ansible.builtin.copy:
-    src: pacman.conf
+  ansible.builtin.template:
+    src: pacman.conf.j2
     dest: /etc/pacman.conf
     mode: "0644"
 

@@ -1,9 +1,4 @@
 ---
-- name: Restart paccache
-  ansible.builtin.service:
-    name: paccache.timer
-    state: restarted
-
 - name: Stop systemd per-user instance
   ansible.builtin.service:
     name: "user@{{ user.uid }}"
