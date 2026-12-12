@@ -1,13 +1,41 @@
 [Unit]
 Description=Music Player Daemon
-After=network.target sound.target
+After=sound.target
 
 [Service]
-ExecStart=/usr/bin/firejail /usr/bin/mpd --no-daemon
+ExecStart=/usr/bin/mpd --no-daemon
 
-# allow MPD to use real-time priority 50
-LimitRTPRIO=50
-LimitRTTIME=infinity
+# sandbox: no network (clients use the unix socket), read-only system and home
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.config/mpd
+# hide runtime sockets (session bus, agents) except pulse
+TemporaryFileSystem=%t
+BindReadOnlyPaths=%t/pulse
+# socket and fifo
+RuntimeDirectory=mpd
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes
+RestrictAddressFamilies=AF_UNIX
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectClock=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictNamespaces=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM
+UMask=0077
 
 [Install]
 WantedBy=default.target
