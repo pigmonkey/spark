@@ -1,5 +1,6 @@
 ---
 - name: Restart udevmon
-  ansible.builtin.service:
+  ansible.builtin.systemd:
     name: udevmon.service
     state: restarted
+    daemon_reload: true

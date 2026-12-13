@@ -13,6 +13,22 @@
     - Restart udevmon
   when: interception.caps2esc.enabled is defined and interception.caps2esc.enabled
 
+- name: Create udevmon service drop-in directory
+  ansible.builtin.file:
+    path: /etc/systemd/system/udevmon.service.d
+    state: directory
+    mode: "0755"
+  when: interception.caps2esc.enabled is defined and interception.caps2esc.enabled
+
+- name: Sandbox udevmon service
+  ansible.builtin.copy:
+    src: udevmon-harden.conf
+    dest: /etc/systemd/system/udevmon.service.d/harden.conf
+    mode: "0644"
+  notify:
+    - Restart udevmon
+  when: interception.caps2esc.enabled is defined and interception.caps2esc.enabled
+
 - name: Enable and start udevmon
   ansible.builtin.service:
     name: udevmon.service
