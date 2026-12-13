@@ -1,28 +1,13 @@
 ---
-- name: Install Bash
+- name: Install Bash, ZSH, Starship
   community.general.pacman:
     name:
       - bash
       - bash-completion
-    state: present
-  tags:
-    - shell
-
-- name: Install ZSH
-  community.general.pacman:
-    name:
       - zsh
       - zsh-completions
-    state: present
-  tags:
-    - shell
-
-- name: Install Starship
-  community.general.pacman:
-    name:
       - ttf-nerd-fonts-symbols-mono
       - starship
-    state: present
   tags:
     - shell
 

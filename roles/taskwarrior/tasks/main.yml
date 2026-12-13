@@ -2,12 +2,10 @@
 - name: Install taskwarrior
   community.general.pacman:
     name: task
-    state: present
 
 - name: Install timewarrior
   community.general.pacman:
     name: timew
-    state: present
   notify:
     - Refresh holidays
 

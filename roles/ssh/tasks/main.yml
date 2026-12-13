@@ -1,8 +1,11 @@
 ---
-- name: Install OpenSSH
+- name: Install OpenSSH, sshfs, autossh, Mosh
   community.general.pacman:
-    name: openssh
-    state: present
+    name:
+      - openssh
+      - sshfs
+      - autossh
+      - mosh
 
 - name: Make sshd drop-in directory
   ansible.builtin.file:
@@ -34,16 +37,6 @@
     systemd_unit_state: stopped
   when: ssh.enable_sshd is defined and not ssh.enable_sshd
 
-- name: Install sshfs
-  community.general.pacman:
-    name: sshfs
-    state: present
-
-- name: Install autossh
-  community.general.pacman:
-    name: autossh
-    state: present
-
 - name: Copy fuse configuration file
   ansible.builtin.copy:
     src: fuse.conf
@@ -66,8 +59,3 @@
     owner: "{{ user.name }}"
     ansible.builtin.group: "{{ user.group }}"
   when: ssh.user_key is defined
-
-- name: Install Mosh
-  community.general.pacman:
-    name: mosh
-    state: present

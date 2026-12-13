@@ -1,10 +1,6 @@
 ---
-- name: Install i3
+- name: Install i3, wmfocus
   community.general.pacman:
-    name: i3-wm
-    state: present
-
-- name: Install wmfocus
-  community.general.pacman:
-    name: wmfocus
-    state: present
+    name:
+      - i3-wm
+      - wmfocus

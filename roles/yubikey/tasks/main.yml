@@ -1,18 +1,9 @@
 ---
-- name: Install YubiKey Personalization GUI
-  community.general.pacman:
-    name: yubikey-personalization-gui
-    state: present
-
-- name: Install YubiKey Manager
-  community.general.pacman:
-    name: yubikey-manager
-    state: present
-
-- name: Install smartcard libs/tools
+- name: Install YubiKey and smartcard tools
   community.general.pacman:
     name:
+      - yubikey-personalization-gui
+      - yubikey-manager
       - pcsclite
       - libusb-compat
       - ccid
-    state: present

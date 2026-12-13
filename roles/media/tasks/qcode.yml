@@ -2,7 +2,6 @@
 - name: Install qrencode
   community.general.pacman:
     name: qrencode
-    state: present
   tags:
     - qcode
 

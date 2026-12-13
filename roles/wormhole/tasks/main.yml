@@ -2,7 +2,6 @@
 - name: Install magic-wormhole
   community.general.pacman:
     name: magic-wormhole
-    state: present
 
 - name: Jail magic-wormhole
   ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml

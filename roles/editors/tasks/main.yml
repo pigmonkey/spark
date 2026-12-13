@@ -2,4 +2,3 @@
 - name: Install editors
   community.general.pacman:
     name: "{{ editors }}"
-    state: present

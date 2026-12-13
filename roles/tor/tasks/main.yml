@@ -4,7 +4,6 @@
     name:
       - tor
       - torsocks
-    state: present
 
 - name: Create Tor service drop-in directory
   ansible.builtin.file:

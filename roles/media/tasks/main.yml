@@ -22,7 +22,7 @@
 - name: Import qcode tasks
   ansible.builtin.import_tasks: qcode.yml
 
-- name: Install misc media codecs and helpers
+- name: Install media codecs and tools
   community.general.pacman:
     name:
       - flac
@@ -33,21 +33,15 @@
       - perl-image-exiftool
       - perl-archive-zip
       - opus-tools
-    state: present
-
-- name: Install Metadata Anonymisation Toolkit
-  community.general.pacman:
-    name: mat2
-    state: present
-  tags:
-    - mat
-
-- name: Install yt-dlp
-  community.general.pacman:
-    name:
       - yt-dlp
       - yt-dlp-ejs
-    state: present
+      - zbar
+      - sxiv
+      - svgcleaner
+      - flameshot
+      - digikam
+      - whipper
+      - mat2
 
 - name: Jail yt-dlp
   ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml
@@ -57,31 +51,6 @@
   tags:
     - firejail
 
-- name: Install zbar
-  community.general.pacman:
-    name: zbar
-    state: present
-
-- name: Install sxiv
-  community.general.pacman:
-    name: sxiv
-    state: present
-
-- name: Install svgcleaner
-  community.general.pacman:
-    name: svgcleaner
-    state: present
-
-- name: Install flameshot
-  community.general.pacman:
-    name: flameshot
-    state: present
-
-- name: Install digikam
-  community.general.pacman:
-    name: digikam
-    state: present
-
 - name: Jail digiKam
   ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml
   vars:
@@ -89,8 +58,3 @@
       - digikam
   tags:
     - firejail
-
-- name: Install whipper
-  community.general.pacman:
-    name: whipper
-    state: present

@@ -1,8 +1,9 @@
 ---
-- name: Install xdg-user-dirs
+- name: Install xdg-user-dirs, perl-file-mimeinfo
   community.general.pacman:
-    name: xdg-user-dirs
-    state: present
+    name:
+      - xdg-user-dirs
+      - perl-file-mimeinfo
   tags:
     - xdg
 
@@ -11,12 +12,5 @@
     path: /etc/xdg/user-dirs.conf
     regexp: "^enabled="
     line: "enabled=False"
-  tags:
-    - xdg
-
-- name: Install perl-file-mimeinfo
-  community.general.pacman:
-    name: perl-file-mimeinfo
-    state: present
   tags:
     - xdg

@@ -2,6 +2,5 @@
 - name: Install cursor theme
   community.general.pacman:
     name: capitaine-cursors
-    state: present
   tags:
     - cursor

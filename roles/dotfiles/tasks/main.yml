@@ -2,7 +2,6 @@
 - name: Install chezmoi
   community.general.pacman:
     name: chezmoi
-    state: present
   when: dotfiles is defined
 
 - name: Clone user dotfiles  # noqa: latest[git]

@@ -1,18 +1,8 @@
 ---
-- name: Install hunspell
+- name: Install hunspell, aspell
   community.general.pacman:
     name:
       - hunspell
       - hunspell-en_us
-    state: present
-  tags:
-    - hunspell
-
-- name: Install aspell
-  community.general.pacman:
-    name:
       - aspell
       - aspell-en
-    state: present
-  tags:
-    - aspell

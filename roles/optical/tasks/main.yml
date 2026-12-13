@@ -1,15 +1,7 @@
 ---
-- name: Install cdrtools
+- name: Install cdrtools, dvd+rw-tools, xfburn
   community.general.pacman:
-    name: cdrtools
-    state: present
-
-- name: Install dvd+rw-tools
-  community.general.pacman:
-    name: dvd+rw-tools
-    state: present
-
-- name: Install xfburn
-  community.general.pacman:
-    name: xfburn
-    state: present
+    name:
+      - cdrtools
+      - dvd+rw-tools
+      - xfburn

@@ -2,6 +2,5 @@
 - name: Install GTK theme
   community.general.pacman:
     name: adw-gtk-theme
-    state: present
   tags:
     - gtk

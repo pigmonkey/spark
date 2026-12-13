@@ -14,7 +14,6 @@
       - python-pylast
       - python-requests
       - beets
-    state: present
   tags:
     - beets
 

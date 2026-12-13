@@ -1,10 +1,6 @@
 ---
-- name: Install GPXSee
+- name: Install GPXSee, gpxpy
   community.general.pacman:
-    name: gpxsee
-    state: present
-
-- name: Install gpxpy
-  community.general.pacman:
-    name: python-gpxpy
-    state: present
+    name:
+      - gpxsee
+      - python-gpxpy

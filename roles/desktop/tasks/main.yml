@@ -2,7 +2,6 @@
 - name: Install video driver(s)
   community.general.pacman:
     name: "{{ video_drivers }}"
-    state: present
   when: video_drivers is defined
 
 - name: Add user to video group

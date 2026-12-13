@@ -2,7 +2,6 @@
 - name: Install imv
   community.general.pacman:
     name: imv
-    state: present
   tags:
     - imv
 

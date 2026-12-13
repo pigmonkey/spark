@@ -1,18 +1,10 @@
 ---
-- name: Install freetype2
+- name: Install freetype2, cairo, fontconfig
   community.general.pacman:
-    name: freetype2
-    state: present
-
-- name: Install cairo
-  community.general.pacman:
-    name: cairo
-    state: present
-
-- name: Install fontconfig
-  community.general.pacman:
-    name: fontconfig
-    state: present
+    name:
+      - freetype2
+      - cairo
+      - fontconfig
 
 - name: Enable LCD filter
   ansible.builtin.file:
@@ -41,7 +33,6 @@
 - name: Install base fonts
   community.general.pacman:
     name: "{{ base_fonts }}"
-    state: present
 
 - name: Install AUR fonts
   kewlfft.aur.aur:

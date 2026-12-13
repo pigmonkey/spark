@@ -2,7 +2,6 @@
 - name: Install universal base packages
   community.general.pacman:
     name: "{{ base_packages }}"
-    state: present
   tags:
     - packages
 

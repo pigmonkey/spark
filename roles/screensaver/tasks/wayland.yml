@@ -5,7 +5,6 @@
       - swaylock
       - swayidle
       - wlopm
-    state: present
 
 - name: Lock Wayland sessions on request and before sleep
   ansible.builtin.import_tasks: roles/session/tasks/unit.yml

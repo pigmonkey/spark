@@ -1,27 +1,16 @@
 ---
-- name: Install alsa-utils
-  community.general.pacman:
-    name: alsa-utils
-    state: present
-
-- name: Install sof-firmware
-  community.general.pacman:
-    name: sof-firmware
-    state: present
-
-- name: Install Pipewire
+- name: Install audio stack and plugins
   community.general.pacman:
     name:
+      - alsa-utils
+      - sof-firmware
       - pipewire
       - pipewire-pulse
       - wireplumber
       - pavucontrol
-    state: present
-
-- name: Install easyeffects
-  community.general.pacman:
-    name: easyeffects
-    state: present
+      - easyeffects
+      - lsp-plugins
+      - calf
 
 - name: Run easyeffects in graphical sessions
   ansible.builtin.import_tasks: roles/session/tasks/unit.yml
@@ -29,13 +18,3 @@
     session_unit_name: easyeffects
     session_unit_description: EasyEffects audio effects
     session_unit_exec: /usr/bin/easyeffects --service-mode --hide-window
-
-- name: Install Linux Studio Plugins
-  community.general.pacman:
-    name: lsp-plugins
-    state: present
-
-- name: Install calf studio gear
-  community.general.pacman:
-    name: calf
-    state: present

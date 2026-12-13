@@ -7,7 +7,6 @@
       - network-manager-applet
       - networkmanager-dmenu
       - gnome-keyring
-    state: present
 
 - name: Push connectivity check config
   ansible.builtin.template:

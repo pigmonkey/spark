@@ -2,7 +2,6 @@
 - name: Install git-annex
   community.general.pacman:
     name: git-annex
-    state: present
 
 - name: Install git-annex-remote-rclone
   kewlfft.aur.aur:

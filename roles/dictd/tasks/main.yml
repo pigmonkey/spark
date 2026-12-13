@@ -1,13 +1,9 @@
 ---
-- name: Install dictd
+- name: Install dictd, flex
   community.general.pacman:
-    name: dictd
-    state: present
-
-- name: Install flex
-  community.general.pacman:
-    name: flex
-    state: present
+    name:
+      - dictd
+      - flex
 
 - name: Install GNU Collaborative International Dictionary of English
   kewlfft.aur.aur:

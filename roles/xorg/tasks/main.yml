@@ -1,43 +1,15 @@
 ---
-- name: Install Xorg
+- name: Install Xorg and X utilities
   community.general.pacman:
-    name: xorg-server
-    state: present
-
-- name: Install Xinit
-  community.general.pacman:
-    name: xorg-xinit
-    state: present
-
-- name: Install xdpyinfo
-  community.general.pacman:
-    name: xorg-xdpyinfo
-    state: present
-
-- name: Install xev
-  community.general.pacman:
-    name: xorg-xev
-    state: present
-
-- name: Install xorg-xwininfo
-  community.general.pacman:
-    name: xorg-xwininfo
-    state: present
-
-- name: Install xclip
-  community.general.pacman:
-    name: xclip
-    state: present
-
-- name: Install xautomation
-  community.general.pacman:
-    name: xautomation
-    state: present
-
-- name: Install xcalib
-  community.general.pacman:
-    name: xcalib
-    state: present
+    name:
+      - xorg-server
+      - xorg-xinit
+      - xorg-xdpyinfo
+      - xorg-xev
+      - xorg-xwininfo
+      - xclip
+      - xautomation
+      - xcalib
 
 - name: Enable middle-click scrolling
   ansible.builtin.template:

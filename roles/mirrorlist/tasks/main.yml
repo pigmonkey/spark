@@ -2,7 +2,6 @@
 - name: Install reflector
   community.general.pacman:
     name: reflector
-    state: present
 
 - name: Push reflector configuration
   ansible.builtin.template:

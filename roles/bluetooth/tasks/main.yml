@@ -6,7 +6,6 @@
       - bluez-libs
       - bluez-utils
       - blueman
-    state: present
   notify:
     - Restart pulse as user
 

@@ -1,8 +1,10 @@
 ---
-- name: Install udisks2
+- name: Install udisks2, udiskie
   community.general.pacman:
-    name: udisks2
-    state: present
+    name:
+      - udisks2
+      - udiskie
+      - libappindicator
 
 - name: Configure auto mount
   ansible.builtin.template:
@@ -23,13 +25,6 @@
     dest: /etc/udev/rules.d/99-udisks2.rules
     mode: "0644"
     validate: udevadm verify %s
-
-- name: Install udiskie
-  community.general.pacman:
-    name:
-      - udiskie
-      - libappindicator
-    state: present
 
 - name: Run udiskie in graphical sessions
   ansible.builtin.import_tasks: roles/session/tasks/unit.yml

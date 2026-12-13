@@ -4,7 +4,6 @@
     name:
       - xss-lock
       - i3lock
-    state: present
 
 - name: Run xss-lock in X sessions
   ansible.builtin.import_tasks: roles/session/tasks/unit.yml

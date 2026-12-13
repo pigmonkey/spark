@@ -2,7 +2,6 @@
 - name: Install gnupg
   community.general.pacman:
     name: gnupg
-    state: present
 
 - name: Enable gpg-agent.socket
   ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml

@@ -2,7 +2,6 @@
 - name: Install Unbound
   community.general.pacman:
     name: unbound
-    state: present
 
 - name: Verify unbound resolvconf config file exists
   ansible.builtin.copy:

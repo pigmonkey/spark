@@ -1,20 +1,11 @@
 ---
-- name: Install libvirt
+- name: Install libvirt, qemu-base, dnsmasq
   community.general.pacman:
     name:
       - libvirt
       - virt-install
-    state: present
-
-- name: Install qemu-base
-  community.general.pacman:
-    name: qemu-base
-    state: present
-
-- name: Install dnsmasq
-  community.general.pacman:
-    name: dnsmasq
-    state: present
+      - qemu-base
+      - dnsmasq
 
 - name: Enable libvirtd.socket
   ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml

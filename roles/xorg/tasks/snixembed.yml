@@ -2,7 +2,6 @@
 - name: Install snixembed
   community.general.pacman:
     name: snixembed
-    state: present
   tags:
     - snixembed
 

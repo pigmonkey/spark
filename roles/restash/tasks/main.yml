@@ -2,7 +2,6 @@
 - name: Install libnotify
   community.general.pacman:
     name: libnotify
-    state: present
 
 - name: Install restash
   ansible.builtin.copy:

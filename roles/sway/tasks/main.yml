@@ -4,7 +4,6 @@
     name:
       - sway
       - xdg-desktop-portal-wlr
-    state: present
   tags:
     - libinput
     - icc
@@ -40,7 +39,6 @@
     name:
       - vulkan-radeon
       - vulkan-intel
-    state: present
   when: desktop_icc_profile | default('') | length > 0
   tags:
     - icc

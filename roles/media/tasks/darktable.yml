@@ -2,7 +2,6 @@
 - name: Install darktable
   community.general.pacman:
     name: darktable
-    state: present
   tags:
     - darktable
 

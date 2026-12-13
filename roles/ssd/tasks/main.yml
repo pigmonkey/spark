@@ -2,7 +2,6 @@
 - name: Install hdparm
   community.general.pacman:
     name: hdparm
-    state: present
 
 - name: Enable and start weekly filesystem TRIM timer
   ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml

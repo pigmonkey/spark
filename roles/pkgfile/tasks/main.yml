@@ -2,7 +2,6 @@
 - name: Install pkgfile
   community.general.pacman:
     name: pkgfile
-    state: present
 
 - name: Import nmtrust unit tasks
   ansible.builtin.import_tasks: roles/nmtrust/tasks/unit.yml

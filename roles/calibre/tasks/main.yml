@@ -2,7 +2,6 @@
 - name: Install calibre
   community.general.pacman:
     name: calibre
-    state: present
 
 - name: Jail calibre
   ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml

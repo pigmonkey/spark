@@ -2,4 +2,3 @@
 - name: Install rtl-sdr
   community.general.pacman:
     name: rtl-sdr
-    state: present

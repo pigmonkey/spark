@@ -2,7 +2,6 @@
 - name: Install syncthing
   community.general.pacman:
     name: syncthing
-    state: present
 
 - name: Create syncthing service drop-in directory
   ansible.builtin.file:

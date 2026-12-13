@@ -2,6 +2,5 @@
 - name: Install aws-cli
   community.general.pacman:
     name: aws-cli
-    state: present
   tags:
     - aws-cli

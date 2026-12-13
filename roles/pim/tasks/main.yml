@@ -1,18 +1,10 @@
 ---
-- name: Install pimsync
+- name: Install pimsync, khard, khal
   community.general.pacman:
-    name: pimsync
-    state: present
-
-- name: Install khard
-  community.general.pacman:
-    name: khard
-    state: present
-
-- name: Install khal
-  community.general.pacman:
-    name: khal
-    state: present
+    name:
+      - pimsync
+      - khard
+      - khal
 
 - name: Install etesync-dav
   kewlfft.aur.aur:

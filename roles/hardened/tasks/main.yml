@@ -4,7 +4,6 @@
     name:
       - linux-hardened
       - linux-hardened-headers
-    state: present
   notify:
     - Rebuild grub
 

@@ -6,7 +6,6 @@
       - virtualbox
       - virtualbox-guest-iso
       - virtualbox-host-dkms
-    state: present
 
 - name: Install VirtualBox extensions
   kewlfft.aur.aur:

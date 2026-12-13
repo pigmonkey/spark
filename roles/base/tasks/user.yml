@@ -35,7 +35,6 @@
 - name: Install logrotate
   community.general.pacman:
     name: logrotate
-    state: present
 
 - name: Push logrotate config for user logs
   ansible.builtin.template:

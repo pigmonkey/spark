@@ -2,4 +2,3 @@
 - name: Install zeal
   community.general.pacman:
     name: zeal
-    state: present

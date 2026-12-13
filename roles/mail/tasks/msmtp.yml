@@ -2,7 +2,6 @@
 - name: Install msmtp
   community.general.pacman:
     name: msmtp-mta
-    state: present
   tags:
     - msmtp
 

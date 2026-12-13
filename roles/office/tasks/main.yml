@@ -1,8 +1,18 @@
 ---
-- name: Install LibreOffice
+- name: Install office and document tools
   community.general.pacman:
-    name: libreoffice-fresh
-    state: present
+    name:
+      - libreoffice-fresh
+      - enscript
+      - simple-scan
+      - pandoc-cli
+      - texlive-basic
+      - texlive-latexextra
+      - texlive-binextra
+      - qalculate-gtk
+      - gnuplot
+      - xsv
+      - csvkit
 
 - name: Jail LibreOffice
   ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml
@@ -32,52 +42,3 @@
       - application/msword
       - application/vnd.openxmlformats-officedocument.wordprocessingml.document
       - application/vnd.oasis.opendocument.text
-
-- name: Install enscript
-  community.general.pacman:
-    name: enscript
-    state: present
-
-- name: Install Simple Scan
-  community.general.pacman:
-    name: simple-scan
-    state: present
-
-- name: Install pandoc
-  community.general.pacman:
-    name: pandoc-cli
-    state: present
-
-- name: Install texlive-basic
-  community.general.pacman:
-    name: texlive-basic
-    state: present
-
-- name: Install texlive-latexextra
-  community.general.pacman:
-    name: texlive-latexextra
-    state: present
-
-- name: Install texlive-binextra
-  community.general.pacman:
-    name: texlive-binextra
-    state: present
-
-- name: Install qalculate
-  community.general.pacman:
-    name: qalculate-gtk
-    state: present
-
-- name: Install GNU Plot
-  community.general.pacman:
-    name: gnuplot
-    state: present
-
-- name: Install xsv
-  community.general.pacman:
-    name: xsv
-
-- name: Install csvkit
-  community.general.pacman:
-    name: csvkit
-    state: present

@@ -2,7 +2,6 @@
 - name: Install goimapnotify
   community.general.pacman:
     name: goimapnotify
-    state: present
 
 - name: Create goimapnotify service override directory
   ansible.builtin.file:

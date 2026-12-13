@@ -1,23 +1,16 @@
 ---
-- name: Install neomutt
+- name: Install neomutt, urlscan, notmuch
   community.general.pacman:
-    name: neomutt
-    state: present
+    name:
+      - neomutt
+      - urlscan
+      - notmuch
 
 - name: Make neomutt available as mutt
   ansible.builtin.file:
     src: /usr/bin/neomutt
     dest: /usr/local/bin/mutt
     state: link
-
-- name: Install urlscan
-  community.general.pacman:
-    name: urlscan
-
-- name: Install notmuch
-  community.general.pacman:
-    name: notmuch
-    state: present
 
 - name: Install mutt-ics
   kewlfft.aur.aur:

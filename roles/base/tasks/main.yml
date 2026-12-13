@@ -13,7 +13,6 @@
 - name: Install inetutils for hostname
   community.general.pacman:
     name: inetutils
-    state: present
 
 - name: Set the hostname
   ansible.builtin.hostname:

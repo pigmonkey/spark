@@ -1,13 +1,9 @@
 ---
-- name: Install GNUradio
+- name: Install GNUradio, hamlib
   community.general.pacman:
-    name: gnuradio
-    state: present
-
-- name: Install hamlib
-  community.general.pacman:
-    name: hamlib
-    state: present
+    name:
+      - gnuradio
+      - hamlib
 
 - name: Import RTL-SDR tasks
   ansible.builtin.import_tasks: rtl-sdr.yml

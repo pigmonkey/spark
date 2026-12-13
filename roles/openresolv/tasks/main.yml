@@ -2,7 +2,6 @@
 - name: Install openresolv
   community.general.pacman:
     name: openresolv
-    state: present
 
 - name: Push resolvconf.conf
   ansible.builtin.template:

@@ -1,17 +1,10 @@
 ---
-- name: Install poppler-glib
-  community.general.pacman:
-    name: poppler-glib
-    state: present
-  tags:
-    - gimp
-
-- name: Install GIMP
+- name: Install poppler-glib, GIMP
   community.general.pacman:
     name:
+      - poppler-glib
       - gimp
       - gimp-plugin-gmic
-    state: present
   tags:
     - gimp
 

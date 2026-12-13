@@ -1,8 +1,11 @@
 ---
-- name: Install mpd
+- name: Install mpd, mpc, rmpc, cava
   community.general.pacman:
-    name: mpd
-    state: present
+    name:
+      - mpd
+      - mpc
+      - rmpc
+      - cava
 
 - name: Push mpd service file
   ansible.builtin.copy:
@@ -11,18 +14,3 @@
     mode: "0644"
   notify:
     - Restart mpd
-
-- name: Install mpc
-  community.general.pacman:
-    name: mpc
-    state: present
-
-- name: Install rmpc
-  community.general.pacman:
-    name: rmpc
-    state: present
-
-- name: Install cava
-  community.general.pacman:
-    name: cava
-    state: present

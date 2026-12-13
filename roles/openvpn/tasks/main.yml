@@ -2,7 +2,6 @@
 - name: Install OpenVPN
   community.general.pacman:
     name: openvpn
-    state: present
 
 - name: Allow passwordless OpenVPN for wheel group
   ansible.builtin.template:

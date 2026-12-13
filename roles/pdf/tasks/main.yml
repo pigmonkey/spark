@@ -2,7 +2,6 @@
 - name: Install Okular
   community.general.pacman:
     name: okular
-    state: present
   tags:
     - okular
 
@@ -23,7 +22,6 @@
       - zathura-cb
       - zathura-pdf-mupdf
       - zathura-ps
-    state: present
   tags:
     - zathura
 
@@ -70,7 +68,6 @@
 - name: Install pdfgrep
   community.general.pacman:
     name: pdfgrep
-    state: present
   tags:
     - pdfgrep
 
@@ -88,6 +85,5 @@
 - name: Install tesseract-data-eng
   community.general.pacman:
     name: tesseract-data-eng
-    state: present
   tags:
     - ocrmypdf

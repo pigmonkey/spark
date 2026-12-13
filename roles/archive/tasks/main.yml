@@ -1,62 +1,17 @@
 ---
-- name: Install zip archive utilities
+- name: Install archive and disk tools
   community.general.pacman:
     name:
       - zip
       - unzip
       - 7zip
-    state: present
-  tags:
-    - zip
-
-- name: Install unrar
-  community.general.pacman:
-    name: unrar
-    state: present
-  tags:
-    - unrar
-
-- name: Install atool
-  community.general.pacman:
-    name: atool
-    state: present
-  tags:
-    - atool
-
-- name: Install par2cmdline
-  community.general.pacman:
-    name: par2cmdline
-    state: present
-  tags:
-    - par2
-
-- name: Install ddrescue
-  community.general.pacman:
-    name: ddrescue
-    state: present
-  tags:
-    - ddrescue
-
-- name: Install lesspipe
-  community.general.pacman:
-    name: lesspipe
-    state: present
-  tags:
-    - lesspipe
-
-- name: Install libisoburn
-  community.general.pacman:
-    name: libisoburn
-    state: present
-  tags:
-    - libisoburn
-
-- name: Install pigz
-  community.general.pacman:
-    name: pigz
-    state: present
-  tags:
-    - pigz
+      - unrar
+      - atool
+      - par2cmdline
+      - ddrescue
+      - lesspipe
+      - libisoburn
+      - pigz
 
 - name: Install ventoy
   kewlfft.aur.aur:

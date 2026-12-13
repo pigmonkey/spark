@@ -2,7 +2,6 @@
 - name: Install vivid
   community.general.pacman:
     name: vivid
-    state: present
 
 - name: Install tinty
   kewlfft.aur.aur:

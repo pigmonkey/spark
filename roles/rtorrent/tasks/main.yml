@@ -2,7 +2,6 @@
 - name: Install rtorrent
   community.general.pacman:
     name: rtorrent
-    state: present
 
 - name: Jail rtorrent
   ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml

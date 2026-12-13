@@ -65,10 +65,11 @@
   tags:
     - aur
 
-- name: Install powertop
+- name: Install powertop, cmake for battery-stats
   community.general.pacman:
-    name: powertop
-    state: present
+    name:
+      - powertop
+      - cmake
 
 - name: Install powerstat
   kewlfft.aur.aur:
@@ -77,11 +78,6 @@
   become_user: "{{ aur.user }}"
   tags:
     - aur
-
-- name: Install cmake for battery-stats
-  community.general.pacman:
-    name: cmake
-    state: present
 
 - name: Install battery-stats
   kewlfft.aur.aur:

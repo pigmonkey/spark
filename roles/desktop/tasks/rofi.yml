@@ -2,6 +2,5 @@
 - name: Install rofi
   community.general.pacman:
     name: rofi
-    state: present
   tags:
     - rofi

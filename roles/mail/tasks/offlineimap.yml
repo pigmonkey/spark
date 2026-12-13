@@ -2,6 +2,5 @@
 - name: Install OfflineIMAP
   community.general.pacman:
     name: offlineimap
-    state: present
   tags:
     - offlineimap

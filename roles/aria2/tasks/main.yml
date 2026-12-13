@@ -2,7 +2,6 @@
 - name: Install aria2
   community.general.pacman:
     name: aria2
-    state: present
 
 - name: Jail aria2
   ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml

@@ -2,7 +2,6 @@
 - name: Install chrony
   community.general.pacman:
     name: chrony
-    state: present
 
 - name: Push chrony configuration file
   ansible.builtin.copy:

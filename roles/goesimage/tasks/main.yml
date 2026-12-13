@@ -2,7 +2,6 @@
 - name: Install feh
   community.general.pacman:
     name: feh
-    state: present
 
 - name: Install GOESImage
   kewlfft.aur.aur:
@@ -62,7 +61,6 @@
 - name: Install swaybg
   community.general.pacman:
     name: swaybg
-    state: present
   when: wayland_session
 
 - name: Push Wayland wallpaper script

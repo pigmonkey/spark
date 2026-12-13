@@ -2,4 +2,3 @@
 - name: Install {{ terminal }}
   community.general.pacman:
     name: "{{ terminal }}"
-    state: present

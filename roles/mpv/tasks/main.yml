@@ -2,7 +2,6 @@
 - name: Install mpv
   community.general.pacman:
     name: mpv
-    state: present
 
 - name: Jail mpv
   ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml

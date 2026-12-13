@@ -8,7 +8,6 @@
       - python-pandas
       - python-requests
       - python-xlrd
-    state: present
 
 - name: Push visidata desktop file
   ansible.builtin.copy:

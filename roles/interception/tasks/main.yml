@@ -2,7 +2,6 @@
 - name: Install caps2esc
   community.general.pacman:
     name: interception-caps2esc
-    state: present
 
 - name: Push caps2esc udevmon config
   ansible.builtin.template:

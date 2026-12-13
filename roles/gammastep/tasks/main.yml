@@ -2,7 +2,6 @@
 - name: Install gammastep
   community.general.pacman:
     name: gammastep
-    state: present
 
 - name: Push gammastep run script
   ansible.builtin.template:

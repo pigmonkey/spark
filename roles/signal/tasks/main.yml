@@ -2,7 +2,6 @@
 - name: Install signal-desktop
   community.general.pacman:
     name: signal-desktop
-    state: present
 
 - name: Jail signal-desktop
   ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml

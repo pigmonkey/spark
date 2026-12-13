@@ -7,7 +7,6 @@
       - librsvg
       - openjpeg2
       - imagemagick
-    state: present
   tags:
     - imagemagick
 

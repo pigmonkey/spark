@@ -1,16 +1,11 @@
 ---
-- name: Install OBS Studio and v4l2loopback
+- name: Install OBS Studio and its dependencies
   community.general.pacman:
     name:
       - obs-studio
       - v4l2loopback-dkms
       - v4l2loopback-utils
-    state: present
-
-- name: Install onnxruntime for background removal plugin
-  community.general.pacman:
-    name: onnxruntime-cpu
-    state: present
+      - onnxruntime-cpu
 
 - name: Install OBS background removal plugin
   kewlfft.aur.aur:

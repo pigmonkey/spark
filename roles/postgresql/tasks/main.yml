@@ -1,13 +1,9 @@
 ---
-- name: Install PostgreSQL
+- name: Install PostgreSQL, psycopg2
   community.general.pacman:
-    name: postgresql
-    state: present
-
-- name: Install psycopg2
-  community.general.pacman:
-    name: python-psycopg2
-    state: present
+    name:
+      - postgresql
+      - python-psycopg2
 
 - name: Create postgres data root
   ansible.builtin.file:

@@ -15,4 +15,3 @@
 - name: Install Solaar
   community.general.pacman:
     name: solaar
-    state: present

@@ -2,7 +2,6 @@
 - name: Install power-profiles-daemon
   community.general.pacman:
     name: power-profiles-daemon
-    state: present
   tags:
     - ppd
 

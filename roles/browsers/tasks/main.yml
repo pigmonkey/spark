@@ -1,8 +1,9 @@
 ---
-- name: Install w3m
+- name: Install w3m, lynx
   community.general.pacman:
-    name: w3m
-    state: present
+    name:
+      - w3m
+      - lynx
 
 - name: Jail w3m
   ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml
@@ -11,11 +12,6 @@
       - w3m
   tags:
     - firejail
-
-- name: Install lynx
-  community.general.pacman:
-    name: lynx
-    state: present
 
 - name: Jail lynx
   ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml
@@ -28,7 +24,6 @@
 - name: Install Firefox
   community.general.pacman:
     name: firefox
-    state: present
   tags:
     - firefox
 
@@ -60,7 +55,6 @@
 - name: Install Chromium
   community.general.pacman:
     name: chromium
-    state: present
   tags:
     - chromium
 
@@ -83,7 +77,6 @@
 - name: Install Tor browser
   community.general.pacman:
     name: torbrowser-launcher
-    state: present
   tags:
     - tor-browser
 
@@ -102,7 +95,6 @@
       - qutebrowser
       - python-adblock
       - pdfjs
-    state: present
   tags:
     - qutebrowser
 

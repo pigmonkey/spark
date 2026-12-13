@@ -13,7 +13,6 @@
       - slurp
       - wlr-randr
       - wdisplays
-    state: present
 
 - name: Push wlsession.target
   ansible.builtin.copy:
