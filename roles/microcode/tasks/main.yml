@@ -1,21 +1,9 @@
 ---
-- name: Check if Intel processor
-  ansible.builtin.command: grep -q Intel /proc/cpuinfo
-  register: microcode_is_intel
-  changed_when: false
-  failed_when: microcode_is_intel.rc > 1
-
-- name: Check if AMD processor
-  ansible.builtin.command: grep -q AMD /proc/cpuinfo
-  register: microcode_is_amd
-  changed_when: false
-  failed_when: microcode_is_amd.rc > 1
-
 - name: Install Intel microcode
   community.general.pacman:
     name: intel-ucode
     state: present
-  when: microcode_is_intel.rc == 0
+  when: "'GenuineIntel' in ansible_facts['processor']"
   notify:
     - Rebuild grub
 
@@ -23,6 +11,6 @@
   community.general.pacman:
     name: amd-ucode
     state: present
-  when: microcode_is_amd.rc == 0
+  when: "'AuthenticAMD' in ansible_facts['processor']"
   notify:
     - Rebuild grub
