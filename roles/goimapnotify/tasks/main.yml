@@ -16,7 +16,7 @@
     dest: /etc/systemd/user/goimapnotify@.service.d/creds.conf
     mode: "0644"
   notify:
-    - Reload user systemd config
+    - Restart goimapnotify
 
 - name: Sandbox goimapnotify service
   ansible.builtin.template:
@@ -24,7 +24,7 @@
     dest: /etc/systemd/user/goimapnotify@.service.d/sandbox.conf
     mode: "0644"
   notify:
-    - Reload user systemd config
+    - Restart goimapnotify
 
 - name: Push goimapnotify service override file
   ansible.builtin.template:
@@ -33,4 +33,4 @@
     mode: "0644"
   when: mail.goimapnotify_wait is defined
   notify:
-    - Reload user systemd config
+    - Restart goimapnotify

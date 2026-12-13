@@ -1,0 +1,8 @@
+---
+- name: Restart gammastep
+  ansible.builtin.include_tasks: roles/systemd/tasks/restart.yml
+  vars:
+    systemd_unit:
+      - gammastep.service
+      - gammastep-location.path
+    systemd_user_unit: true

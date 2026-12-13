@@ -45,21 +45,26 @@
     dest: /etc/systemd/system/postgresql.service.d/override.conf
     mode: "0644"
   notify:
-    - Reload systemd config
     - Restart postgresql
 
 - name: Disable and stop PostgreSQL
-  ansible.builtin.service:
-    name: postgresql.service
-    enabled: false
-    state: stopped
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: postgresql.service
+    systemd_unit_enabled: false
+    systemd_unit_state: stopped
   when: postgresql is not defined or postgresql.enable is not defined or not postgresql.enable
 
 - name: Enable and start PostgreSQL
-  ansible.builtin.service:
-    name: postgresql.service
-    enabled: true
-    state: started
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: postgresql.service
+    systemd_unit_enabled: true
+    systemd_unit_state: started
   when: postgresql is defined and postgresql.enable is defined and postgresql.enable
 
 - name: Create the PostgreSQL user

@@ -7,10 +7,13 @@
     - ppd
 
 - name: Enable and start power-profiles-daemon
-  ansible.builtin.service:
-    name: power-profiles-daemon.service
-    enabled: true
-    state: started
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: power-profiles-daemon.service
+    systemd_unit_enabled: true
+    systemd_unit_state: started
   tags:
     - ppd
 
@@ -30,21 +33,18 @@
   loop:
     - low-battery-profile.service
     - low-battery-profile.timer
-  register: low_battery_units
-  tags:
-    - ppd
-
-- name: Reload systemd config
-  ansible.builtin.systemd:
-    daemon_reload: true
-  when: low_battery_units.changed
+  notify:
+    - Restart low battery profile timer
   tags:
     - ppd
 
 - name: Enable and start low battery profile timer
-  ansible.builtin.systemd:
-    name: low-battery-profile.timer
-    enabled: true
-    state: started
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: low-battery-profile.timer
+    systemd_unit_enabled: true
+    systemd_unit_state: started
   tags:
     - ppd

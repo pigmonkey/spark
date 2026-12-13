@@ -1,0 +1,6 @@
+---
+- name: Restart goimapnotify
+  ansible.builtin.include_tasks: roles/systemd/tasks/restart.yml
+  vars:
+    systemd_unit: "goimapnotify@*.service"
+    systemd_user_unit: true

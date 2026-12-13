@@ -10,7 +10,7 @@
     dest: /etc/systemd/user/mpd.service
     mode: "0644"
   notify:
-    - Reload systemd config
+    - Restart mpd
 
 - name: Install mpc
   community.general.pacman:

@@ -7,7 +7,7 @@
     - autorandr
 
 - name: Enable autorandr.service to ensure it starts after wake from suspend
-  ansible.builtin.systemd:
+  ansible.builtin.systemd_service:
     name: autorandr
     enabled: true
   tags:
@@ -18,11 +18,13 @@
     src: autorandr-session.service
     dest: /etc/systemd/user/autorandr-session.service
     mode: "0644"
+  notify:
+    - Reload user systemd config
   tags:
     - autorandr
 
 - name: Enable autorandr session unit
-  ansible.builtin.systemd:
+  ansible.builtin.systemd_service:
     name: autorandr-session.service
     enabled: true
     scope: global

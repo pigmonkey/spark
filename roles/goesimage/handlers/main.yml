@@ -1,11 +1,8 @@
 ---
 - name: Restart GOESImage
-  ansible.builtin.systemd:
-    name: goesimage.timer
-    state: restarted
-    scope: user
-  become: true
-  become_user: "{{ user.name }}"
-  environment:
-    XDG_RUNTIME_DIR: "/run/user/{{ user.uid }}"
-  when: goesimage.run_on == "all"
+  ansible.builtin.include_tasks: roles/systemd/tasks/restart.yml
+  vars:
+    systemd_unit:
+      - goesimage.timer
+      - goesimage-wallpaper.path
+    systemd_user_unit: true

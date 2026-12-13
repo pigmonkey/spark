@@ -1,0 +1,5 @@
+---
+- name: Restart geolocate timer
+  ansible.builtin.include_tasks: roles/systemd/tasks/restart.yml
+  vars:
+    systemd_unit: geolocate.timer

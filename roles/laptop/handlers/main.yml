@@ -1,5 +1,16 @@
 ---
 - name: Restart tlp
-  ansible.builtin.service:
-    name: tlp.service
-    state: restarted
+  ansible.builtin.include_tasks: roles/systemd/tasks/restart.yml
+  vars:
+    systemd_unit: tlp.service
+
+- name: Reload logind
+  ansible.builtin.include_tasks: roles/systemd/tasks/restart.yml
+  vars:
+    systemd_unit: systemd-logind.service
+    systemd_unit_action: reload
+
+- name: Restart low battery profile timer
+  ansible.builtin.include_tasks: roles/systemd/tasks/restart.yml
+  vars:
+    systemd_unit: low-battery-profile.timer

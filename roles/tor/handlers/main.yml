@@ -1,11 +1,5 @@
 ---
-- name: Reload systemd for tor
-  ansible.builtin.systemd:
-    daemon_reload: true
-  listen: Restart tor
-
-# try-restart: leave it stopped where nmtrust stopped it
-- name: Try-restart tor
-  ansible.builtin.command: systemctl try-restart tor.service
-  changed_when: true
-  listen: Restart tor
+- name: Restart tor
+  ansible.builtin.include_tasks: roles/systemd/tasks/restart.yml
+  vars:
+    systemd_unit: tor.service

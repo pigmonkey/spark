@@ -102,6 +102,14 @@
     - { role: f3, tags: ["f3"] }
     - { role: vopono, tags: ["vopono"] }
     - { role: colors, tags: ["colors"] }
+  post_tasks:
+    - name: Stop the user systemd instance the play started
+      ansible.builtin.systemd_service:
+        name: "user@{{ user.uid }}.service"
+        state: stopped
+      when: base_user_instance is defined and base_user_instance is changed
+      tags:
+        - always
   vars_prompt:
     - name: user_password
       prompt: "Enter desired user password"

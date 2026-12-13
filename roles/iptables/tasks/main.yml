@@ -10,10 +10,13 @@
     - Restart iptables
 
 - name: Enable and start iptables
-  ansible.builtin.service:
-    name: iptables.service
-    enabled: true
-    state: started
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: iptables.service
+    systemd_unit_enabled: true
+    systemd_unit_state: started
 
 - name: Push ipv6 firewall config
   ansible.builtin.template:
@@ -26,7 +29,10 @@
     - Restart ip6tables
 
 - name: Enable and start ip6tables
-  ansible.builtin.service:
-    name: ip6tables.service
-    enabled: true
-    state: started
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: ip6tables.service
+    systemd_unit_enabled: true
+    systemd_unit_state: started

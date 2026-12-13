@@ -22,18 +22,24 @@
     src: gammastep.conf.j2
     dest: /etc/systemd/user/gammastep.service.d/gammastep.conf
     mode: "0644"
+  notify:
+    - Restart gammastep
 
 - name: Push location watcher
   ansible.builtin.template:
     src: gammastep-location.path.j2
     dest: /etc/systemd/user/gammastep-location.path
     mode: "0644"
+  notify:
+    - Restart gammastep
 
 - name: Push location restart service
   ansible.builtin.copy:
     src: gammastep-location.service
     dest: /etc/systemd/user/gammastep-location.service
     mode: "0644"
+  notify:
+    - Restart gammastep
 
 - name: Push fullscreen watcher
   ansible.builtin.copy:
@@ -51,7 +57,7 @@
     session_unit_exec: /usr/local/bin/gammastep-fullscreen
 
 - name: Enable location watcher
-  ansible.builtin.systemd:
+  ansible.builtin.systemd_service:
     name: gammastep-location.path
     enabled: true
     scope: global

@@ -24,6 +24,8 @@
     src: logind.conf.d/
     dest: /etc/systemd/logind.conf.d/
     mode: "0644"
+  notify:
+    - Reload logind
 
 # Only used by kernels that support hibernation.
 - name: Create sleep configuration directory
@@ -54,15 +56,14 @@
     - aur
 
 - name: Enable and start poweralertd
-  ansible.builtin.systemd:
-    name: poweralertd.service
-    scope: user
-    enabled: true
-    state: started
-  become: true
-  become_user: "{{ user.name }}"
-  environment:
-    XDG_RUNTIME_DIR: "/run/user/{{ user.uid }}"
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: poweralertd.service
+    systemd_unit_enabled: true
+    systemd_unit_state: started
+    systemd_user_unit: true
   tags:
     - aur
 

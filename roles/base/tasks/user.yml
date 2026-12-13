@@ -71,10 +71,11 @@
   tags:
     - user
 
+# The playbook's post_tasks stop it again, after every handler has run.
 - name: Start user systemd instance
-  ansible.builtin.service:
-    name: "user@{{ user.uid }}"
+  ansible.builtin.systemd_service:
+    name: "user@{{ user.uid }}.service"
     state: started
-  notify: Stop systemd per-user instance
+  register: base_user_instance
   tags:
     - user

@@ -4,13 +4,6 @@
     name: syncthing
     state: present
 
-- name: Import nmtrust unit tasks
-  ansible.builtin.import_tasks: roles/nmtrust/tasks/unit.yml
-  vars:
-    unit: syncthing.service
-    run_on: "{{ syncthing.run_on }}"
-    user_unit: true
-
 - name: Create syncthing service drop-in directory
   ansible.builtin.file:
     path: /etc/systemd/user/syncthing.service.d
@@ -24,5 +17,12 @@
     dest: /etc/systemd/user/syncthing.service.d/sandbox.conf
     mode: "0644"
   notify:
-    - Reload user systemd config
+    - Restart syncthing
   when: syncthing.writable is defined
+
+- name: Import nmtrust unit tasks
+  ansible.builtin.import_tasks: roles/nmtrust/tasks/unit.yml
+  vars:
+    unit: syncthing.service
+    run_on: "{{ syncthing.run_on }}"
+    user_unit: true

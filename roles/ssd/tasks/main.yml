@@ -5,7 +5,10 @@
     state: present
 
 - name: Enable and start weekly filesystem TRIM timer
-  ansible.builtin.service:
-    name: fstrim.timer
-    enabled: true
-    state: started
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: fstrim.timer
+    systemd_unit_enabled: true
+    systemd_unit_state: started

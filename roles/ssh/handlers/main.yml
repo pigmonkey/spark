@@ -1,6 +1,5 @@
 ---
 - name: Restart sshd
-  ansible.builtin.service:
-    name: sshd.service
-    state: restarted
-  when: ssh.enable_sshd
+  ansible.builtin.include_tasks: roles/systemd/tasks/restart.yml
+  vars:
+    systemd_unit: sshd.service

@@ -13,10 +13,13 @@
     - Restart chrony
 
 - name: Enable and start chrony
-  ansible.builtin.service:
-    name: chronyd.service
-    enabled: true
-    state: started
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: chronyd.service
+    systemd_unit_enabled: true
+    systemd_unit_state: started
 
 - name: Push chrony NetworkManager dispatcher
   ansible.builtin.copy:

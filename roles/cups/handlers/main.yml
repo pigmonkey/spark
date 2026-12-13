@@ -1,6 +1,5 @@
 ---
 - name: Restart cups
-  ansible.builtin.systemd:
-    name: cups.service
-    state: restarted
-    daemon_reload: true
+  ansible.builtin.include_tasks: roles/systemd/tasks/restart.yml
+  vars:
+    systemd_unit: cups.service

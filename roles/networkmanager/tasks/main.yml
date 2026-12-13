@@ -35,16 +35,22 @@
   when: network.wifi_wired_exclusive is defined and network.wifi_wired_exclusive
 
 - name: Enable and start NetworkManager
-  ansible.builtin.service:
-    name: NetworkManager.service
-    enabled: true
-    state: started
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: NetworkManager.service
+    systemd_unit_enabled: true
+    systemd_unit_state: started
 
 - name: Enable and start NetworkManager dispatcher
-  ansible.builtin.service:
-    name: NetworkManager-dispatcher.service
-    enabled: true
-    state: started
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: NetworkManager-dispatcher.service
+    systemd_unit_enabled: true
+    systemd_unit_state: started
 
 - name: Run nm-applet in graphical sessions
   ansible.builtin.import_role:

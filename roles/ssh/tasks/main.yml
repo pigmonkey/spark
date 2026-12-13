@@ -19,17 +19,23 @@
     - Restart sshd
 
 - name: Enable and start OpenSSH
-  ansible.builtin.service:
-    name: sshd.service
-    enabled: true
-    state: started
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: sshd.service
+    systemd_unit_enabled: true
+    systemd_unit_state: started
   when: ssh.enable_sshd is defined and ssh.enable_sshd
 
 - name: Disable and stop OpenSSH
-  ansible.builtin.service:
-    name: sshd.service
-    enabled: false
-    state: stopped
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: sshd.service
+    systemd_unit_enabled: false
+    systemd_unit_state: stopped
   when: ssh.enable_sshd is defined and not ssh.enable_sshd
 
 - name: Install sshfs

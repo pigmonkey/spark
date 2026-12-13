@@ -1,0 +1,6 @@
+---
+- name: Restart parcimonie
+  ansible.builtin.include_tasks: roles/systemd/tasks/restart.yml
+  vars:
+    systemd_unit: parcimonie.sh.service
+    systemd_user_unit: true

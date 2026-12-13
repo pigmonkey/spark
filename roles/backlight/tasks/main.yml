@@ -50,8 +50,11 @@
     - Restart illuminanced
 
 - name: Enable and start illuminanced
-  ansible.builtin.service:
-    name: illuminanced.service
-    enabled: true
-    state: started
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: illuminanced.service
+    systemd_unit_enabled: true
+    systemd_unit_state: started
   when: illuminanced is defined

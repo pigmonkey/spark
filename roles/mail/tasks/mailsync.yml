@@ -43,7 +43,6 @@
   tags:
     - mailsync
   notify:
-    - Reload user systemd config
     - Restart mailsync
 
 - name: Import nmtrust unit tasks

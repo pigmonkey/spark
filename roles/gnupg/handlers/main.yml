@@ -1,0 +1,6 @@
+---
+- name: Restart dirmngr
+  ansible.builtin.include_tasks: roles/systemd/tasks/restart.yml
+  vars:
+    systemd_unit: dirmngr.service
+    systemd_user_unit: true

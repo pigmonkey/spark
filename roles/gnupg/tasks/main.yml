@@ -5,27 +5,25 @@
     state: present
 
 - name: Enable gpg-agent.socket
-  ansible.builtin.systemd:
-    name: gpg-agent.socket
-    scope: user
-    enabled: true
-    state: started
-  become: true
-  become_user: "{{ user.name }}"
-  environment:
-    XDG_RUNTIME_DIR: "/run/user/{{ user.uid }}"
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: gpg-agent.socket
+    systemd_unit_enabled: true
+    systemd_unit_state: started
+    systemd_user_unit: true
   when: gnupg.enable_agent
 
 - name: Enable dirmngr.socket
-  ansible.builtin.systemd:
-    name: dirmngr.socket
-    scope: user
-    enabled: true
-    state: started
-  become: true
-  become_user: "{{ user.name }}"
-  environment:
-    XDG_RUNTIME_DIR: "/run/user/{{ user.uid }}"
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: dirmngr.socket
+    systemd_unit_enabled: true
+    systemd_unit_state: started
+    systemd_user_unit: true
   when: gnupg.enable_agent
 
 - name: Create dirmngr user service drop-in directory
@@ -41,17 +39,16 @@
     dest: /etc/systemd/user/dirmngr.service.d/harden.conf
     mode: "0644"
   notify:
-    - Reload user systemd config
+    - Restart dirmngr
   when: gnupg.enable_agent
 
 - name: Enable gpg-agent-ssh.socket
-  ansible.builtin.systemd:
-    name: gpg-agent-ssh.socket
-    scope: user
-    enabled: true
-    state: started
-  become: true
-  become_user: "{{ user.name }}"
-  environment:
-    XDG_RUNTIME_DIR: "/run/user/{{ user.uid }}"
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: gpg-agent-ssh.socket
+    systemd_unit_enabled: true
+    systemd_unit_state: started
+    systemd_user_unit: true
   when: gnupg.enable_agent and gnupg.emulate_ssh

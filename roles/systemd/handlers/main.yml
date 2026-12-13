@@ -1,13 +1,10 @@
 ---
+# Reload only. To restart a unit too, give it a handler that includes
+# tasks/restart.yml: handler order is not reliable across roles.
 - name: Reload systemd config
-  ansible.builtin.systemd:
+  ansible.builtin.systemd_service:
     daemon_reload: true
 
 - name: Reload user systemd config
-  ansible.builtin.systemd:
-    daemon_reload: true
-    scope: user
-  become: true
-  become_user: "{{ user.name }}"
-  environment:
-    XDG_RUNTIME_DIR: "/run/user/{{ user.uid }}"
+  ansible.builtin.command: systemctl --user --machine={{ user.name }}@ daemon-reload
+  changed_when: true

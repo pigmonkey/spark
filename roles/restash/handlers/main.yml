@@ -1,0 +1,6 @@
+---
+- name: Restart restash timers
+  ansible.builtin.include_tasks: roles/systemd/tasks/restart.yml
+  vars:
+    systemd_unit: "restash-*.timer"
+    systemd_user_unit: true

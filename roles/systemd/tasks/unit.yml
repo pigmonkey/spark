@@ -1,0 +1,22 @@
+---
+# Enable, disable, start or stop systemd_unit (one name or a list). With
+# systemd_user_unit, manage user.name's user units instead. Use this to start a
+# unit or to manage user units; call systemd_service directly for the rest.
+#
+# Pending handlers run before a start, so it uses the unit files just written.
+- name: Apply pending changes before a start
+  ansible.builtin.meta: flush_handlers
+  when: systemd_unit_state | default('') == "started"
+
+- name: Manage {{ systemd_unit }}
+  ansible.builtin.systemd_service:
+    name: "{{ systemd_unit_name }}"
+    enabled: "{{ systemd_unit_enabled | default(omit) }}"
+    state: "{{ systemd_unit_state | default(omit) }}"
+    scope: "{{ 'user' if systemd_user_unit | default(false) else 'system' }}"
+  become: true
+  become_user: "{{ user.name if systemd_user_unit | default(false) else 'root' }}"
+  environment: "{{ {'XDG_RUNTIME_DIR': '/run/user/' ~ user.uid} if systemd_user_unit | default(false) else {} }}"
+  loop: "{{ [systemd_unit] | flatten }}"
+  loop_control:
+    loop_var: systemd_unit_name

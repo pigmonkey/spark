@@ -21,34 +21,34 @@
     src: restash/systemd/
     dest: /etc/systemd/user/
     mode: "0644"
-  notify: Reload user systemd config
+  notify: Restart restash timers
 
 - name: Enable restash timers
-  ansible.builtin.systemd:
-    name: "{{ item | basename }}"
-    enabled: true
-    scope: user
-  become: true
-  become_user: "{{ user.name }}"
-  environment:
-    XDG_RUNTIME_DIR: "/run/user/{{ user.uid }}"
-  with_fileglob:
-    - "{{ role_path }}/files/restash/systemd/*.timer"
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    # role_path here is the systemd role's
+    systemd_unit: "{{ query('fileglob', playbook_dir ~ '/roles/restash/files/restash/systemd/*.timer') | map('basename') }}"
+    systemd_unit_enabled: true
+    systemd_user_unit: true
+
+- name: Create restash timer drop-in directories
+  ansible.builtin.file:
+    path: /etc/systemd/user/restash-{{ item.operation }}@{{ item.backend }}.timer.d
+    state: directory
+    mode: "0755"
+  when: restash[item.backend][item.operation] is defined
+  loop: "{{ restash_timers }}"
 
 - name: Install restash timer schedule overrides
   ansible.builtin.template:
     src: timer-schedule.j2
     dest: /etc/systemd/user/restash-{{ item.operation }}@{{ item.backend }}.timer.d/schedule.conf
     mode: "0644"
-  notify: Reload user systemd config
+  notify: Restart restash timers
   when: restash[item.backend][item.operation] is defined
-  loop:
-    - { backend: sftp, operation: backup }
-    - { backend: sftp, operation: maintenance }
-    - { backend: sftp, operation: check }
-    - { backend: b2,   operation: backup }
-    - { backend: b2,   operation: maintenance }
-    - { backend: b2,   operation: check }
+  loop: "{{ restash_timers }}"
 
 - name: Import nmtrust unit tasks
   ansible.builtin.import_tasks: roles/nmtrust/tasks/unit.yml

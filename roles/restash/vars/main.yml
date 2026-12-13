@@ -1,0 +1,9 @@
+---
+# Timers whose schedule restash[backend][operation] may override.
+restash_timers:
+  - { backend: sftp, operation: backup }
+  - { backend: sftp, operation: maintenance }
+  - { backend: sftp, operation: check }
+  - { backend: b2, operation: backup }
+  - { backend: b2, operation: maintenance }
+  - { backend: b2, operation: check }

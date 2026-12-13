@@ -73,15 +73,16 @@
     src: setvtrgb.service
     dest: /etc/systemd/system/setvtrgb.service
     mode: "0644"
+  notify:
+    - Reload systemd config
 
 - name: Enable setvtrgb service
-  ansible.builtin.systemd:
+  ansible.builtin.systemd_service:
     name: setvtrgb.service
     enabled: true
-    daemon_reload: true
 
 - name: Enable greetd as the display manager
-  ansible.builtin.systemd:
+  ansible.builtin.systemd_service:
     name: greetd.service
     enabled: true
     force: true

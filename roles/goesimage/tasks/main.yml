@@ -18,7 +18,7 @@
     dest: /etc/systemd/user/goesimage.service
     mode: "0644"
   notify:
-    - Reload systemd config
+    - Reload user systemd config
 
 - name: Push GOESImage timer file
   ansible.builtin.template:
@@ -26,7 +26,6 @@
     dest: /etc/systemd/user/goesimage.timer
     mode: "0644"
   notify:
-    - Reload systemd config
     - Restart GOESImage
 
 - name: Push wallpaper script
@@ -41,7 +40,7 @@
     dest: /etc/systemd/user/goesimage-wallpaper.service
     mode: "0644"
   notify:
-    - Reload systemd config
+    - Reload user systemd config
 
 - name: Push wallpaper watcher
   ansible.builtin.template:
@@ -49,10 +48,10 @@
     dest: /etc/systemd/user/goesimage-wallpaper.path
     mode: "0644"
   notify:
-    - Reload systemd config
+    - Restart GOESImage
 
 - name: Enable wallpaper units
-  ansible.builtin.systemd:
+  ansible.builtin.systemd_service:
     name: "{{ item }}"
     enabled: true
     scope: global
@@ -80,10 +79,10 @@
     mode: "0644"
   when: wayland_session
   notify:
-    - Reload systemd config
+    - Reload user systemd config
 
 - name: Enable Wayland wallpaper service
-  ansible.builtin.systemd:
+  ansible.builtin.systemd_service:
     name: swaybg.service
     enabled: true
     scope: global

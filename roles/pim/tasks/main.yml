@@ -29,5 +29,5 @@
     dest: /etc/systemd/user/etesync-dav.service
     mode: "0644"
   notify:
-    - Reload systemd config
+    - Restart etesync-dav
   when: etesync is defined and etesync

@@ -5,9 +5,11 @@
     src: session.service.j2
     dest: "/etc/systemd/user/{{ session_unit_name }}.service"
     mode: "0644"
+  notify:
+    - Reload user systemd config
 
 - name: Enable user unit {{ session_unit_name }}
-  ansible.builtin.systemd:
+  ansible.builtin.systemd_service:
     name: "{{ session_unit_name }}.service"
     enabled: true
     scope: global

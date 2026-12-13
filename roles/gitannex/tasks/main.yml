@@ -18,7 +18,6 @@
     dest: /etc/systemd/user/git-annex.service
     mode: "0644"
   notify:
-    - Reload user systemd config
     - Restart git-annex
 
 - name: Create git-annex service drop-in directory
@@ -34,7 +33,6 @@
     dest: /etc/systemd/user/git-annex.service.d/sandbox.conf
     mode: "0644"
   notify:
-    - Reload user systemd config
     - Restart git-annex
   when: gitannex.writable is defined
 
@@ -44,15 +42,14 @@
   register: gitannex_autostart
 
 - name: Enable and start git-annex assistant service
-  ansible.builtin.systemd:
-    name: git-annex.service
-    scope: user
-    enabled: true
-    state: started
-  become: true
-  become_user: "{{ user.name }}"
-  environment:
-    XDG_RUNTIME_DIR: "/run/user/{{ user.uid }}"
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: git-annex.service
+    systemd_unit_enabled: true
+    systemd_unit_state: started
+    systemd_user_unit: true
   when: gitannex_autostart.stat is defined and gitannex_autostart.stat.exists
 
 - name: Add git-annex to trusted unit list

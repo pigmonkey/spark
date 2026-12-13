@@ -1,0 +1,18 @@
+---
+# Include from a handler: reload, then restart systemd_unit (one name or a
+# list) if it is running. Stopped units stay stopped, whether nmtrust, a socket
+# or a session owns them. With systemd_user_unit, act on user.name's user
+# manager. systemd_unit_action replaces try-restart, e.g. with reload.
+- name: Reload and restart {{ systemd_unit }}
+  vars:
+    systemctl_argv: "{{ ['systemctl', '--user', '--machine=' ~ user.name ~ '@'] if systemd_user_unit | default(false) else ['systemctl'] }}"
+  block:
+    - name: Reload before restarting {{ systemd_unit }}
+      ansible.builtin.command:
+        argv: "{{ systemctl_argv + ['daemon-reload'] }}"
+      changed_when: true
+
+    - name: Restart {{ systemd_unit }}
+      ansible.builtin.command:
+        argv: "{{ systemctl_argv + [systemd_unit_action | default('try-restart')] + [systemd_unit] | flatten }}"
+      changed_when: true

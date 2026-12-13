@@ -26,6 +26,8 @@
     src: parcimonie-user.conf
     dest: /etc/systemd/user/parcimonie.sh.service.d/spark.conf
     mode: "0644"
+  notify:
+    - Restart parcimonie
 
 - name: Import nmtrust unit tasks
   ansible.builtin.import_tasks: roles/nmtrust/tasks/unit.yml

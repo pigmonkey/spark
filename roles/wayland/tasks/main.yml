@@ -20,6 +20,8 @@
     src: wlsession.target
     dest: /etc/systemd/user/wlsession.target
     mode: "0644"
+  notify:
+    - Reload user systemd config
 
 - name: Create uwsm session drop-in directory
   ansible.builtin.file:
@@ -32,6 +34,8 @@
     src: wlsession.conf
     dest: /etc/systemd/user/wayland-session@.target.d/wlsession.conf
     mode: "0644"
+  notify:
+    - Reload user systemd config
 
 - name: Create portal config directory
   ansible.builtin.file:

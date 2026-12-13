@@ -4,6 +4,8 @@
     src: xsession.target
     dest: /etc/systemd/user/xsession.target
     mode: "0644"
+  notify:
+    - Reload user systemd config
 
 - name: Start the systemd session from /etc/xprofile
   ansible.builtin.blockinfile:

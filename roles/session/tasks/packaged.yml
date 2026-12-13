@@ -14,6 +14,8 @@
     src: session.conf.j2
     dest: "/etc/systemd/user/{{ session_unit_name }}.service.d/session.conf"
     mode: "0644"
+  notify:
+    - Reload user systemd config
 
 - name: Enable user unit {{ session_unit_name }}
   ansible.builtin.file:

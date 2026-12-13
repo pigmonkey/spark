@@ -47,7 +47,10 @@
     - Restart cups
 
 - name: Enable and start CUPS
-  ansible.builtin.service:
-    name: cups.service
-    enabled: true
-    state: started
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: cups.service
+    systemd_unit_enabled: true
+    systemd_unit_state: started

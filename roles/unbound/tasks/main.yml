@@ -20,7 +20,10 @@
     - Restart unbound
 
 - name: Enable and start Unbound
-  ansible.builtin.service:
-    name: unbound.service
-    enabled: true
-    state: started
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: unbound.service
+    systemd_unit_enabled: true
+    systemd_unit_state: started

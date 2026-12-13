@@ -50,7 +50,10 @@
     - Restart dictd
 
 - name: Enable and start dictd
-  ansible.builtin.service:
-    name: dictd.service
-    enabled: true
-    state: started
+  ansible.builtin.import_role:
+    name: systemd
+    tasks_from: unit
+  vars:
+    systemd_unit: dictd.service
+    systemd_unit_enabled: true
+    systemd_unit_state: started

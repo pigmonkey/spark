@@ -1,6 +1,5 @@
 ---
 - name: Restart postgresql
-  ansible.builtin.service:
-    name: postgresql.service
-    state: restarted
-  when: postgresql is defined and postgresql.enable is defined and postgresql.enable
+  ansible.builtin.include_tasks: roles/systemd/tasks/restart.yml
+  vars:
+    systemd_unit: postgresql.service
