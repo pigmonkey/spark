@@ -5,3 +5,14 @@
     state: present
   tags:
     - darktable
+
+- name: Jail darktable
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - darktable
+  tags:
+    - darktable
+    - firejail

@@ -5,3 +5,14 @@
     state: present
   tags:
     - gthumb
+
+- name: Jail gThumb
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - gthumb
+  tags:
+    - gthumb
+    - firejail

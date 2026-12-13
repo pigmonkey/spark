@@ -10,3 +10,14 @@
     state: present
   tags:
     - imagemagick
+
+- name: Jail ImageMagick display
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - display
+  tags:
+    - imagemagick
+    - firejail

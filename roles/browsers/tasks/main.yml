@@ -4,10 +4,30 @@
     name: w3m
     state: present
 
+- name: Jail w3m
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - w3m
+  tags:
+    - firejail
+
 - name: Install lynx
   community.general.pacman:
     name: lynx
     state: present
+
+- name: Jail lynx
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - lynx
+  tags:
+    - firejail
 
 - name: Install Firefox
   community.general.pacman:
@@ -23,6 +43,7 @@
   vars:
     firejail_bins:
       - firefox
+    firejail_desktop: firefox.desktop
     firejail_local: |
       include portal-screencast.inc
       include portal-settings.inc

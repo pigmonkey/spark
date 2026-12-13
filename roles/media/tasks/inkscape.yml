@@ -5,3 +5,17 @@
     state: present
   tags:
     - inkscape
+
+- name: Jail Inkscape
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - inkscape
+    # Command-line use owns a per-process name, like org.inkscape.Inkscape.p22.
+    firejail_local: |
+      dbus-user.own org.inkscape.Inkscape.*
+  tags:
+    - inkscape
+    - firejail

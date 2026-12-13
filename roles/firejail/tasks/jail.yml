@@ -14,3 +14,26 @@
     dest: /etc/firejail/{{ firejail_bins | first }}.local
     mode: "0644"
   when: firejail_local is defined
+
+# firejail_desktop, if given, names a packaged launcher whose Exec commands
+# bypass the jail. A copy in /usr/local/share/applications takes precedence and
+# runs the first binary instead.
+- name: Create local desktop application dir
+  ansible.builtin.file:
+    path: /usr/local/share/applications
+    state: directory
+    mode: "0755"
+  when: firejail_desktop is defined
+
+- name: Read {{ firejail_bins | first }} desktop file
+  ansible.builtin.slurp:
+    src: /usr/share/applications/{{ firejail_desktop }}
+  register: firejail_desktop_file
+  when: firejail_desktop is defined
+
+- name: Launch {{ firejail_bins | first }} through the jail
+  ansible.builtin.copy:
+    content: "{{ firejail_desktop_file.content | b64decode | regex_replace('(?m)^(Exec|TryExec)=\\S+', '\\1=' ~ firejail_bins | first) }}"
+    dest: /usr/local/share/applications/{{ firejail_desktop }}
+    mode: "0644"
+  when: firejail_desktop is defined

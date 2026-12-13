@@ -5,3 +5,14 @@
     state: present
   tags:
     - imv
+
+- name: Jail imv
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - imv
+  tags:
+    - imv
+    - firejail

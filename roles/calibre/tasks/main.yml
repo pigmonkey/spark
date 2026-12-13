@@ -12,6 +12,10 @@
     firejail_bins:
       - calibre
       - ebook-viewer
+      - ebook-convert
+      - ebook-edit
+      - ebook-meta
+      - ebook-polish
   tags:
     - firejail
 

@@ -49,6 +49,16 @@
       - yt-dlp-ejs
     state: present
 
+- name: Jail yt-dlp
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - yt-dlp
+  tags:
+    - firejail
+
 - name: Install zbar
   community.general.pacman:
     name: zbar
@@ -73,6 +83,16 @@
   community.general.pacman:
     name: digikam
     state: present
+
+- name: Jail digiKam
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - digikam
+  tags:
+    - firejail
 
 - name: Install whipper
   community.general.pacman:

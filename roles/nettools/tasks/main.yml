@@ -91,3 +91,13 @@
   community.general.pacman:
     name: wget
     state: present
+
+- name: Jail wget
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - wget
+  tags:
+    - firejail
