@@ -4,6 +4,7 @@
     src: pacman.conf.j2
     dest: /etc/pacman.conf
     mode: "0644"
+    validate: pacman-conf --config %s
 
 - name: Refresh pacman mirrors
   community.general.pacman:
