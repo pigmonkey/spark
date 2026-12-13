@@ -1,6 +1,9 @@
 ---
+# try-restart: leave it stopped where nmtrust stopped it
 - name: Restart git-annex
-  ansible.builtin.service:
-    name: "git-annex@{{ user.name }}.service"
-    state: restarted
-  when: gitannex is defined
+  ansible.builtin.command: systemctl --user try-restart git-annex.service
+  become: true
+  become_user: "{{ user.name }}"
+  environment:
+    XDG_RUNTIME_DIR: "/run/user/{{ user.uid }}"
+  changed_when: true

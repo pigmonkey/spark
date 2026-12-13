@@ -132,6 +132,12 @@ browser_choices:
 
 gitannex:
     stop_on_untrusted: True
+    # Annex repositories, relative to home or absolute (see
+    # ~/.config/git-annex/autostart). When set, the assistant runs sandboxed
+    # and can write only these.
+    writable:
+        - documents
+        - library
 
 bootloader: grub
 
