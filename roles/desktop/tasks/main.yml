@@ -33,3 +33,11 @@
   ansible.builtin.import_tasks: app2unit.yml
 - name: Import status bar tasks
   ansible.builtin.import_tasks: statusbar.yml
+
+# Run only the session programs declared as user units: packaged XDG autostart
+# entries would start unsupervised, unsandboxed duplicates at login.
+- name: Disable XDG autostart
+  ansible.builtin.file:
+    src: /dev/null
+    dest: /etc/systemd/user/xdg-desktop-autostart.target
+    state: link

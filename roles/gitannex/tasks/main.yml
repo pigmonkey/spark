@@ -38,28 +38,6 @@
     - Restart git-annex
   when: gitannex.writable is defined
 
-- name: Create user autostart directory
-  ansible.builtin.file:
-    path: /home/{{ user.name }}/.config/autostart
-    state: directory
-    mode: "0755"
-    owner: "{{ user.name }}"
-    group: "{{ user.group }}"
-
-# The package's XDG autostart entry would start a second, unsandboxed
-# assistant at login, outside nmtrust's control.
-- name: Hide git-annex autostart entry
-  ansible.builtin.copy:
-    content: |
-      [Desktop Entry]
-      Type=Application
-      Name=Git Annex Assistant
-      Hidden=true
-    dest: /home/{{ user.name }}/.config/autostart/git-annex.desktop
-    mode: "0644"
-    owner: "{{ user.name }}"
-    group: "{{ user.group }}"
-
 - name: Check if git-annex autostart file exists
   ansible.builtin.stat:
     path: /home/{{ user.name }}/.config/git-annex/autostart
