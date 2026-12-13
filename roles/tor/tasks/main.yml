@@ -6,6 +6,20 @@
       - torsocks
     state: present
 
+- name: Create Tor service drop-in directory
+  ansible.builtin.file:
+    path: /etc/systemd/system/tor.service.d
+    state: directory
+    mode: "0755"
+
+- name: Sandbox Tor service
+  ansible.builtin.copy:
+    src: tor-sandbox.conf
+    dest: /etc/systemd/system/tor.service.d/sandbox.conf
+    mode: "0644"
+  notify:
+    - Restart tor
+
 - name: Import nmtrust unit tasks
   ansible.builtin.import_tasks: roles/nmtrust/tasks/unit.yml
   vars:
