@@ -25,14 +25,14 @@
 - name: Check for tpm install script
   ansible.builtin.stat:
     path: /home/{{ user.name }}/.tmux/plugins/tpm/bin/install_plugins
-  register: tpm_install_script
+  register: dotfiles_tpm_install_script
   when: dotfiles is defined
   become: true
   become_user: "{{ user.name }}"
 
 - name: Install tmux plugins
   ansible.builtin.command: /home/{{ user.name }}/.tmux/plugins/tpm/bin/install_plugins
-  when: dotfiles is defined and tpm_install_script.stat.exists
+  when: dotfiles is defined and dotfiles_tpm_install_script.stat.exists
   become: true
   become_user: "{{ user.name }}"
   changed_when: true

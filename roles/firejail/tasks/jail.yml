@@ -8,7 +8,7 @@
     state: link
   loop: "{{ firejail_bins }}"
 
-- name: Push {{ firejail_bins | first }} firejail local profile
+- name: Push firejail local profile for {{ firejail_bins | first }}
   ansible.builtin.copy:
     content: "{{ firejail_local }}"
     dest: /etc/firejail/{{ firejail_bins | first }}.local
@@ -25,13 +25,13 @@
     mode: "0755"
   when: firejail_desktop is defined
 
-- name: Read {{ firejail_bins | first }} desktop file
+- name: Read desktop file of {{ firejail_bins | first }}
   ansible.builtin.slurp:
     src: /usr/share/applications/{{ firejail_desktop }}
   register: firejail_desktop_file
   when: firejail_desktop is defined
 
-- name: Launch {{ firejail_bins | first }} through the jail
+- name: Point desktop launcher at jailed {{ firejail_bins | first }}
   ansible.builtin.copy:
     content: "{{ firejail_desktop_file.content | b64decode | regex_replace('(?m)^(Exec|TryExec)=\\S+', '\\1=' ~ firejail_bins | first) }}"
     dest: /usr/local/share/applications/{{ firejail_desktop }}
