@@ -1,0 +1,20 @@
+---
+- name: Install Mullvad VPN
+  community.general.pacman:
+    name: mullvad-vpn
+    state: present
+
+- name: Enable and start mullvad-daemon
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
+  vars:
+    systemd_unit: mullvad-daemon.service
+    systemd_unit_enabled: true
+    systemd_unit_state: started
+  when: mullvad.enable_daemon
+
+- name: Disable mullvad-daemon
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
+  vars:
+    systemd_unit: mullvad-daemon.service
+    systemd_unit_enabled: false
+  when: not mullvad.enable_daemon

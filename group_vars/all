@@ -35,6 +35,10 @@ ssh:
     # user_key: /root/id_rsa
     enable_sshd: False
 
+mullvad:
+    # Off: start mullvad-daemon by hand when needed
+    enable_daemon: False
+
 gnupg:
     enable_agent: True
     emulate_ssh: True

@@ -34,6 +34,7 @@
     - { role: nettools, tags: ["nettools"] }
     - { role: regdomain, tags: ["regdomain"], when: "regdomain is defined" }
     - { role: openvpn, tags: ["openvpn"] }
+    - { role: mullvad, tags: ["mullvad"] }
     - { role: nmtrust, tags: ["nmtrust"] }
     - { role: unbound, tags: ["unbound"] }
     - { role: openresolv, tags: ["openresolv"] }
