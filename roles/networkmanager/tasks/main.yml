@@ -43,14 +43,11 @@
     systemd_unit_enabled: true
     systemd_unit_state: started
 
-- name: Enable and start NetworkManager dispatcher
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
-  vars:
-    systemd_unit: NetworkManager-dispatcher.service
-    systemd_unit_enabled: true
-    systemd_unit_state: started
+# NetworkManager starts the dispatcher over D-Bus; it exits when idle.
+- name: Enable NetworkManager dispatcher
+  ansible.builtin.systemd_service:
+    name: NetworkManager-dispatcher.service
+    enabled: true
 
 - name: Run nm-applet in graphical sessions
   ansible.builtin.import_role:
