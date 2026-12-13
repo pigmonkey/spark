@@ -32,6 +32,20 @@
   tags:
     - user
 
+- name: Create CUPS service drop-in directory
+  ansible.builtin.file:
+    path: /etc/systemd/system/cups.service.d
+    state: directory
+    mode: "0755"
+
+- name: Sandbox CUPS service
+  ansible.builtin.copy:
+    src: cups-sandbox.conf
+    dest: /etc/systemd/system/cups.service.d/sandbox.conf
+    mode: "0644"
+  notify:
+    - Restart cups
+
 - name: Enable and start CUPS
   ansible.builtin.service:
     name: cups.service

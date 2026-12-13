@@ -1,5 +1,6 @@
 ---
 - name: Restart cups
-  ansible.builtin.service:
+  ansible.builtin.systemd:
     name: cups.service
     state: restarted
+    daemon_reload: true
