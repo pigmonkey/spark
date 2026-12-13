@@ -41,3 +41,5 @@
     src: /dev/null
     dest: /etc/systemd/user/xdg-desktop-autostart.target
     state: link
+  notify:
+    - Reload user systemd config
