@@ -9,6 +9,15 @@
     wayland_desktops: [sway]
     x_session: "{{ desktop_environments | intersect(x_desktops) | length > 0 }}"
     wayland_session: "{{ desktop_environments | intersect(wayland_desktops) | length > 0 }}"
+    # Chassis types, from the firmware, that get the laptop role.
+    laptop_form_factors:
+      - Convertible
+      - Detachable
+      - Laptop
+      - Notebook
+      - Portable
+      - Sub Notebook
+      - Tablet
   roles:
     - { role: base, tags: ["base"] }
     - { role: grub, tags: ["grub"] }
@@ -54,7 +63,7 @@
     - { role: obs, tags: ["obs"] }
     - { role: mpd, tags: ["mpd"] }
     - { role: mpv, tags: ["mpv"] }
-    - { role: laptop, tags: ["laptop"] }
+    - { role: laptop, tags: ["laptop"], when: "ansible_facts['form_factor'] in laptop_form_factors" }
     - { role: thinkpad, tags: ["thinkpad"], when: "'ThinkPad' in ansible_facts['product_version']" }
     - { role: backlight, tags: ["backlight"] }
     - { role: screensaver, tags: ["screensaver"] }
