@@ -1,28 +1,28 @@
 #!/bin/sh
 # {{ ansible_managed }}
 # Original source: http://bit.ly/1Ztk5wg
-# Send and receive mail when full internet connectivity is available.
+# Send and receive mail when full internet connectivity is available. Run
+# every step, and fail if any of them failed.
 
-STATE=`nmcli networking connectivity`
+if [ "$(nmcli networking connectivity)" != full ]; then
+    echo "No internet connection."
+    exit 0
+fi
 
-if [ $STATE = 'full' ]
-then
-    /usr/local/bin/msmtp-queue -r
+rc=0
+/usr/local/bin/msmtp-queue -r || rc=1
 {% if mail.sync_tool == "isync" %}
-    /usr/bin/mbsync -a
+/usr/bin/mbsync -a || rc=1
 {% elif mail.sync_tool == "offlineimap" %}
-    /usr/bin/offlineimap -o
+/usr/bin/offlineimap -o || rc=1
 {% endif %}
 {% if mail.sync_pim %}
-    pimsync sync
+pimsync sync || rc=1
 {% endif %}
 {% if mail.sync_taskwarrior %}
-    task sync
+task sync || rc=1
 {% endif %}
 {% if mail.sync_notmuch %}
-    notmuch new
+notmuch new || rc=1
 {% endif %}
-    exit $?
-fi
-echo "No internet connection."
-exit 0
+exit $rc
