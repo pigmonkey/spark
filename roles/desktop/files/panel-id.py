@@ -8,5 +8,7 @@ for path in glob.glob("/sys/class/drm/card*-eDP-*/edid"):
     if edid:
         vendor = int.from_bytes(edid[8:10], "big")
         product = int.from_bytes(edid[10:12], "little")
-        print("".join(chr(64 + (vendor >> s & 31)) for s in (10, 5, 0)) + f"{product:04X}")
+        print(
+            "".join(chr(64 + (vendor >> s & 31)) for s in (10, 5, 0)) + f"{product:04X}"
+        )
         break

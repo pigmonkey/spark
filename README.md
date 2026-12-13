@@ -2,8 +2,8 @@
 
 Spark is an [Ansible][1] playbook meant to provision a personal machine running
 [Arch Linux][2]. It is intended to run locally on a fresh Arch install (ie,
-taking the place of any [post-installation][3]), but due to Ansible's
-idempotent nature it may also be run on top of an already configured machine.
+taking the place of any [post-installation][3]), but due to Ansible's idempotent
+nature it may also be run on top of an already configured machine.
 
 Spark assumes it will be run on a laptop and performs some configuration based
 on this assumption. This behaviour may be changed by removing the `laptop` role
@@ -16,30 +16,39 @@ execute platform-specific tasks.
 
 First, sync mirrors and install Ansible:
 
-    $ pacman -Syy python-passlib ansible
+```
+$ pacman -Syy python-passlib ansible
+```
 
 Second, install and update the submodules:
 
-    $ git submodule init && git submodule update
+```
+$ git submodule init && git submodule update
+```
 
 Next, install the required Ansible collections as root.
 
-    # ansible-galaxy collection install -r requirements.yml
+```
+# ansible-galaxy collection install -r requirements.yml
+```
 
 Run the playbook as root.
 
-    # ansible-playbook -i localhost playbook.yml
+```
+# ansible-playbook -i localhost playbook.yml
+```
 
 When run, Ansible will prompt for the user password. This only needs to be
 provided on the first run when the user is being created. On later runs,
-providing any password -- whether the current user password or a new one --
-will have no effect.
+providing any password -- whether the current user password or a new one -- will
+have no effect.
 
 ## SSH
 
-By default, Ansible will attempt to install the private SSH key for the user. The
-key should be available at the path specified in the `ssh.user_key` variable.
-Removing this variable will cause the key installation task to be skipped.
+By default, Ansible will attempt to install the private SSH key for the user.
+The key should be available at the path specified in the `ssh.user_key`
+variable. Removing this variable will cause the key installation task to be
+skipped.
 
 ### SSHD
 
@@ -58,14 +67,14 @@ These tasks will be skipped if the `dotfiles` variable is not defined.
 
 ## Desktops
 
-The `desktop_environments` list sets the sessions offered at login: [i3][12]
-on X and [sway][13] on Wayland, both by default. The first entry is the
-default session; tuigreet's session menu (F3) switches, and it remembers the
-last choice.
+The `desktop_environments` list sets the sessions offered at login: [i3][12] on
+X and [sway][13] on Wayland, both by default. The first entry is the default
+session; tuigreet's session menu (F3) switches, and it remembers the last
+choice.
 
 Each session runs a systemd user session: `xsession.target` for X,
-`wlsession.target` for Wayland, both bound to `graphical-session.target`.
-Units for both sessions hang off `graphical-session.target`.
+`wlsession.target` for Wayland, both bound to `graphical-session.target`. Units
+for both sessions hang off `graphical-session.target`.
 
 ## Tagging
 
@@ -93,8 +102,10 @@ Firejail's stock profiles include `<name>.local` and `globals.local`, searching
 Put personal adjustments in `~/.config/firejail/<name>.local`. Firejail reads
 only the first `<name>.local` it finds, so start the file by including Spark's:
 
-    include ${CFG}/firefox.local
-    private ~/www
+```
+include ${CFG}/firefox.local
+private ~/www
+```
 
 Firejail skips a missing `.local` file, so this line is safe even for
 applications Spark does not adjust.
@@ -115,12 +126,12 @@ elsewhere.
 This helps to avoid leaking personal information on untrusted networks by
 ensuring that certain network tasks are not running in the background.
 Currently, this is used for mail syncing (see the section below on Syncing and
-Scheduling Mail), Tarsnap backups (see the section below on Scheduling
-Tarsnap), BitlBee (see the section below on BitlBee), and git-annex (see the
-section below on git-annex).
+Scheduling Mail), Tarsnap backups (see the section below on Scheduling Tarsnap),
+BitlBee (see the section below on BitlBee), and git-annex (see the section below
+on git-annex).
 
-Trusted networks are defined using their NetworkManager UUIDs, configured in
-the `network.trusted_uuid` list. NetworkManager UUIDs may be discovered using
+Trusted networks are defined using their NetworkManager UUIDs, configured in the
+`network.trusted_uuid` list. NetworkManager UUIDs may be discovered using
 `nmcli con`.
 
 ## Credentials
