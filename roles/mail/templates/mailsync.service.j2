@@ -4,6 +4,7 @@ After=network.target
 
 [Service]
 Type=oneshot
+ImportCredential=mail-*
 ExecStart=/usr/local/bin/mailsync
 StandardOutput=journal
 StandardError=journal

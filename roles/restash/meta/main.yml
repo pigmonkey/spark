@@ -2,3 +2,4 @@
 dependencies:
   - { role: nmtrust }
   - { role: systemd }
+  - { role: creds }

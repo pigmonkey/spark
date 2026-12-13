@@ -9,7 +9,14 @@
     path: /etc/systemd/user/goimapnotify@.service.d
     state: directory
     mode: "0755"
-  when: mail.goimapnotify_wait is defined
+
+- name: Push goimapnotify credentials file
+  ansible.builtin.copy:
+    src: goimapnotify-creds.conf
+    dest: /etc/systemd/user/goimapnotify@.service.d/creds.conf
+    mode: "0644"
+  notify:
+    - Reload user systemd config
 
 - name: Push goimapnotify service override file
   ansible.builtin.template:

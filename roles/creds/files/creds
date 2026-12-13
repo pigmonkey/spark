@@ -1,0 +1,9 @@
+#!/bin/sh
+# Print a user credential: the unit's copy when the calling unit imports it,
+# otherwise decrypt it from the user credstore.
+set -eu
+name=$1
+if [ -n "${CREDENTIALS_DIRECTORY:-}" ] && [ -r "$CREDENTIALS_DIRECTORY/$name" ]; then
+    exec cat "$CREDENTIALS_DIRECTORY/$name"
+fi
+exec systemd-creds --user decrypt "${XDG_CONFIG_HOME:-$HOME/.config}/credstore.encrypted/$name" -

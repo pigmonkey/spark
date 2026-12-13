@@ -1,0 +1,6 @@
+---
+- name: Install creds script
+  ansible.builtin.copy:
+    src: creds
+    dest: /usr/local/bin/creds
+    mode: "0755"

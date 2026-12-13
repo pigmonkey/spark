@@ -134,6 +134,23 @@ Trusted networks are defined using their NetworkManager UUIDs, configured in
 the `network.trusted_uuid` list. NetworkManager UUIDs may be discovered using
 `nmcli con`.
 
+## Credentials
+
+Unattended mail and backup jobs read their passwords from systemd
+[credentials][14], so they need neither a session bus nor an unlocked keyring.
+Store each password once per install:
+
+```sh
+mkdir -p ~/.config/credstore.encrypted
+pass show ENTRY | head -n 1 | tr -d '\n' |
+    systemd-creds --user encrypt --name=NAME - ~/.config/credstore.encrypted/NAME
+```
+
+`creds NAME` prints one, inside or outside a unit. Units import theirs by name.
+
+Encryption binds them to the machine's TPM and host key, so encrypt them again
+after a reinstall instead of restoring them.
+
 [1]: http://www.ansible.com
 [2]: https://www.archlinux.org
 [3]: https://wiki.archlinux.org/index.php/Installation_guide#Post-installation
@@ -147,3 +164,4 @@ the `network.trusted_uuid` list. NetworkManager UUIDs may be discovered using
 [11]: https://github.com/pigmonkey/nmtrust
 [12]: https://i3wm.org
 [13]: https://swaywm.org
+[14]: https://systemd.io/CREDENTIALS/

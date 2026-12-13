@@ -2,5 +2,6 @@
 dependencies:
   - { role: nmtrust }
   - { role: systemd }
+  - { role: creds }
   - { role: cron }
   - { role: firejail }
