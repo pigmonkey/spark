@@ -41,28 +41,14 @@
     path: /home/{{ user.name }}/.config/git-annex/autostart
   register: gitannex_autostart
 
-- name: Enable and start git-annex assistant service
-  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
+- name: Run git-annex assistant
+  ansible.builtin.import_tasks: roles/nmtrust/tasks/unit.yml
   vars:
-    systemd_unit: git-annex.service
-    systemd_unit_enabled: true
-    systemd_unit_state: started
-    systemd_user_unit: true
-  when: gitannex_autostart.stat is defined and gitannex_autostart.stat.exists
-
-- name: Add git-annex to trusted unit list
-  ansible.builtin.lineinfile:
-    dest: /etc/nmtrust/trusted_units
-    state: present
-    line: "git-annex.service,user:{{ user.name }},allow_offline"
-  when: gitannex.stop_on_untrusted is defined and gitannex.stop_on_untrusted
-
-- name: Remove git-annex from trusted unit list
-  ansible.builtin.lineinfile:
-    dest: /etc/nmtrust/trusted_units
-    state: absent
-    line: "git-annex.service,user:{{ user.name }},allow_offline"
-  when: gitannex.stop_on_untrusted is not defined or not gitannex.stop_on_untrusted
+    unit: git-annex.service
+    run_on: "{{ 'trusted' if gitannex.stop_on_untrusted | default(false) else 'all' }}"
+    user_unit: true
+    allow_offline: true
+  when: gitannex_autostart.stat.exists
 
 - name: Increase the amount of inotify watchers
   ansible.builtin.copy:

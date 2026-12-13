@@ -1,6 +1,7 @@
 ---
 # Run unit everywhere (run_on: all), or only while nmtrust trusts the network
 # (run_on: trusted). With user_unit, unit is one of user.name's user units.
+# With allow_offline, nmtrust also runs it while there is no connection.
 - name: Enable and start {{ unit }}
   ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
@@ -19,7 +20,10 @@
   when: run_on != "all"
 
 - name: Update trusted unit list for {{ unit }}
+  vars:
+    nmtrust_entry: "{{ unit }}{{ ',user:' ~ user.name if user_unit | default(false) else '' }}"
   ansible.builtin.lineinfile:
     dest: /etc/nmtrust/trusted_units
-    line: "{{ unit }}{{ ',user:' ~ user.name if user_unit | default(false) else '' }}"
+    regexp: "^{{ nmtrust_entry | regex_escape }}(,allow_offline)?$"
+    line: "{{ nmtrust_entry }}{{ ',allow_offline' if allow_offline | default(false) else '' }}"
     state: "{{ 'present' if run_on == 'trusted' else 'absent' }}"
