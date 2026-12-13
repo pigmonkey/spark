@@ -1,0 +1,50 @@
+#!/bin/sh
+# Lint the playbook (ansible-lint also runs --syntax-check), Jinja template
+# syntax, shell scripts, Python and Markdown. With --fix, format Python and
+# Markdown, and apply ruff's safe fixes, instead of checking them.
+cd "$(dirname "$0")" || exit
+
+if [ "$1" = --fix ]; then check='' fix=--fix; else check=--check fix=''; fi
+
+# Tracked files, without submodules or templates.
+files() {
+    git ls-files -s | awk '$1 != "160000" { print $4 }' | grep -v '\.j2$'
+}
+
+# Files ending in $1 or with a shebang matching $2.
+scripts() {
+    {
+        files | grep -- "$1\$"
+        # shellcheck disable=SC2016 # $0 is awk's
+        files | xargs -d '\n' awk -v re="$2" \
+            'FNR == 1 && $0 ~ re { print FILENAME } { nextfile }'
+    } | sort -u
+}
+
+python() {
+    scripts '\.py' '^#!.*python'
+}
+
+# Run "$@" on the files read from stdin.
+run() {
+    xargs -r -d '\n' "$@"
+}
+
+status=0
+uvx --from ansible-lint --with ansible ansible-lint playbook.yml || status=1
+git ls-files '*.j2' | uv run --quiet --no-project --with jinja2 python -c '
+import sys, jinja2
+env, status = jinja2.Environment(), 0
+for path in sys.stdin.read().splitlines():
+    try:
+        env.parse(open(path).read())
+    except jinja2.TemplateSyntaxError as e:
+        print(f"{path}:{e.lineno}: {e.message}")
+        status = 1
+sys.exit(status)
+' || status=1
+scripts '\.sh' '^#!.*[/ ](ba)?sh( |$)' | run uvx --from shellcheck-py shellcheck || status=1
+python | run uvx ruff format $check || status=1
+python | run uvx ruff check $fix || status=1
+files | grep '\.md$' | run uvx --with mdformat-gfm mdformat $check || status=1
+exit $status

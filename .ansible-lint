@@ -1,0 +1,6 @@
+---
+# Roles include each other's task files by paths relative to the playbook, so
+# lint through the playbook rather than role by role.
+offline: true
+mock_modules:
+  - kewlfft.aur.aur
