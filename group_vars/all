@@ -266,6 +266,11 @@ aur_fonts:
 syncthing:
     run_on: trusted
     open_ports: true
+    # Synced folders, relative to home or absolute. When set, syncthing runs
+    # sandboxed and can write only these (and its own state). A folder must
+    # exist before syncthing starts.
+    writable:
+        - sync
 
 kdeconnect:
     run_on: trusted

@@ -10,3 +10,19 @@
     unit: syncthing.service
     run_on: "{{ syncthing.run_on }}"
     user_unit: true
+
+- name: Create syncthing service drop-in directory
+  ansible.builtin.file:
+    path: /etc/systemd/user/syncthing.service.d
+    state: directory
+    mode: "0755"
+  when: syncthing.writable is defined
+
+- name: Sandbox syncthing service
+  ansible.builtin.template:
+    src: syncthing-sandbox.conf.j2
+    dest: /etc/systemd/user/syncthing.service.d/sandbox.conf
+    mode: "0644"
+  notify:
+    - Reload user systemd config
+  when: syncthing.writable is defined

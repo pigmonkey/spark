@@ -1,0 +1,36 @@
+# {{ ansible_managed }}
+[Service]
+# sandbox: network, and writes only to syncthing's own state and the synced
+# folders in syncthing.writable
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+# ~/.local/state/syncthing, or ~/.config/syncthing for older installs
+StateDirectory=syncthing
+ReadWritePaths=-%h/.config/syncthing
+{% for path in syncthing.writable %}
+ReadWritePaths=-{{ path if path.startswith('/') else '%h/' ~ path }}
+{% endfor %}
+# hide runtime sockets (session bus, agents, systemd)
+TemporaryFileSystem=%t
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateIPC=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectClock=yes
+ProtectProc=invisible
+ProcSubset=pid
+# netlink: local discovery lists the network interfaces
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6 AF_NETLINK
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+SystemCallFilter=@system-service
+# @resources stays: syncthing lowers its own priority
+SystemCallFilter=~@privileged
+SystemCallErrorNumber=EPERM
