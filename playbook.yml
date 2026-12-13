@@ -30,7 +30,7 @@
     - { role: i3, tags: ["i3"], when: "'i3' in desktop_environments" }
     - { role: sway, tags: ["sway"], when: "'sway' in desktop_environments" }
     - { role: pass, tags: ["pass"] }
-    - { role: iptables, tags: ["iptables"] }
+    - { role: nftables, tags: ["nftables"] }
     - { role: nettools, tags: ["nettools"] }
     - { role: regdomain, tags: ["regdomain"], when: "regdomain is defined" }
     - { role: openvpn, tags: ["openvpn"] }

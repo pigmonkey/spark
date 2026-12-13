@@ -1,0 +1,37 @@
+---
+- name: Install nftables
+  community.general.pacman:
+    name: nftables
+    state: present
+
+- name: Push firewall config
+  ansible.builtin.template:
+    src: nftables.conf.j2
+    dest: /etc/nftables.conf
+    owner: root
+    group: root
+    mode: "0640"
+    validate: nft -c -f %s
+  notify:
+    - Restart nftables
+
+- name: Create nftables service drop-in directory
+  ansible.builtin.file:
+    path: /etc/systemd/system/nftables.service.d
+    state: directory
+    mode: "0755"
+
+- name: Keep nftables service active
+  ansible.builtin.copy:
+    src: remain.conf
+    dest: /etc/systemd/system/nftables.service.d/remain.conf
+    mode: "0644"
+  notify:
+    - Restart nftables
+
+- name: Enable and start nftables
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
+  vars:
+    systemd_unit: nftables.service
+    systemd_unit_enabled: true
+    systemd_unit_state: started

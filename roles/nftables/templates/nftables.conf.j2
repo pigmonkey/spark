@@ -1,0 +1,59 @@
+#!/usr/bin/nft -f
+# {{ ansible_managed }}
+
+# Replace only this table: "flush ruleset" would also wipe libvirt's rules.
+destroy table inet spark
+
+table inet spark {
+	# IPv6 reverse path filter. Runs after Mullvad marks relay and split-tunnel
+	# replies, so they route back through their real interface.
+	chain prerouting {
+		type filter hook prerouting priority filter + 10; policy accept;
+		# Duplicate address detection comes from ::
+		icmpv6 type { nd-router-advert, nd-neighbor-solicit } accept
+		meta nfproto ipv6 fib saddr . mark . iif oif missing drop
+	}
+
+	chain input {
+		type filter hook input priority filter; policy drop;
+		ct state established,related accept
+		iif lo accept
+		ct state invalid drop
+		# migrant's per-VM chains restrict guests
+		iifname "virbr-migrant" accept
+		ip6 saddr fe80::/10 meta l4proto ipv6-icmp accept
+		# Neighbor discovery from global addresses; 255 proves on-link
+		icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert } ip6 hoplimit 255 accept
+		icmp type echo-request ct state new accept
+		icmpv6 type echo-request ct state new accept
+		meta l4proto udp ct state new jump udp_new
+		tcp flags & (fin|syn|rst|ack) == syn ct state new jump tcp_new
+		meta l4proto udp reject
+		meta l4proto tcp reject with tcp reset
+		reject with icmpx admin-prohibited
+	}
+
+	# A drop here overrides accepts in libvirt's and vopono's own tables.
+	chain forward {
+		type filter hook forward priority filter; policy drop;
+		ct state established,related accept
+		iifname "virbr-migrant" accept
+		# vopono network namespaces
+		meta iifkind "veth" accept
+	}
+
+	chain tcp_new {
+{% if ssh.enable_sshd %}
+		tcp dport {{ ssh.port }} accept
+{% endif %}
+{% if syncthing.open_ports | default(false) %}
+		tcp dport 22000 accept
+{% endif %}
+	}
+
+	chain udp_new {
+{% if syncthing.open_ports | default(false) %}
+		udp dport { 21027, 22000 } accept
+{% endif %}
+	}
+}
