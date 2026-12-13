@@ -1,0 +1,34 @@
+# {{ ansible_managed }}
+[Service]
+# sandbox: network, writes only to mail.sync_writable and the log dir, and
+# only the credentials the unit imports
+{% set writable = mail.sync_writable + ([user.log.dir] if user.log.dir is defined else []) %}
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths={% for path in writable %}-%h/{{ path }}{{ " " if not loop.last }}{% endfor %}
+
+# hide runtime sockets (session bus, agents, systemd) and the credential
+# service, which would decrypt any of the user's credentials
+TemporaryFileSystem=%t
+InaccessiblePaths=/run/systemd/io.systemd.Credentials -%E/credstore.encrypted
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateIPC=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectHostname=yes
+ProtectClock=yes
+ProtectProc=invisible
+ProcSubset=pid
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @resources

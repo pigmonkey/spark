@@ -1,6 +1,11 @@
 ---
 - name: Restart mailsync
-  ansible.builtin.service:
-    name: "mailsync@{{ user.name }}.timer"
+  ansible.builtin.systemd:
+    name: mailsync.timer
     state: restarted
+    scope: user
+  become: true
+  become_user: "{{ user.name }}"
+  environment:
+    XDG_RUNTIME_DIR: "/run/user/{{ user.uid }}"
   when: mail.sync_on == "all"

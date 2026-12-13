@@ -18,6 +18,14 @@
   notify:
     - Reload user systemd config
 
+- name: Sandbox goimapnotify service
+  ansible.builtin.template:
+    src: "{{ role_path }}/../mail/templates/mail-sandbox.conf.j2"
+    dest: /etc/systemd/user/goimapnotify@.service.d/sandbox.conf
+    mode: "0644"
+  notify:
+    - Reload user systemd config
+
 - name: Push goimapnotify service override file
   ansible.builtin.template:
     src: goimapnotify-service-override.conf.j2

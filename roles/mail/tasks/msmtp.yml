@@ -93,7 +93,7 @@
 - name: Disable msmtpq connectivity test
   ansible.builtin.lineinfile:
     dest: /usr/local/bin/msmtpq
-    regexp: ^EMAIL_CONN_TEST=
+    regexp: ^#?EMAIL_CONN_TEST=
     state: present
     line: "EMAIL_CONN_TEST=x"
   tags:
@@ -103,8 +103,9 @@
   ansible.builtin.lineinfile:
     dest: /usr/local/bin/msmtpq
     regexp: ^LOG=
+    insertafter: ^EMAIL_CONN_TEST=
     state: present
-    line: "LOG=/home/{{ user.name }}/{{ user.log_dir }}/msmtp.queue.log"
-  when: user.log_dir is defined
+    line: "LOG=/home/{{ user.name }}/{{ user.log.dir }}/msmtp.queue.log"
+  when: user.log.dir is defined
   tags:
     - msmtp

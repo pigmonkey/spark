@@ -48,6 +48,14 @@ mail:
     sync_boot_delay: 2min
     sync_on: trusted
     goimapnotify_wait: 10
+    # Home paths, besides user.log.dir, that mailsync and goimapnotify may
+    # write. The rest of home is read-only to them.
+    sync_writable:
+        - mail
+        - .msmtp.queue
+        - library/contacts
+        - library/calendars
+        - .local/share/pimsync
 
 network:
     conn_check: False

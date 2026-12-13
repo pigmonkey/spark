@@ -15,7 +15,25 @@
   tags:
     - mailsync
   notify:
-    - Reload systemd config
+    - Reload user systemd config
+
+- name: Create mailsync service drop-in directory
+  ansible.builtin.file:
+    path: /etc/systemd/user/mailsync.service.d
+    state: directory
+    mode: "0755"
+  tags:
+    - mailsync
+
+- name: Sandbox mailsync service
+  ansible.builtin.template:
+    src: mail-sandbox.conf.j2
+    dest: /etc/systemd/user/mailsync.service.d/sandbox.conf
+    mode: "0644"
+  tags:
+    - mailsync
+  notify:
+    - Reload user systemd config
 
 - name: Push mailsync timer file
   ansible.builtin.template:
@@ -25,7 +43,7 @@
   tags:
     - mailsync
   notify:
-    - Reload systemd config
+    - Reload user systemd config
     - Restart mailsync
 
 - name: Import nmtrust unit tasks
