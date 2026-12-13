@@ -99,8 +99,6 @@ base_packages:
     - ranger
     - arch-wiki-lite
     - arch-wiki-docs
-    - python-keyring
-    - python-secretstorage
     - tig
     - ruby
     - pv
