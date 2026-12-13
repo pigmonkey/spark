@@ -1,0 +1,6 @@
+---
+- name: Restart dictd
+  ansible.builtin.systemd:
+    name: dictd.service
+    state: restarted
+    daemon_reload: true

@@ -35,6 +35,20 @@
   tags:
     - aur
 
+- name: Create dictd service drop-in directory
+  ansible.builtin.file:
+    path: /etc/systemd/system/dictd.service.d
+    state: directory
+    mode: "0755"
+
+- name: Sandbox dictd service
+  ansible.builtin.copy:
+    src: dictd-harden.conf
+    dest: /etc/systemd/system/dictd.service.d/harden.conf
+    mode: "0644"
+  notify:
+    - Restart dictd
+
 - name: Enable and start dictd
   ansible.builtin.service:
     name: dictd.service
