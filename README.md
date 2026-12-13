@@ -77,7 +77,7 @@ addition to modifying `playbook.yml`.
 All tasks involving the [AUR][6] are tagged `aur`. To provision an AUR-free
 system, pass this tag to ansible's `--skip-tag`.
 
-AUR packages are installed via the [ansible-aur][7] module. Note that while
+AUR packages are installed via the [kewlfft.aur][7] collection. Note that while
 [yay][8], an [AUR helper][9], is installed by default, it will *not* be used
 during any of the provisioning.
 
