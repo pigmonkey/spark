@@ -26,7 +26,7 @@
   community.general.pacman:
     name:
       - udiskie
-      - libappindicator-gtk3
+      - libappindicator
     state: present
 
 - name: Run udiskie in graphical sessions
