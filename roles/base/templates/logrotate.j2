@@ -1,6 +1,6 @@
 # {{ ansible_managed }}
 
-/home/{{ user.name }}/{{ user.log.dir }}/*.log {
+{{ user.home }}/{{ user.log.dir }}/*.log {
     missingok
     noolddir
     {% if user.log.rotate is defined %}rotate {{ user.log.rotate }}

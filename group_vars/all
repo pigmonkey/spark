@@ -3,6 +3,7 @@ user:
     uid: 1000
     gid: 1000
     group: pigmonkey
+    home: "/home/{{ user.name }}"
     shell: /usr/bin/zsh
     email:  peter@havenaut.net
     log:

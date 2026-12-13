@@ -61,7 +61,7 @@
 
 - name: Create msmtp queue directory
   ansible.builtin.file:
-    path: /home/{{ user.name }}/.msmtp.queue
+    path: "{{ user.home }}/.msmtp.queue"
     state: directory
     mode: "0700"
     owner: "{{ user.name }}"
@@ -84,7 +84,7 @@
     regexp: ^LOG=
     insertafter: ^EMAIL_CONN_TEST=
     state: present
-    line: "LOG=/home/{{ user.name }}/{{ user.log.dir }}/msmtp.queue.log"
+    line: "LOG={{ user.home }}/{{ user.log.dir }}/msmtp.queue.log"
   when: user.log.dir is defined
   tags:
     - msmtp

@@ -13,6 +13,7 @@
     group: "{{ user.group }}"
     password: "{{ user_password | password_hash('sha512') }}"
     shell: "{{ user.shell }}"
+    home: "{{ user.home }}"
     update_password: on_create
     uid: "{{ user.uid }}"
     groups: uucp
@@ -22,7 +23,7 @@
 
 - name: Create user log dir
   ansible.builtin.file:
-    path: /home/{{ user.name }}/{{ user.log.dir }}
+    path: "{{ user.home }}/{{ user.log.dir }}"
     state: directory
     owner: "{{ user.name }}"
     group: "{{ user.group }}"

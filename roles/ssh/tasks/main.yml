@@ -52,7 +52,7 @@
 
 - name: Make directory for user SSH key
   ansible.builtin.file:
-    path: /home/{{ user.name }}/.ssh
+    path: "{{ user.home }}/.ssh"
     state: directory
     owner: "{{ user.name }}"
     group: "{{ user.group }}"
@@ -61,7 +61,7 @@
 - name: Install user SSH key
   ansible.builtin.copy:
     src: "{{ ssh.user_key }}"
-    dest: /home/{{ user.name }}/.ssh/id_rsa
+    dest: "{{ user.home }}/.ssh/id_rsa"
     mode: "0600"
     owner: "{{ user.name }}"
     ansible.builtin.group: "{{ user.group }}"

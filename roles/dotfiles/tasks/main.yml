@@ -8,7 +8,7 @@
 - name: Clone user dotfiles  # noqa: latest[git]
   ansible.builtin.git:
     repo: "{{ dotfiles.url }}"
-    dest: /home/{{ user.name }}/{{ dotfiles.destination }}
+    dest: "{{ user.home }}/{{ dotfiles.destination }}"
     accept_hostkey: true
     update: false
   when: dotfiles is defined
@@ -16,7 +16,7 @@
   become_user: "{{ user.name }}"
 
 - name: Apply user dotfiles
-  ansible.builtin.command: chezmoi apply --source=/home/{{ user.name }}/{{ dotfiles.destination }}
+  ansible.builtin.command: chezmoi apply --source={{ user.home }}/{{ dotfiles.destination }}
   when: dotfiles is defined
   become: true
   become_user: "{{ user.name }}"
@@ -24,14 +24,14 @@
 
 - name: Check for tpm install script
   ansible.builtin.stat:
-    path: /home/{{ user.name }}/.tmux/plugins/tpm/bin/install_plugins
+    path: "{{ user.home }}/.tmux/plugins/tpm/bin/install_plugins"
   register: dotfiles_tpm_install_script
   when: dotfiles is defined
   become: true
   become_user: "{{ user.name }}"
 
 - name: Install tmux plugins
-  ansible.builtin.command: /home/{{ user.name }}/.tmux/plugins/tpm/bin/install_plugins
+  ansible.builtin.command: "{{ user.home }}/.tmux/plugins/tpm/bin/install_plugins"
   when: dotfiles is defined and dotfiles_tpm_install_script.stat.exists
   become: true
   become_user: "{{ user.name }}"
