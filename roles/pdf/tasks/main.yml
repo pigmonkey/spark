@@ -7,29 +7,14 @@
     - okular
 
 - name: Jail Okular
-  ansible.builtin.file:
-    src: /usr/bin/firejail
-    dest: /usr/local/bin/okular
-    state: link
-  tags:
-    - okular
-    - firejail
-
-- name: Verify Okular firejail local profile exists
-  ansible.builtin.copy:
-    content: ""
-    dest: /etc/firejail/okular.local
-    force: false
-    mode: "0644"
-  tags:
-    - okular
-    - firejail
-
-- name: Restrict Okular network access
-  ansible.builtin.lineinfile:
-    dest: /etc/firejail/okular.local
-    regexp: "^net"
-    line: "net none"
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - okular
+    firejail_local: |
+      net none
   tags:
     - okular
     - firejail
@@ -54,10 +39,12 @@
     - zathura
 
 - name: Jail Zathura
-  ansible.builtin.file:
-    src: /usr/bin/firejail
-    dest: /usr/local/bin/zathura
-    state: link
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - zathura
   tags:
     - zathura
     - firejail

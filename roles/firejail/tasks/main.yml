@@ -12,43 +12,23 @@
   tags:
     - aur
 
-- name: Install firejail profile update script
+- name: Push portal includes
   ansible.builtin.copy:
-    src: profile-activate.sh
-    dest: /usr/local/bin/profile-activate
-    mode: "0755"
-
-- name: Create firejail profile directory
-  ansible.builtin.file:
-    path: /usr/local/etc/firejail
-    state: directory
-    mode: "0755"
-
-- name: Push screen sharing portal include
-  ansible.builtin.copy:
-    src: portal-screencast.inc
-    dest: /etc/firejail/portal-screencast.inc
+    src: "{{ item }}"
+    dest: /etc/firejail/{{ item }}
     mode: "0644"
+  loop:
+    - portal-screencast.inc
+    - portal-settings.inc
 
-- name: Push portal settings include
+- name: Push firejail globals
   ansible.builtin.copy:
-    src: portal-settings.inc
-    dest: /etc/firejail/portal-settings.inc
-    mode: "0644"
-
-- name: Verify firejail globals file exists
-  ansible.builtin.copy:
-    content: ""
+    content: |
+      {% for path in firejail.blacklist %}
+      blacklist {{ path }}
+      {% endfor %}
     dest: /etc/firejail/globals.local
-    force: false
     mode: "0644"
-
-- name: Add blacklist to globals
-  ansible.builtin.lineinfile:
-    dest: /etc/firejail/globals.local
-    state: present
-    line: "blacklist {{ item }}"
-  with_items: "{{ firejail.blacklist }}"
 
 - name: Verify firejail users file exists
   ansible.builtin.copy:

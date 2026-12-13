@@ -5,18 +5,13 @@
     state: present
 
 - name: Jail signal-desktop
-  ansible.builtin.file:
-    src: /usr/bin/firejail
-    dest: /usr/local/bin/signal-desktop
-    state: link
-  tags:
-    - firejail
-
-- name: Allow signal-desktop to share the screen under Wayland
-  ansible.builtin.lineinfile:
-    dest: /etc/firejail/signal-desktop.local
-    line: "include portal-screencast.inc"
-    create: true
-    mode: "0644"
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - signal-desktop
+    firejail_local: |
+      include portal-screencast.inc
   tags:
     - firejail

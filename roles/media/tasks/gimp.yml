@@ -16,10 +16,12 @@
     - gimp
 
 - name: Jail GIMP
-  ansible.builtin.file:
-    src: /usr/bin/firejail
-    dest: /usr/local/bin/gimp
-    state: link
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - gimp
   tags:
     - gimp
     - firejail

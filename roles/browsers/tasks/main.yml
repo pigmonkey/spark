@@ -17,45 +17,15 @@
     - firefox
 
 - name: Jail Firefox
-  ansible.builtin.file:
-    src: /usr/bin/firejail
-    dest: /usr/local/bin/firefox
-    state: link
-  tags:
-    - firefox
-    - firejail
-
-- name: Verify Firefox firejail local profile exists
-  ansible.builtin.copy:
-    content: ""
-    dest: /etc/firejail/firefox.local
-    force: false
-    mode: "0644"
-  tags:
-    - firefox
-    - firejail
-
-- name: Restrict Firefox access to /etc
-  ansible.builtin.lineinfile:
-    dest: /etc/firejail/firefox.local
-    regexp: "^private-etc"
-    line: "private-etc firejail,passwd,group,hostname,hosts,nsswitch.conf,resolv.conf,gtk-2.0,gtk-3.0,fonts,mime.types,asound.conf,pulse,localtime"
-  tags:
-    - firefox
-    - firejail
-
-- name: Allow Firefox to share the screen under Wayland
-  ansible.builtin.lineinfile:
-    dest: /etc/firejail/firefox.local
-    line: "include portal-screencast.inc"
-  tags:
-    - firefox
-    - firejail
-
-- name: Let Firefox follow the light or dark color scheme
-  ansible.builtin.lineinfile:
-    dest: /etc/firejail/firefox.local
-    line: "include portal-settings.inc"
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - firefox
+    firejail_local: |
+      include portal-screencast.inc
+      include portal-settings.inc
   tags:
     - firefox
     - firejail
@@ -79,44 +49,20 @@
   tags:
     - chromium
 
-- name: Jail Chromium
-  ansible.builtin.file:
-    src: /usr/bin/firejail
-    dest: /usr/local/bin/chromium
-    state: link
-  tags:
-    - chromium
-    - firejail
-
-- name: Verify Chromium firejail local profile exists
-  ansible.builtin.copy:
-    content: ""
-    dest: /etc/firejail/chromium.local
-    force: false
-    mode: "0644"
-  tags:
-    - chromium
-    - firejail
-
-- name: Restrict Chromium access to /etc
-  ansible.builtin.lineinfile:
-    dest: /etc/firejail/chromium.local
-    regexp: "^private-etc"
-    line: "private-etc firejail,passwd,group,hostname,hosts,nsswitch.conf,resolv.conf,gtk-2.0,gtk-3.0,fonts,mime.types,asound.conf,pulse,localtime"
-  tags:
-    - chromium
-    - firejail
-
 # Allow only screen sharing under Wayland and keyring encryption of saved
 # passwords and cookies.
-- name: Restrict Chromium D-Bus access
-  ansible.builtin.lineinfile:
-    dest: /etc/firejail/chromium.local
-    line: "{{ item }}"
-  loop:
-    - dbus-user filter
-    - include portal-screencast.inc
-    - dbus-user.talk org.freedesktop.secrets
+- name: Jail Chromium
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - chromium
+    firejail_local: |
+      private-etc @tls-ca,@x11,chromium,chromium-flags.conf,gai.conf,host.conf,mime.types,os-release
+      dbus-user filter
+      include portal-screencast.inc
+      dbus-user.talk org.freedesktop.secrets
   tags:
     - chromium
     - firejail
@@ -129,10 +75,12 @@
     - tor-browser
 
 - name: Jail Tor browser
-  ansible.builtin.file:
-    src: /usr/bin/firejail
-    dest: /usr/local/bin/torbrowser-launcher
-    state: link
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - torbrowser-launcher
   tags:
     - tor-browser
     - firejail
@@ -148,20 +96,14 @@
     - qutebrowser
 
 - name: Jail qutebrowser
-  ansible.builtin.file:
-    src: /usr/bin/firejail
-    dest: /usr/local/bin/qutebrowser
-    state: link
-  tags:
-    - qutebrowser
-    - firejail
-
-- name: Allow qutebrowser to share the screen under Wayland
-  ansible.builtin.lineinfile:
-    dest: /etc/firejail/qutebrowser.local
-    line: "include portal-screencast.inc"
-    create: true
-    mode: "0644"
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - qutebrowser
+    firejail_local: |
+      include portal-screencast.inc
   tags:
     - qutebrowser
     - firejail

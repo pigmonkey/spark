@@ -5,35 +5,14 @@
     state: present
 
 - name: Jail LibreOffice
-  ansible.builtin.file:
-    src: /usr/bin/firejail
-    dest: /usr/local/bin/libreoffice
-    state: link
-  tags:
-    - firejail
-
-- name: Verify LibreOffice firejail local profile exists
-  ansible.builtin.copy:
-    content: ""
-    dest: /etc/firejail/libreoffice.local
-    force: false
-    mode: "0644"
-  tags:
-    - firejail
-
-- name: Restrict LibreOffice network access
-  ansible.builtin.lineinfile:
-    dest: /etc/firejail/libreoffice.local
-    regexp: "^net"
-    line: "net none"
-  tags:
-    - firejail
-
-- name: Restrict LibreOffice access to /etc
-  ansible.builtin.lineinfile:
-    dest: /etc/firejail/libreoffice.local
-    regexp: "^private-etc"
-    line: "private-etc firejail,libreoffice,fonts,passwd"
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - libreoffice
+    firejail_local: |
+      net none
   tags:
     - firejail
 

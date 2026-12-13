@@ -5,18 +5,13 @@
     state: present
 
 - name: Jail calibre
-  ansible.builtin.file:
-    src: /usr/bin/firejail
-    dest: /usr/local/bin/calibre
-    state: link
-  tags:
-    - firejail
-
-- name: Jail ebook-viewer
-  ansible.builtin.file:
-    src: /usr/bin/firejail
-    dest: /usr/local/bin/ebook-viewer
-    state: link
+  ansible.builtin.import_role:
+    name: firejail
+    tasks_from: jail
+  vars:
+    firejail_bins:
+      - calibre
+      - ebook-viewer
   tags:
     - firejail
 

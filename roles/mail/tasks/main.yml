@@ -10,30 +10,6 @@
     dest: /usr/local/bin/mutt
     state: link
 
-- name: Verify mutt firejail local profile exists
-  ansible.builtin.copy:
-    content: ""
-    dest: /etc/firejail/mutt.local
-    force: false
-    mode: "0644"
-  tags:
-    - firejail
-
-- name: Whitelist mutt related files
-  ansible.builtin.blockinfile:
-    dest: /etc/firejail/mutt.local
-    block: |
-      noblacklist ~/.config/vdirsyncer
-      noblacklist ~/.config/pimsync
-      noblacklist ~/.vdirsyncer
-      noblacklist ~/.calendars
-      noblacklist ~/.contacts
-      noblacklist ~/.mbsyncrc
-      noblacklist ~/.offlineimap
-      noblacklist ~/.offlineimaprc
-  tags:
-    - firejail
-
 - name: Install urlscan
   community.general.pacman:
     name: urlscan
