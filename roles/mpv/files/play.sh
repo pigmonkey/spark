@@ -6,18 +6,15 @@
 # automatically begin streaming via mpv.
 ###############################################################################
 
-read -t 0 stdin
-
-if [ -n "$stdin" ]; then
-    source="$stdin"
-elif [ -n "$1" ]; then
+if [ -n "$1" ]; then
     source="$1"
-else
-    source=$(clip -o)
+elif [ ! -t 0 ]; then
+    source=$(cat)
 fi
+[ -n "$source" ] || source=$(clip -o)
 
 notify-send "Loading..." "$source"
 
-if ! mpv "$source"; then
+if ! mpv -- "$source"; then
     notify-send --urgency=critical "Failed to play" "$source"
 fi

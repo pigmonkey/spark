@@ -2,21 +2,18 @@
 #
 # Generate a QR Code and display the resulting image.
 #
-# Data to encode may be provided either through standard input or as an
-# argument. If no data is provided, the clipboard content will be used.
+# Data to encode comes from the argument, else standard input, else the
+# clipboard.
 #
 ###############################################################################
 
 IMG_VIEWER="imv -w qcode -b ffffff -u nearest_neighbour"
 
-read -t 0 stdin
-
-if [ -n "$stdin" ]; then
-    source="$stdin"
-elif [ -n "$1" ]; then
+if [ -n "$1" ]; then
     source="$1"
-else
-    source=$(clip -o)
+elif [ ! -t 0 ]; then
+    source=$(cat)
 fi
+[ -n "$source" ] || source=$(clip -o)
 
-echo "$source" | qrencode --size=10 -o - | $IMG_VIEWER -
+printf '%s\n' "$source" | qrencode --size=10 -o - | $IMG_VIEWER -
