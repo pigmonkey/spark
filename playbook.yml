@@ -11,7 +11,7 @@
     wayland_session: "{{ desktop_environments | intersect(wayland_desktops) | length > 0 }}"
   roles:
     - { role: base, tags: ["base"] }
-    - { role: grub, tags: ["grub"], when: "bootloader == 'grub'" }
+    - { role: grub, tags: ["grub"] }
     - { role: gnupg, tags: ["gnupg"] }
     - { role: sysmon, tags: ["sysmon"] }
     - { role: microcode, tags: ["microcode"] }
