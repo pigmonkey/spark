@@ -28,11 +28,11 @@
     - zathura
 
 - name: Set Zathura as default PDF viewer
-  ansible.builtin.lineinfile:
-    dest: /etc/xdg/mimeapps.list
-    regexp: "^application/pdf"
-    state: present
-    line: "application/pdf=org.pwmt.zathura-pdf-mupdf.desktop"
+  ansible.builtin.import_tasks: roles/desktop/tasks/default_app.yml
+  vars:
+    default_app: org.pwmt.zathura-pdf-mupdf.desktop
+    default_app_types:
+      - application/pdf
   tags:
     - zathura
 

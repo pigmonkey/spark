@@ -1,0 +1,12 @@
+---
+# Make default_app (a .desktop file) the default application for each MIME
+# type in default_app_types.
+- name: Set default application to {{ default_app }}
+  community.general.ini_file:
+    path: /etc/xdg/mimeapps.list
+    section: Default Applications
+    option: "{{ item }}"
+    value: "{{ default_app }}"
+    no_extra_spaces: true
+    mode: "0644"
+  loop: "{{ default_app_types }}"
