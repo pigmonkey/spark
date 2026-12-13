@@ -7,9 +7,7 @@
     - snixembed
 
 - name: Run snixembed in X sessions
-  ansible.builtin.import_role:
-    name: session
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/session/tasks/unit.yml
   vars:
     session_unit_name: snixembed
     session_unit_description: Show StatusNotifierItems in the X tray

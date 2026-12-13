@@ -5,9 +5,7 @@
     state: present
 
 - name: Enable and start weekly filesystem TRIM timer
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: fstrim.timer
     systemd_unit_enabled: true

@@ -56,9 +56,7 @@
     - aur
 
 - name: Enable and start poweralertd
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: poweralertd.service
     systemd_unit_enabled: true

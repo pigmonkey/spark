@@ -35,9 +35,7 @@
   when: network.wifi_wired_exclusive is defined and network.wifi_wired_exclusive
 
 - name: Enable and start NetworkManager
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: NetworkManager.service
     systemd_unit_enabled: true
@@ -50,9 +48,7 @@
     enabled: true
 
 - name: Run nm-applet in graphical sessions
-  ansible.builtin.import_role:
-    name: session
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/session/tasks/unit.yml
   vars:
     session_unit_name: nm-applet
     session_unit_description: NetworkManager applet

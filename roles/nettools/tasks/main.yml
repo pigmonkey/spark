@@ -93,9 +93,7 @@
     state: present
 
 - name: Jail wget
-  ansible.builtin.import_role:
-    name: firejail
-    tasks_from: jail
+  ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml
   vars:
     firejail_bins:
       - wget

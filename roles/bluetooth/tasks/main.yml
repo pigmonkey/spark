@@ -17,9 +17,7 @@
     line: "AutoEnable=false"
 
 - name: Unblock the bluetooth service
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: rfkill-block@bluetooth.service
     systemd_unit_enabled: false
@@ -27,9 +25,7 @@
   when: not bluetooth.disable
 
 - name: Enable and start the bluetooth service
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: bluetooth.service
     systemd_unit_enabled: true
@@ -37,9 +33,7 @@
   when: not bluetooth.disable
 
 - name: Disable and stop the bluetooth service
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: bluetooth.service
     systemd_unit_enabled: false
@@ -47,9 +41,7 @@
   when: bluetooth.disable
 
 - name: Block the bluetooth service
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: rfkill-block@bluetooth.service
     systemd_unit_enabled: true
@@ -57,8 +49,6 @@
   when: bluetooth.disable
 
 - name: Run blueman-applet in graphical sessions
-  ansible.builtin.import_role:
-    name: session
-    tasks_from: packaged
+  ansible.builtin.import_tasks: roles/session/tasks/packaged.yml
   vars:
     session_unit_name: blueman-applet

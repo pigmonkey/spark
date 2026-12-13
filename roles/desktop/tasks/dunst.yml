@@ -7,9 +7,7 @@
     - dunst
 
 - name: Run dunst in graphical sessions
-  ansible.builtin.import_role:
-    name: session
-    tasks_from: packaged
+  ansible.builtin.import_tasks: roles/session/tasks/packaged.yml
   vars:
     session_unit_name: dunst
   tags:

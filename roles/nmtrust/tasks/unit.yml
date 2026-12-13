@@ -2,9 +2,7 @@
 # Run unit everywhere (run_on: all), or only while nmtrust trusts the network
 # (run_on: trusted). With user_unit, unit is one of user.name's user units.
 - name: Enable and start {{ unit }}
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: "{{ unit }}"
     systemd_unit_enabled: true
@@ -13,9 +11,7 @@
   when: run_on == "all"
 
 - name: Disable {{ unit }}
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: "{{ unit }}"
     systemd_unit_enabled: false

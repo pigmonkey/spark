@@ -1,6 +1,6 @@
 ---
 # Jail firejail_bins. firejail_local, if given, becomes the .local file of the
-# first binary's profile. Import with import_role so caller tags apply.
+# first binary's profile.
 - name: Jail {{ firejail_bins | join(', ') }}
   ansible.builtin.file:
     src: /usr/bin/firejail

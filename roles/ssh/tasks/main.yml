@@ -19,9 +19,7 @@
     - Restart sshd
 
 - name: Enable and start OpenSSH
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: sshd.service
     systemd_unit_enabled: true
@@ -29,9 +27,7 @@
   when: ssh.enable_sshd is defined and ssh.enable_sshd
 
 - name: Disable and stop OpenSSH
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: sshd.service
     systemd_unit_enabled: false

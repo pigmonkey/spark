@@ -7,9 +7,7 @@
     - okular
 
 - name: Jail Okular
-  ansible.builtin.import_role:
-    name: firejail
-    tasks_from: jail
+  ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml
   vars:
     firejail_bins:
       - okular
@@ -39,9 +37,7 @@
     - zathura
 
 - name: Jail Zathura
-  ansible.builtin.import_role:
-    name: firejail
-    tasks_from: jail
+  ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml
   vars:
     firejail_bins:
       - zathura

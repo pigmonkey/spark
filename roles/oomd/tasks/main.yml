@@ -10,9 +10,7 @@
     - aur
 
 - name: Enable and start systemd-oomd
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: systemd-oomd.service
     systemd_unit_enabled: true

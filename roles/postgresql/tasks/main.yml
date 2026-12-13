@@ -48,9 +48,7 @@
     - Restart postgresql
 
 - name: Disable and stop PostgreSQL
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: postgresql.service
     systemd_unit_enabled: false
@@ -58,9 +56,7 @@
   when: postgresql is not defined or postgresql.enable is not defined or not postgresql.enable
 
 - name: Enable and start PostgreSQL
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: postgresql.service
     systemd_unit_enabled: true

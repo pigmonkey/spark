@@ -7,9 +7,7 @@
     state: present
 
 - name: Run xss-lock in X sessions
-  ansible.builtin.import_role:
-    name: session
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/session/tasks/unit.yml
   vars:
     session_unit_name: xss-lock
     session_unit_description: Lock the screen when idle or before sleep

@@ -8,9 +8,7 @@
     state: present
 
 - name: Lock Wayland sessions on request and before sleep
-  ansible.builtin.import_role:
-    name: session
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/session/tasks/unit.yml
   vars:
     session_unit_name: swayidle-lock
     session_unit_description: Lock the screen on request and before sleep
@@ -18,9 +16,7 @@
     session_unit_target: wlsession.target
 
 - name: Lock Wayland sessions when idle
-  ansible.builtin.import_role:
-    name: session
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/session/tasks/unit.yml
   vars:
     session_unit_name: swayidle-idle
     session_unit_description: Lock the screen when idle

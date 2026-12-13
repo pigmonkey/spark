@@ -17,18 +17,14 @@
     state: present
 
 - name: Enable libvirtd.socket
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: libvirtd.socket
     systemd_unit_enabled: true
     systemd_unit_state: started
 
 - name: Enable virtlogd.socket
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: virtlogd.socket
     systemd_unit_enabled: true

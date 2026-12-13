@@ -42,9 +42,7 @@
   register: gitannex_autostart
 
 - name: Enable and start git-annex assistant service
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: git-annex.service
     systemd_unit_enabled: true

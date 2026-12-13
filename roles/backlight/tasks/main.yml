@@ -50,9 +50,7 @@
     - Restart illuminanced
 
 - name: Enable and start illuminanced
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: illuminanced.service
     systemd_unit_enabled: true

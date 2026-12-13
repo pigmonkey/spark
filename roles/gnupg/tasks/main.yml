@@ -5,9 +5,7 @@
     state: present
 
 - name: Enable gpg-agent.socket
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: gpg-agent.socket
     systemd_unit_enabled: true
@@ -16,9 +14,7 @@
   when: gnupg.enable_agent
 
 - name: Enable dirmngr.socket
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: dirmngr.socket
     systemd_unit_enabled: true
@@ -43,9 +39,7 @@
   when: gnupg.enable_agent
 
 - name: Enable gpg-agent-ssh.socket
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: gpg-agent-ssh.socket
     systemd_unit_enabled: true

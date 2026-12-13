@@ -7,9 +7,7 @@
     - darktable
 
 - name: Jail darktable
-  ansible.builtin.import_role:
-    name: firejail
-    tasks_from: jail
+  ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml
   vars:
     firejail_bins:
       - darktable

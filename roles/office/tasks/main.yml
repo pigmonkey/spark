@@ -5,9 +5,7 @@
     state: present
 
 - name: Jail LibreOffice
-  ansible.builtin.import_role:
-    name: firejail
-    tasks_from: jail
+  ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml
   vars:
     firejail_bins:
       - libreoffice

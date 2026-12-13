@@ -48,9 +48,7 @@
     - packages
 
 - name: Enable and start pacman cache cleanup timer
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: paccache.timer
     systemd_unit_enabled: true

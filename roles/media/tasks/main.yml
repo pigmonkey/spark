@@ -50,9 +50,7 @@
     state: present
 
 - name: Jail yt-dlp
-  ansible.builtin.import_role:
-    name: firejail
-    tasks_from: jail
+  ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml
   vars:
     firejail_bins:
       - yt-dlp
@@ -85,9 +83,7 @@
     state: present
 
 - name: Jail digiKam
-  ansible.builtin.import_role:
-    name: firejail
-    tasks_from: jail
+  ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml
   vars:
     firejail_bins:
       - digikam

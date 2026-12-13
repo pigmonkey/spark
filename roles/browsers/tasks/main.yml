@@ -5,9 +5,7 @@
     state: present
 
 - name: Jail w3m
-  ansible.builtin.import_role:
-    name: firejail
-    tasks_from: jail
+  ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml
   vars:
     firejail_bins:
       - w3m
@@ -20,9 +18,7 @@
     state: present
 
 - name: Jail lynx
-  ansible.builtin.import_role:
-    name: firejail
-    tasks_from: jail
+  ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml
   vars:
     firejail_bins:
       - lynx
@@ -37,9 +33,7 @@
     - firefox
 
 - name: Jail Firefox
-  ansible.builtin.import_role:
-    name: firejail
-    tasks_from: jail
+  ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml
   vars:
     firejail_bins:
       - firefox
@@ -73,9 +67,7 @@
 # Allow only screen sharing under Wayland and keyring encryption of saved
 # passwords and cookies.
 - name: Jail Chromium
-  ansible.builtin.import_role:
-    name: firejail
-    tasks_from: jail
+  ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml
   vars:
     firejail_bins:
       - chromium
@@ -96,9 +88,7 @@
     - tor-browser
 
 - name: Jail Tor browser
-  ansible.builtin.import_role:
-    name: firejail
-    tasks_from: jail
+  ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml
   vars:
     firejail_bins:
       - torbrowser-launcher
@@ -117,9 +107,7 @@
     - qutebrowser
 
 - name: Jail qutebrowser
-  ansible.builtin.import_role:
-    name: firejail
-    tasks_from: jail
+  ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml
   vars:
     firejail_bins:
       - qutebrowser

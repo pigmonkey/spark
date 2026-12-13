@@ -10,9 +10,7 @@
     - Restart iptables
 
 - name: Enable and start iptables
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: iptables.service
     systemd_unit_enabled: true
@@ -29,9 +27,7 @@
     - Restart ip6tables
 
 - name: Enable and start ip6tables
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: ip6tables.service
     systemd_unit_enabled: true

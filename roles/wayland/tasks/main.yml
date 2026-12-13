@@ -50,9 +50,7 @@
     mode: "0644"
 
 - name: Run kanshi in Wayland sessions
-  ansible.builtin.import_role:
-    name: session
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/session/tasks/unit.yml
   vars:
     session_unit_name: kanshi
     session_unit_description: Apply monitor profiles

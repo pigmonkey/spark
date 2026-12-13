@@ -1,15 +1,20 @@
 ---
 # Run a program as a user unit for the lifetime of a graphical session.
-- name: Push user unit {{ session_unit_name }}
-  ansible.builtin.template:
-    src: session.service.j2
-    dest: "/etc/systemd/user/{{ session_unit_name }}.service"
-    mode: "0644"
-  notify:
-    - Reload user systemd config
+# session_unit_target defaults to graphical-session.target.
+- name: "Run in graphical sessions: {{ session_unit_name }}"
+  vars:
+    session_target: "{{ session_unit_target | default('graphical-session.target') }}"
+  block:
+    - name: Push user unit {{ session_unit_name }}
+      ansible.builtin.template:
+        src: roles/session/templates/session.service.j2
+        dest: "/etc/systemd/user/{{ session_unit_name }}.service"
+        mode: "0644"
+      notify:
+        - Reload user systemd config
 
-- name: Enable user unit {{ session_unit_name }}
-  ansible.builtin.systemd_service:
-    name: "{{ session_unit_name }}.service"
-    enabled: true
-    scope: global
+    - name: Enable user unit {{ session_unit_name }}
+      ansible.builtin.systemd_service:
+        name: "{{ session_unit_name }}.service"
+        enabled: true
+        scope: global

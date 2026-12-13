@@ -30,9 +30,7 @@
   when: interception.caps2esc.enabled is defined and interception.caps2esc.enabled
 
 - name: Enable and start udevmon
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: udevmon.service
     systemd_unit_enabled: true

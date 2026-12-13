@@ -7,9 +7,7 @@
     - gthumb
 
 - name: Jail gThumb
-  ansible.builtin.import_role:
-    name: firejail
-    tasks_from: jail
+  ansible.builtin.import_tasks: roles/firejail/tasks/jail.yml
   vars:
     firejail_bins:
       - gthumb

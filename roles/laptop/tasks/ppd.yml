@@ -7,9 +7,7 @@
     - ppd
 
 - name: Enable and start power-profiles-daemon
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: power-profiles-daemon.service
     systemd_unit_enabled: true
@@ -39,9 +37,7 @@
     - ppd
 
 - name: Enable and start low battery profile timer
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
     systemd_unit: low-battery-profile.timer
     systemd_unit_enabled: true

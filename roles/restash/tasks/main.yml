@@ -24,12 +24,9 @@
   notify: Restart restash timers
 
 - name: Enable restash timers
-  ansible.builtin.import_role:
-    name: systemd
-    tasks_from: unit
+  ansible.builtin.import_tasks: roles/systemd/tasks/unit.yml
   vars:
-    # role_path here is the systemd role's
-    systemd_unit: "{{ query('fileglob', playbook_dir ~ '/roles/restash/files/restash/systemd/*.timer') | map('basename') }}"
+    systemd_unit: "{{ query('fileglob', role_path ~ '/files/restash/systemd/*.timer') | map('basename') }}"
     systemd_unit_enabled: true
     systemd_user_unit: true
 
