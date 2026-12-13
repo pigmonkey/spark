@@ -16,6 +16,7 @@
     src: unbound.conf.j2
     dest: /etc/unbound/unbound.conf
     mode: "0644"
+    validate: unbound-checkconf %s
   notify:
     - Restart unbound
 
