@@ -99,7 +99,7 @@ def collect_packages(playbook_dir, variables):
         try:
             with open(task_file) as f:
                 tasks = yaml.safe_load(f)
-        except Exception as e:
+        except (OSError, yaml.YAMLError) as e:
             warnings.append(f"could not parse {task_file}: {e}")
             continue
 
@@ -148,7 +148,7 @@ def check_db_freshness():
 def refresh_db():
     """Refresh pacman sync databases."""
     print("Refreshing package databases (sudo pacman -Sy)...")
-    result = subprocess.run(["sudo", "pacman", "-Sy"])
+    result = subprocess.run(["sudo", "pacman", "-Sy"], check=False)
     if result.returncode != 0:
         sys.exit("error: failed to refresh package databases")
 
@@ -166,6 +166,7 @@ def pacman_lookup(packages):
         ["pacman", "-Si", "--", *packages],
         capture_output=True,
         text=True,
+        check=False,
     )
 
     found = set()
@@ -176,7 +177,7 @@ def pacman_lookup(packages):
     # For packages -Si didn't find, check if they're valid package groups
     not_found = set(packages) - found
     for pkg in not_found:
-        r = subprocess.run(["pacman", "-Sg", pkg], capture_output=True)
+        r = subprocess.run(["pacman", "-Sg", pkg], capture_output=True, check=False)
         if r.returncode == 0:
             found.add(pkg)
 
@@ -215,7 +216,7 @@ def build_replaces_map():
                             old = re.split(r"[<>=!]", entry)[0].strip()
                             if old and old not in reverse:
                                 reverse[old] = name
-        except Exception as e:
+        except (OSError, tarfile.TarError, UnicodeDecodeError) as e:
             warnings.append(f"could not read {db_file}: {e}")
     return reverse
 
@@ -243,7 +244,7 @@ def aur_lookup(packages, batch_size=200):
                 data = json.loads(resp.read())
             for result in data.get("results", []):
                 found.add(result["Name"])
-        except Exception as e:
+        except (OSError, ValueError, KeyError) as e:
             warnings.append(f"AUR RPC request failed: {e}")
 
     return found, set(pkg_list) - found

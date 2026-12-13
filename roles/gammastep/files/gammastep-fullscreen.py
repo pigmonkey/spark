@@ -41,7 +41,9 @@ def watching():
 
 def active():
     return (
-        subprocess.run(["systemctl", "--user", "--quiet", "is-active", UNIT]).returncode
+        subprocess.run(
+            ["systemctl", "--user", "--quiet", "is-active", UNIT], check=False
+        ).returncode
         == 0
     )
 
