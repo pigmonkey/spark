@@ -43,27 +43,6 @@
   tags:
     - msmtp
 
-- name: Create cronie systemd unit file directory
-  ansible.builtin.file:
-    path: /etc/systemd/system/cronie.service.d
-    state: directory
-    mode: "0755"
-  tags:
-    - msmtp
-    - cron
-
-- name: Override cronie send mail via msmtp
-  ansible.builtin.copy:
-    src: cronie-service-msmtp.conf
-    dest: /etc/systemd/system/cronie.service.d/msmtp.conf
-    mode: "0644"
-  notify:
-    - Reload systemd config
-    - Restart cron
-  tags:
-    - msmtp
-    - cron
-
 - name: Copy msmtpq script
   ansible.builtin.copy:
     src: /usr/share/doc/msmtp/msmtpq/msmtpq
