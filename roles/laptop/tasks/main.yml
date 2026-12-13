@@ -3,18 +3,13 @@
   ansible.builtin.import_tasks: tlp.yml
   when: power_management is defined and power_management == "tlp"
 
-- name: Import tuned tasks
-  ansible.builtin.import_tasks: tuned.yml
-  when: power_management is defined and power_management == "tuned"
+- name: Import power-profiles-daemon tasks
+  ansible.builtin.import_tasks: ppd.yml
+  when: power_management is defined and power_management == "ppd"
 
 - name: Import Framework tasks
   ansible.builtin.import_tasks: framework.yml
-  when: power_management is defined and power_management == "tuned" and ansible_system_vendor == "Framework"
-
-- name: Install x86_energy_perf_policy
-  community.general.pacman:
-    name: x86_energy_perf_policy
-    state: present
+  when: ansible_facts["system_vendor"] == "Framework"
 
 - name: Copy touchpad configuration file
   ansible.builtin.copy:

@@ -1,0 +1,50 @@
+---
+- name: Install power-profiles-daemon
+  community.general.pacman:
+    name: power-profiles-daemon
+    state: present
+  tags:
+    - ppd
+
+- name: Enable and start power-profiles-daemon
+  ansible.builtin.service:
+    name: power-profiles-daemon.service
+    enabled: true
+    state: started
+  tags:
+    - ppd
+
+- name: Push low battery profile script
+  ansible.builtin.copy:
+    src: low-battery-profile.sh
+    dest: /usr/local/bin/low-battery-profile
+    mode: "0755"
+  tags:
+    - ppd
+
+- name: Push low battery profile units
+  ansible.builtin.copy:
+    src: "{{ item }}"
+    dest: /etc/systemd/system/
+    mode: "0644"
+  loop:
+    - low-battery-profile.service
+    - low-battery-profile.timer
+  register: low_battery_units
+  tags:
+    - ppd
+
+- name: Reload systemd config
+  ansible.builtin.systemd:
+    daemon_reload: true
+  when: low_battery_units.changed
+  tags:
+    - ppd
+
+- name: Enable and start low battery profile timer
+  ansible.builtin.systemd:
+    name: low-battery-profile.timer
+    enabled: true
+    state: started
+  tags:
+    - ppd

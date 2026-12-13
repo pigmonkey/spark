@@ -297,7 +297,8 @@ hardened:
 
 kernel_parameters: "quiet consoleblank=60 amdgpu.abmlevel=0 amdgpu.dcdebugmask=0x400"
 
-power_management: "tuned"
+# One of: ppd, tlp.
+power_management: "ppd"
 
 # Time suspended before hibernating, on kernels that support it.
 hibernate_delay: 2h

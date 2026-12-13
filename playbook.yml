@@ -55,7 +55,7 @@
     - { role: mpd, tags: ["mpd"] }
     - { role: mpv, tags: ["mpv"] }
     - { role: laptop, tags: ["laptop"] }
-    - { role: thinkpad, tags: ["thinkpad"], when: "'ThinkPad' in ansible_product_version" }
+    - { role: thinkpad, tags: ["thinkpad"], when: "'ThinkPad' in ansible_facts['product_version']" }
     - { role: backlight, tags: ["backlight"] }
     - { role: screensaver, tags: ["screensaver"] }
     - { role: gitannex, tags: ["gitannex"], when: "gitannex is defined" }
