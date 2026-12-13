@@ -33,6 +33,28 @@
     default_app: org.pwmt.zathura-pdf-mupdf.desktop
     default_app_types:
       - application/pdf
+      - application/epub+zip
+  tags:
+    - zathura
+
+- name: Set Zathura as default PostScript viewer
+  ansible.builtin.import_tasks: roles/desktop/tasks/default_app.yml
+  vars:
+    default_app: org.pwmt.zathura-ps.desktop
+    default_app_types:
+      - application/postscript
+  tags:
+    - zathura
+
+- name: Set Zathura as default comic book viewer
+  ansible.builtin.import_tasks: roles/desktop/tasks/default_app.yml
+  vars:
+    default_app: org.pwmt.zathura-cb.desktop
+    default_app_types:
+      - application/vnd.comicbook+zip
+      - application/vnd.comicbook-rar
+      - application/x-cbz
+      - application/x-cbr
   tags:
     - zathura
 

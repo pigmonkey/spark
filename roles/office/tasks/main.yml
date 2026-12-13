@@ -24,6 +24,15 @@
   tags:
     - firejail
 
+- name: Set LibreOffice Writer as default word processor
+  ansible.builtin.import_tasks: roles/desktop/tasks/default_app.yml
+  vars:
+    default_app: libreoffice-writer.desktop
+    default_app_types:
+      - application/msword
+      - application/vnd.openxmlformats-officedocument.wordprocessingml.document
+      - application/vnd.oasis.opendocument.text
+
 - name: Install enscript
   community.general.pacman:
     name: enscript
