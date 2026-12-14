@@ -122,11 +122,11 @@ certain systemd units when connected to trusted networks, and stop them
 elsewhere.
 
 This helps to avoid leaking personal information on untrusted networks by
-ensuring that certain network tasks are not running in the background.
-Currently, this is used for mail syncing (see the section below on Syncing and
-Scheduling Mail), Tarsnap backups (see the section below on Scheduling Tarsnap),
-BitlBee (see the section below on BitlBee), and git-annex (see the section below
-on git-annex).
+ensuring that certain network tasks are not running in the background. Roles
+that use it have a setting in `group_vars/all`: `run_on` (`sync_on` for mail)
+set to `trusted` runs their units only on trusted networks, and `all` runs them
+everywhere. git-annex uses `gitannex.stop_on_untrusted`, and also runs while
+offline.
 
 Trusted networks are defined using their NetworkManager UUIDs, configured in the
 `network.trusted_uuid` list. NetworkManager UUIDs may be discovered using
