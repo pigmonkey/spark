@@ -13,11 +13,14 @@
   tags:
     - packages
 
-- name: Use all cores when compressing packages
-  ansible.builtin.lineinfile:
-    dest: /etc/makepkg.conf
-    regexp: "^COMPRESSXZ"
-    line: "COMPRESSXZ=(xz -c -z - --threads=0)"
+- name: Speed up local package builds
+  ansible.builtin.copy:
+    src: makepkg-local.conf
+    dest: /etc/makepkg.conf.d/local.conf
+    mode: "0644"
+  tags:
+    - aur
+    - packages
 
 - name: Install AUR base packages
   kewlfft.aur.aur:
