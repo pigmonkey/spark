@@ -22,6 +22,29 @@
     - aur
     - packages
 
+- name: Create yay config directory
+  ansible.builtin.file:
+    path: ~/.config/yay
+    state: directory
+    mode: "0755"
+  become: true
+  become_user: "{{ aur.user }}"
+  tags:
+    - aur
+    - packages
+
+- name: Clean yay build directories after installing
+  ansible.builtin.copy:
+    content: |
+      {"cleanAfter": true}
+    dest: ~/.config/yay/config.json
+    mode: "0644"
+  become: true
+  become_user: "{{ aur.user }}"
+  tags:
+    - aur
+    - packages
+
 - name: Install AUR base packages
   kewlfft.aur.aur:
     name: "{{ aur.packages }}"
@@ -39,7 +62,7 @@
   tags:
     - packages
 
-- name: Also remove all cached versions of uninstalled packages
+- name: Remove all cached versions of uninstalled packages
   ansible.builtin.copy:
     src: paccache-uninstalled.conf
     dest: /etc/systemd/system/paccache.service.d/uninstalled.conf
@@ -47,6 +70,17 @@
   notify:
     - Reload systemd config
   tags:
+    - packages
+
+- name: Remove older builds of AUR packages
+  ansible.builtin.template:
+    src: paccache-aur.conf.j2
+    dest: /etc/systemd/system/paccache.service.d/aur.conf
+    mode: "0644"
+  notify:
+    - Reload systemd config
+  tags:
+    - aur
     - packages
 
 - name: Enable and start pacman cache cleanup timer

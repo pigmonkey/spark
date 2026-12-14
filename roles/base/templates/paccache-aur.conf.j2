@@ -1,0 +1,5 @@
+# {{ ansible_managed }}
+# Keep only the newest build of each AUR package. yay keeps each package in
+# its own directory, which paccache does not search.
+[Service]
+ExecStart=/bin/sh -c 'for d in ~{{ aur.user }}/.cache/yay/*/; do [ -d "$$d" ] || continue; /usr/bin/paccache -qrk1 -c "$$d"; done'
