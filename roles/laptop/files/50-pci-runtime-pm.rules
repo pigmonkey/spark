@@ -1,0 +1,2 @@
+# Let idle PCI devices suspend. TLP does this itself; PPD does not.
+SUBSYSTEM=="pci", ATTR{power/control}="auto"
