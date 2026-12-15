@@ -9,8 +9,8 @@
         dest: /etc/default/grub
         regexp: "^GRUB_CMDLINE_LINUX_DEFAULT"
         state: present
-        line: 'GRUB_CMDLINE_LINUX_DEFAULT="{{ kernel_parameters }}"'
-      when: kernel_parameters is defined
+        line: 'GRUB_CMDLINE_LINUX_DEFAULT="{{ lookup("template", "cmdline.j2") | trim }}"'
+      when: kernel_parameters is defined or console_palette is defined
       notify:
         - Rebuild grub
 

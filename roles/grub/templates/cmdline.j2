@@ -1,0 +1,12 @@
+{# GRUB_CMDLINE_LINUX_DEFAULT: kernel_parameters, then console_palette as
+   vt.default_red, _grn and _blu, each one channel of every color. #}
+{% set params = [kernel_parameters | default('')] %}
+{% for channel in ['red', 'grn', 'blu'] if console_palette is defined %}
+{%   set start = loop.index * 2 - 1 %}
+{%   set values = [] %}
+{%   for color in console_palette %}
+{%     set _ = values.append(color[start:start + 2] | int(base=16)) %}
+{%   endfor %}
+{%   set _ = params.append('vt.default_' ~ channel ~ '=' ~ values | join(',')) %}
+{% endfor %}
+{{ params | select | join(' ') }}
