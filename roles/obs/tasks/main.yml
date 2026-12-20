@@ -5,7 +5,6 @@
       - obs-studio
       - v4l2loopback-dkms
       - v4l2loopback-utils
-      - onnxruntime-cpu
 
 - name: Install OBS background removal plugin
   kewlfft.aur.aur:
