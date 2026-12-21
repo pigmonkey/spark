@@ -37,6 +37,7 @@
       - yt-dlp-ejs
       - zbar
       - sxiv
+      - swayimg
       - svgcleaner
       - flameshot
       - digikam
