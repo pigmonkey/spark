@@ -16,12 +16,3 @@
       - beets
   tags:
     - beets
-
-- name: Install mp3val
-  kewlfft.aur.aur:
-    name: mp3val
-  become: true
-  become_user: "{{ aur.user }}"
-  tags:
-    - aur
-    - beets
