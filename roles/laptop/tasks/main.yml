@@ -86,11 +86,3 @@
   become_user: "{{ aur.user }}"
   tags:
     - aur
-
-- name: Install battop
-  kewlfft.aur.aur:
-    name: battop
-  become: true
-  become_user: "{{ aur.user }}"
-  tags:
-    - aur
